@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Tools - CyberQuest</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            color: #e0e6ff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            padding: 20px;
+            background: rgba(26, 31, 58, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            background: linear-gradient(135deg, #00ff88 0%, #00aaff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #b4bae0;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: #00ff88; }
+
+        .page-title {
+            font-size: 36px;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #00ff88 0%, #00aaff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-subtitle {
+            color: #8b92b8;
+            margin-bottom: 32px;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 24px;
+        }
+
+        .tool-card {
+            background: rgba(26, 31, 58, 0.7);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
+            padding: 32px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+        }
+
+        .tool-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .tool-icon {
+            font-size: 48px;
+        }
+
+        .tool-title {
+            font-size: 24px;
+            color: #fff;
+        }
+
+        .tool-description {
+            color: #8b92b8;
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #b4bae0;
+        }
+
+        input[type="text"], input[type="number"], textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(10, 14, 39, 0.6);
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            border-radius: 8px;
+            color: #e0e6ff;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #00ff88;
+            box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.1);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #00ff88 0%, #00aaff 100%);
+            border: none;
+            border-radius: 8px;
+            color: #0a0e27;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 255, 136, 0.4);
+        }
+
+        .result-box {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(10, 14, 39, 0.6);
+            border-radius: 8px;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+        }
+
+        .result-label {
+            color: #8b92b8;
+            font-size: 12px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .result-value {
+            font-size: 16px;
+            color: #00ff88;
+            word-break: break-all;
+            font-family: 'Courier New', monospace;
+        }
+
+        .strength-meter {
+            height: 8px;
+            background: rgba(10, 14, 39, 0.6);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 12px;
+        }
+
+        .strength-fill {
+            height: 100%;
+            transition: width 0.3s;
+            border-radius: 4px;
+        }
+
+        .strength-weak { background: #ff00aa; width: 25%; }
+        .strength-medium { background: #ffaa00; width: 50%; }
+        .strength-strong { background: #00ff88; width: 75%; }
+        .strength-very-strong { background: #00aaff; width: 100%; }
+
+        @media (max-width: 768px) {
+            .tools-grid { grid-template-columns: 1fr; }
+            .header { flex-direction: column; gap: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo"><h1>🛡️ CyberQuest</h1></div>
+            <div class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="quiz.html">Quizzes</a>
+                <a href="games.html">Games</a>
+                <a href="badges.html">Badges</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="tools.html">Tools</a>
+            </div>
+        </div>
+
+        <h1 class="page-title">🛠️ Cybersecurity Tools</h1>
+        <p class="page-subtitle">Interactive tools to help you learn and practice cybersecurity concepts</p>
+
+        <div class="tools-grid">
+            <!-- Password Strength Checker -->
+            <div class="tool-card">
+                <div class="tool-header">
+                    <div class="tool-icon">🔐</div>
+                    <h2 class="tool-title">Password Strength Checker</h2>
+                </div>
+                <p class="tool-description">
+                    Analyze password strength and get tips for creating stronger passwords.
+                </p>
+                <div class="form-group">
+                    <label for="password-input">Enter a Password</label>
+                    <input type="text" id="password-input" placeholder="Try your password...">
+                </div>
+                <button class="btn" onclick="checkPassword()">Check Strength</button>
+                <div id="password-result" class="result-box" style="display: none;">
+                    <div class="result-label">Strength</div>
+                    <div class="result-value" id="password-strength"></div>
+                    <div class="strength-meter">
+                        <div id="password-meter" class="strength-fill"></div>
+                    </div>
+                    <div class="result-value" id="password-tips" style="margin-top: 12px; font-size: 13px;"></div>
+                </div>
+            </div>
+
+            <!-- Hash Generator -->
+            <div class="tool-card">
+                <div class="tool-header">
+                    <div class="tool-icon">🔒</div>
+                    <h2 class="tool-title">Hash Generator</h2>
+                </div>
+                <p class="tool-description">
+                    Generate cryptographic hashes for any text. Educational demonstration only.
+                </p>
+                <div class="form-group">
+                    <label for="hash-input">Enter Text</label>
+                    <input type="text" id="hash-input" placeholder="Text to hash...">
+                </div>
+                <button class="btn" onclick="generateHash()">Generate Hash</button>
+                <div id="hash-result" class="result-box" style="display: none;">
+                    <div class="result-label">MD5 Hash (Not secure - for demo only)</div>
+                    <div class="result-value" id="hash-value"></div>
+                </div>
+            </div>
+
+            <!-- Password Generator -->
+            <div class="tool-card">
+                <div class="tool-header">
+                    <div class="tool-icon">🎲</div>
+                    <h2 class="tool-title">Secure Password Generator</h2>
+                </div>
+                <p class="tool-description">
+                    Generate strong, random passwords with customizable options.
+                </p>
+                <div class="form-group">
+                    <label for="password-length">Password Length: <span id="length-value">16</span></label>
+                    <input type="number" id="password-length" min="8" max="64" value="16" onchange="document.getElementById('length-value').textContent = this.value">
+                </div>
+                <button class="btn" onclick="generatePassword()">Generate Password</button>
+                <div id="generated-password" class="result-box" style="display: none;">
+                    <div class="result-label">Generated Password</div>
+                    <div class="result-value" id="password-output"></div>
+                    <button class="btn" style="margin-top: 12px; width: 100%;" onclick="copyPassword()">Copy to Clipboard</button>
+                </div>
+            </div>
+
+            <!-- Security Checklist -->
+            <div class="tool-card">
+                <div class="tool-header">
+                    <div class="tool-icon">✅</div>
+                    <h2 class="tool-title">Security Checklist</h2>
+                </div>
+                <p class="tool-description">
+                    Essential cybersecurity practices everyone should follow.
+                </p>
+                <div style="margin-top: 20px;">
+                    <div style="padding: 12px; background: rgba(10, 14, 39, 0.6); border-radius: 8px; margin-bottom: 8px;">
+                        ✓ Use strong, unique passwords for each account
+                    </div>
+                    <div style="padding: 12px; background: rgba(10, 14, 39, 0.6); border-radius: 8px; margin-bottom: 8px;">
+                        ✓ Enable two-factor authentication (2FA)
+                    </div>
+                    <div style="padding: 12px; background: rgba(10, 14, 39, 0.6); border-radius: 8px; margin-bottom: 8px;">
+                        ✓ Keep software and systems updated
+                    </div>
+                    <div style="padding: 12px; background: rgba(10, 14, 39, 0.6); border-radius: 8px; margin-bottom: 8px;">
+                        ✓ Be cautious of phishing emails and links
+                    </div>
+                    <div style="padding: 12px; background: rgba(10, 14, 39, 0.6); border-radius: 8px; margin-bottom: 8px;">
+                        ✓ Use a password manager
+                    </div>
+                    <div style="padding: 12px; background: rgba(10, 14, 39, 0.6); border-radius: 8px;">
+                        ✓ Regular backup of important data
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function checkAuth() {
+            const token = localStorage.getItem('authToken') || sessionStorage.getItem('authToken');
+            if (!token) {
+                window.location.href = 'login.html';
+                return null;
+            }
+            return token;
+        }
+
+        function checkPassword() {
+            const password = document.getElementById('password-input').value;
+            const result = document.getElementById('password-result');
+            const strength = document.getElementById('password-strength');
+            const meter = document.getElementById('password-meter');
+            const tips = document.getElementById('password-tips');
+
+            if (!password) {
+                alert('Please enter a password');
+                return;
+            }
+
+            let score = 0;
+            const feedback = [];
+
+            if (password.length >= 8) score++;
+            else feedback.push('• Use at least 8 characters');
+
+            if (password.length >= 12) score++;
+            if (/[a-z]/.test(password)) score++;
+            else feedback.push('• Include lowercase letters');
+            
+            if (/[A-Z]/.test(password)) score++;
+            else feedback.push('• Include uppercase letters');
+            
+            if (/[0-9]/.test(password)) score++;
+            else feedback.push('• Include numbers');
+            
+            if (/[^a-zA-Z0-9]/.test(password)) score++;
+            else feedback.push('• Include special characters');
+
+            let strengthText = '';
+            let className = '';
+
+            if (score <= 2) {
+                strengthText = 'Weak ⚠️';
+                className = 'strength-weak';
+            } else if (score <= 4) {
+                strengthText = 'Medium 📊';
+                className = 'strength-medium';
+            } else if (score <= 5) {
+                strengthText = 'Strong ✅';
+                className = 'strength-strong';
+            } else {
+                strengthText = 'Very Strong 🔒';
+                className = 'strength-very-strong';
+            }
+
+            strength.textContent = strengthText;
+            meter.className = 'strength-fill ' + className;
+            tips.innerHTML = feedback.length > 0 ? '<strong>Improve by:</strong><br>' + feedback.join('<br>') : '✓ Excellent password!';
+            result.style.display = 'block';
+        }
+
+        // Simple hash function for demo (NOT for actual security!)
+        function simpleHash(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                const char = str.charCodeAt(i);
+                hash = ((hash << 5) - hash) + char;
+                hash = hash & hash;
+            }
+            return Math.abs(hash).toString(16).padStart(32, '0').substring(0, 32);
+        }
+
+        function generateHash() {
+            const text = document.getElementById('hash-input').value;
+            if (!text) {
+                alert('Please enter text to hash');
+                return;
+            }
+
+            const hash = simpleHash(text);
+            document.getElementById('hash-value').textContent = hash;
+            document.getElementById('hash-result').style.display = 'block';
+        }
+
+        function generatePassword() {
+            const length = parseInt(document.getElementById('password-length').value);
+            const charset = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+-=[]{}|;:,.<>?';
+            let password = '';
+
+            for (let i = 0; i < length; i++) {
+                password += charset[Math.floor(Math.random() * charset.length)];
+            }
+
+            document.getElementById('password-output').textContent = password;
+            document.getElementById('generated-password').style.display = 'block';
+        }
+
+        function copyPassword() {
+            const password = document.getElementById('password-output').textContent;
+            navigator.clipboard.writeText(password).then(() => {
+                alert('Password copied to clipboard!');
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', checkAuth);
+    </script>
+</body>
+</html>

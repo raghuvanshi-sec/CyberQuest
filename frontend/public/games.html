@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Games - CyberQuest</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            color: #e0e6ff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container { max-width: 1400px; margin: 0 auto; }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            padding: 20px;
+            background: rgba(26, 31, 58, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            background: linear-gradient(135deg, #00ff88 0%, #00aaff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #b4bae0;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: #00ff88; }
+
+        .page-title {
+            font-size: 36px;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #00ff88 0%, #00aaff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-subtitle {
+            color: #8b92b8;
+            margin-bottom: 32px;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 24px;
+        }
+
+        .game-card {
+            background: rgba(26, 31, 58, 0.7);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #00ff88, #00aaff);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .game-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 255, 136, 0.2);
+            border-color: #00ff88;
+        }
+
+        .game-card:hover::before { transform: scaleX(1); }
+
+        .game-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .game-title {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .game-description {
+            color: #8b92b8;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .game-meta {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .meta-badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .difficulty-easy { background: rgba(0, 255, 136, 0.2); color: #00ff88; }
+        .difficulty-medium { background: rgba(255, 170, 0, 0.2); color: #ffaa00; }
+        .difficulty-hard { background: rgba(255, 0, 170, 0.2); color: #ff00aa; }
+
+        .btn-play {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #00ff88 0%, #00aaff 100%);
+            border: none;
+            border-radius: 8px;
+            color: #0a0e27;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-play:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 255, 136, 0.4);
+        }
+
+        .coming-soon {
+            padding: 40px;
+            text-align: center;
+            background: rgba(26, 31, 58, 0.7);
+            border-radius: 16px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            margin-top: 24px;
+        }
+
+        .coming-soon h3 {
+            font-size: 24px;
+            margin-bottom: 12px;
+            color: #00aaff;
+        }
+
+        @media (max-width: 768px) {
+            .games-grid { grid-template-columns: 1fr; }
+            .header { flex-direction: column; gap: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo"><h1>🛡️ CyberQuest</h1></div>
+            <div class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="quiz.html">Quizzes</a>
+                <a href="games.html">Games</a>
+                <a href="badges.html">Badges</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="tools.html">Tools</a>
+            </div>
+        </div>
+
+        <h1 class="page-title">🎮 Mini Games</h1>
+        <p class="page-subtitle">Learn cybersecurity through interactive games and challenges</p>
+
+        <div class="games-grid" id="games-grid">
+            <!-- Games will be loaded here -->
+        </div>
+
+        <div class="coming-soon">
+            <h3>🚀 More Games Coming Soon!</h3>
+            <p style="color: #8b92b8; margin-top: 8px;">We're constantly adding new interactive challenges to help you master cybersecurity.</p>
+        </div>
+    </div>
+
+    <script>
+        function checkAuth() {
+            const token = localStorage.getItem('authToken') || sessionStorage.getItem('authToken');
+            if (!token) {
+                window.location.href = 'login.html';
+                return null;
+            }
+            return token;
+        }
+
+        const sampleGames = [
+            { icon: '🔐', title: 'Password Strength Challenge', description: 'Test and improve your password creation skills. Learn what makes a password strong and crack weak ones!', difficulty: 'easy', type: 'password' },
+            { icon: '🎣', title: 'Phishing Email Detective', description: 'Identify phishing attempts and protect yourself from social engineering attacks. Can you spot the fake emails?', difficulty: 'medium', type: 'phishing' },
+            { icon: '🌐', title: 'Network Defense Puzzle', description: 'Build secure network defenses and stop cyber attacks. Understand firewalls, ports, and network security.', difficulty: 'hard', type: 'network' },
+            { icon: '💀', title: 'Malware Identification', description: 'Learn to recognize different types of malware and understand how they work and spread.', difficulty: 'medium', type: 'malware' },
+            { icon: '🔒', title: 'Encryption Challenge', description: 'Master encryption techniques and learn how to protect sensitive data from unauthorized access.', difficulty: 'hard', type: 'encryption' }
+        ];
+
+        async function loadGames() {
+            const token = checkAuth();
+            if (!token) return;
+
+            const grid = document.getElementById('games-grid');
+            
+            grid.innerHTML = sampleGames.map(game => `
+                <div class="game-card" onclick="alert('Game: ${game.title}\\n\\nFull game implementation coming soon! This will be an interactive ${game.type} challenge.')">
+                    <div class="game-icon">${game.icon}</div>
+                    <h3 class="game-title">${game.title}</h3>
+                    <p class="game-description">${game.description}</p>
+                    <div class="game-meta">
+                        <span class="meta-badge difficulty-${game.difficulty}">${game.difficulty.toUpperCase()}</span>
+                        <span class="meta-badge" style="background: rgba(0, 170, 255, 0.2); color: #00aaff;">${game.type}</span>
+                    </div>
+                    <button class="btn-play">Play Now</button>
+                </div>
+            `).join('');
+        }
+
+        window.addEventListener('DOMContentLoaded', loadGames);
+    </script>
+</body>
+</html>

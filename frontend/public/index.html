@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberQuest - Level Up Your Cybersecurity Skills</title>
+    <meta name="description" content="Gamified cybersecurity learning platform with interactive games, quizzes, and educational tools">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="CyberQuest - Level Up Your Cybersecurity Skills">
+    <meta property="og:description" content="Interactive cybersecurity learning platform with games, quizzes, and tools">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="/assets/images/cyberquest-og.jpg">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="brand-icon">🛡️</div>
+                <span class="brand-text">CyberQuest</span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item">
+                    <a href="#features" class="nav-link">Features</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#how-it-works" class="nav-link">How It Works</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#testimonials" class="nav-link">Testimonials</a>
+                </li>
+                <!-- Dynamic auth actions - filled by JavaScript -->
+                <li class="nav-item auth-actions" id="auth-actions">
+                    <a href="/login.html" class="nav-link login-btn">Login</a>
+                    <a href="/login.html#signup" class="nav-link signup-btn">Sign Up</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span class="gradient-text">Level up</span> your cybersecurity skills through <span class="gradient-text">games, quests, and challenges</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Master the art of digital defense through interactive learning,
+                    real-world scenarios, and gamified progress tracking.
+                </p>
+                <div class="hero-buttons">
+                    <a href="/login.html#signup" class="btn-primary btn-lg">
+                        <span class="btn-icon">🚀</span>
+                        Start Your Journey
+                    </a>
+                    <a href="#features" class="btn-secondary btn-lg">
+                        <span class="btn-icon">📖</span>
+                        Learn More
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-icons">
+                    <div class="floating-icon" style="--delay: 0s; --duration: 4s;">🔐</div>
+                    <div class="floating-icon" style="--delay: 1s; --duration: 5s;">🛡️</div>
+                    <div class="floating-icon" style="--delay: 2s; --duration: 6s;">🎮</div>
+                    <div class="floating-icon" style="--delay: 3s; --duration: 4.5s;">🏆</div>
+                    <div class="floating-icon" style="--delay: 4s; --duration: 5.5s;">🔍</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Features</h2>
+                <p class="section-subtitle">Everything you need to become a cybersecurity expert</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon">🎮</div>
+                    <h3 class="feature-title">Mini Games</h3>
+                    <p class="feature-description">
+                        Interactive cybersecurity games that make learning fun and engaging.
+                        From password challenges to phishing detection, master real-world skills.
+                    </p>
+                    <div class="feature-stats">
+                        <span class="stat">5+ Games</span>
+                        <span class="stat">All Levels</span>
+                    </div>
+                </div>
+
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon">📝</div>
+                    <h3 class="feature-title">Quizzes</h3>
+                    <p class="feature-description">
+                        Test your knowledge with comprehensive cybersecurity questions covering
+                        phishing, malware, secure browsing, and best practices.
+                    </p>
+                    <div class="feature-stats">
+                        <span class="stat">50+ Questions</span>
+                        <span class="stat">All Difficulties</span>
+                    </div>
+                </div>
+
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon">🛠️</div>
+                    <h3 class="feature-title">Cyber Tools</h3>
+                    <p class="feature-description">
+                        Educational tools to understand cybersecurity concepts including
+                        password generators, hash demonstrations, and security checklists.
+                    </p>
+                    <div class="feature-stats">
+                        <span class="stat">Interactive</span>
+                        <span class="stat">Educational</span>
+                    </div>
+                </div>
+
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-icon">🏆</div>
+                    <h3 class="feature-title">Progress Badges</h3>
+                    <p class="feature-description">
+                        Earn badges and achievements as you complete challenges.
+                        Track your learning journey and compete with friends.
+                    </p>
+                    <div class="feature-stats">
+                        <span class="stat">25+ Badges</span>
+                        <span class="stat">Multiple Tiers</span>
+                    </div>
+                </div>
+
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">Dashboard Analytics</h3>
+                    <p class="feature-description">
+                        Comprehensive progress tracking with detailed analytics,
+                        performance metrics, and personalized recommendations.
+                    </p>
+                    <div class="feature-stats">
+                        <span class="stat">Real-time</span>
+                        <span class="stat">Detailed</span>
+                    </div>
+                </div>
+
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="600">
+                    <div class="feature-icon">🌐</div>
+                    <h3 class="feature-title">Responsive Design</h3>
+                    <p class="feature-description">
+                        Learn on any device with our fully responsive platform.
+                        Desktop, tablet, and mobile optimized experience.
+                    </p>
+                    <div class="feature-stats">
+                        <span class="stat">Mobile Ready</span>
+                        <span class="stat">Cross-Platform</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">How It Works</h2>
+                <p class="section-subtitle">Your path to cybersecurity mastery in 4 simple steps</p>
+            </div>
+
+            <div class="steps-container">
+                <div class="step" data-aos="fade-right" data-aos-delay="100">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Sign Up</h3>
+                        <p class="step-description">
+                            Create your free CyberQuest account to start your cybersecurity journey.
+                            No credit card required, just your curiosity and dedication.
+                        </p>
+                        <div class="step-icon">👤</div>
+                    </div>
+                </div>
+
+                <div class="step" data-aos="fade-right" data-aos-delay="200">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Play & Learn</h3>
+                        <p class="step-description">
+                            Engage with interactive games, comprehensive quizzes,
+                            and educational tools designed by cybersecurity experts.
+                        </p>
+                        <div class="step-icon">🎮</div>
+                    </div>
+                </div>
+
+                <div class="step" data-aos="fade-right" data-aos-delay="300">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Earn Badges</h3>
+                        <p class="step-description">
+                            Complete challenges and earn achievements as you progress.
+                            Build your cybersecurity profile and showcase your skills.
+                        </p>
+                        <div class="step-icon">🏆</div>
+                    </div>
+                </div>
+
+                <div class="step" data-aos="fade-right" data-aos-delay="400">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Level Up</h3>
+                        <p class="step-description">
+                            Advance through levels and become a cybersecurity expert.
+                            Join the leaderboards and compete with learners worldwide.
+                        </p>
+                        <div class="step-icon">⭐</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Why Learn Cybersecurity?</h2>
+                <p class="section-subtitle">Essential skills for today's digital world</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="testimonial-icon">💼</div>
+                    <h3 class="testimonial-title">Career Opportunities</h3>
+                    <p class="testimonial-content">
+                        Cybersecurity professionals are in high demand with excellent salary potential
+                        and career growth opportunities in every industry.
+                    </p>
+                    <div class="testimonial-meta">
+                        <span class="highlight-text">3.5M+ Open Jobs</span>
+                    </div>
+                </div>
+
+                <div class="testimonial-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="testimonial-icon">🏢</div>
+                    <h3 class="testimonial-title">Digital Protection</h3>
+                    <p class="testimonial-content">
+                        Protect yourself, your family, and your organization from
+                        cyber threats, data breaches, and online fraud.
+                    </p>
+                    <div class="testimonial-meta">
+                        <span class="highlight-text">Essential Life Skill</span>
+                    </div>
+                </div>
+
+                <div class="testimonial-card" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="testimonial-icon">🔒</div>
+                    <h3 class="testimonial-title">Future-Proof Skills</h3>
+                    <p class="testimonial-content">
+                        As technology evolves, cybersecurity skills become increasingly valuable
+                        and essential for navigating the digital landscape safely.
+                    </p>
+                    <div class="testimonial-meta">
+                        <span class="highlight-text">Growing Field</span>
+                    </div>
+                </div>
+
+                <div class="testimonial-card" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="testimonial-icon">🌍</div>
+                    <h3 class="testimonial-title">Global Impact</h3>
+                    <p class="testimonial-content">
+                        Help create a safer digital world by preventing cyber attacks,
+                        protecting sensitive data, and promoting security awareness.
+                    </p>
+                    <div class="testimonial-meta">
+                        <span class="highlight-text">Make a Difference</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item" data-aos="fade-up">
+                    <div class="stat-number" data-target="5000">0</div>
+                    <div class="stat-label">Active Learners</div>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-number" data-target="50000">0</div>
+                    <div class="stat-label">Challenges Completed</div>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-number" data-target="25000">0</div>
+                    <div class="stat-label">Badges Earned</div>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-number" data-target="95">0</div>
+                    <div class="stat-label">Success Rate %</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content" data-aos="zoom-in">
+                <h2 class="cta-title">Ready to Start Your Cybersecurity Journey?</h2>
+                <p class="cta-description">
+                    Join thousands of learners mastering essential digital defense skills
+                    through gamified education and real-world scenarios.
+                </p>
+                <div class="cta-buttons">
+                    <a href="/login.html#signup" class="btn-primary btn-xl">
+                        <span class="btn-icon">🚀</span>
+                        Get Started Now
+                    </a>
+                    <a href="/login.html" class="btn-secondary btn-xl">
+                        <span class="btn-icon">👁️</span>
+                        View Demo
+                    </a>
+                </div>
+                <div class="cta-features">
+                    <div class="cta-feature">
+                        <span class="feature-icon">✓</span>
+                        <span>Free Forever Plan</span>
+                    </div>
+                    <div class="cta-feature">
+                        <span class="feature-icon">✓</span>
+                        <span>No Credit Card Required</span>
+                    </div>
+                    <div class="cta-feature">
+                        <span class="feature-icon">✓</span>
+                        <span>Cancel Anytime</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title">CyberQuest</h3>
+                    <p class="footer-description">
+                        Gamified cybersecurity learning platform designed to make
+                        digital security education engaging and effective.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-4.32 2.75 6.45 6.45 0 00-1.18.23 1.76.41 2.54.23 2.51-.23 3.51-1.54 3.51-3.03 0-1.46-.55-2.13-1.46-2.13 0-.79.65-1.46 1.46-2.13 0-2.1 1.62-3.64 2.82-3.64 1.76 0 3.23 1.26 3.23 2.83 0 1.88-1.54 3.41-3.44 3.41-2.06 0-3.63-2.96-3.63-6.59V12h2.83v5.95c0 1.86 1.14 3.41 3.41 3.41z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="LinkedIn">
+                            <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 1.055-.082 1.842-1.426 1.842-2.373 0-1.814-1.186-3.063-2.377-3.063-1.614 0-2.114 1.614-2.114 1.614 0 2.421 2.758 2.421 2.758 1.416 2.871 2.069 2.871 3.929v5.557zM12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="GitHub">
+                            <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.519.599.519.572.0 1.014-.331 1.014-1.014 0-1.034-.054-1.797-.076-1.797zm4.49 3.236c0 .203-.017.406-.051.604-.051.198 0 .416.052.616.052.199 0 .409-.053.616-.052.207 0 .416-.053.616-.052.199 0-.409.053-.616.052z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="/login.html">Login</a></li>
+                        <li><a href="/login.html#signup">Sign Up</a></li>
+                        <li><a href="/games.html">Mini Games</a></li>
+                        <li><a href="/quizzes.html">Quizzes</a></li>
+                        <li><a href="/tools.html">Cyber Tools</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3 class="footer-title">Learning Paths</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Beginner Path</a></li>
+                        <li><a href="#">Intermediate Path</a></li>
+                        <li><a href="#">Advanced Path</a></li>
+                        <li><a href="#">Expert Challenges</a></li>
+                        <li><a href="#">Security Certifications</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3 class="footer-title">Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Community Forum</a></li>
+                        <li><a href="#">Support</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="footer-copyright">
+                    © 2024 CyberQuest. All rights reserved. |
+                    <a href="#" class="footer-link">Privacy Policy</a> |
+                    <a href="#" class="footer-link">Terms of Service</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="/js/main.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Check if user is logged in and update navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            const authActions = document.getElementById('auth-actions');
+            const token = localStorage.getItem('authToken') || sessionStorage.getItem('authToken');
+            const userStr = localStorage.getItem('user') || sessionStorage.getItem('user');
+            
+            if (token && userStr) {
+                // User is logged in
+                const user = JSON.parse(userStr);
+                authActions.innerHTML = `
+                    <a href="/dashboard.html" class="nav-link">Dashboard</a>
+                    <a href="/quiz.html" class="nav-link">Quizzes</a>
+                    <a href="/games.html" class="nav-link">Games</a>
+                    <span class="nav-link" style="color: #00ff88;">Hi, ${user.username}!</span>
+                    <a href="#" class="nav-link login-btn" onclick="logout(); return false;">Logout</a>
+                `;
+            }
+        });
+
+        // Logout function
+        function logout() {
+            localStorage.removeItem('authToken');
+            localStorage.removeItem('user');
+            sessionStorage.removeItem('authToken');
+            sessionStorage.removeItem('user');
+            window.location.reload();
+        }
+
+        // Initialize AOS (Animate On Scroll)
+        if (typeof AOS !== 'undefined') {
+            AOS.init({
+                duration: 1000,
+                once: true,
+                offset: 100
+            });
+        }
+    </script>
+</body>
+</html>

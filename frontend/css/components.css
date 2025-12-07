@@ -1,0 +1,273 @@
+/* CyberQuest - Component Styles */
+
+/* Navigation */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: rgba(10, 14, 39, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 255, 136, 0.2);
+    padding: 20px 0;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-brand{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.brand-icon {
+    font-size: 32px;
+}
+
+.brand-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 24px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #00ff88 0%, #00aaff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 32px;
+    align-items: center;
+}
+
+.nav-link {
+    color: #e0e6ff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.3s;
+    position: relative;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #00ff88, #00aaff);
+    transition: width 0.3s;
+}
+
+.nav-link:hover {
+    color: #00ff88;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.auth-actions {
+    display: flex;
+    gap: 16px;
+}
+
+.login-btn {
+    padding: 8px 20px;
+    border: 1px solid rgba(0, 255, 136, 0.3);
+    border-radius: 8px;
+}
+
+.signup-btn {
+    padding: 8px 20px;
+    background: linear-gradient(135deg, #00ff88 0%, #00aaff 100%);
+    color: #0a0e27;
+    font-weight: 700;
+    border-radius: 8px;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+}
+
+.hamburger-line {
+    width: 25px;
+    height: 3px;
+    background: #00ff88;
+    border-radius: 2px;
+    transition: all 0.3s;
+}
+
+/* Buttons */
+.btn-primary, .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px 32px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: all 0.3s;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #00ff88 0%, #00aaff 100%);
+    color: #0a0e27;
+    box-shadow: 0 4px 12px rgba(0, 255, 136, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 255, 136, 0.5);
+}
+
+.btn-secondary {
+    background: rgba(26, 31, 58, 0.8);
+    border: 2px solid rgba(0, 255, 136, 0.3);
+    color: #00ff88;
+}
+
+.btn-secondary:hover {
+    background: rgba(0, 255, 136, 0.1);
+    border-color: #00ff88;
+    transform: translateY(-2px);
+}
+
+.btn-lg {
+    padding: 18px40px;
+    font-size: 18px;
+}
+
+.btn-xl {
+    padding: 20px 48px;
+    font-size: 20px;
+}
+
+.btn-icon {
+    font-size: 24px;
+}
+
+/* Cards */
+.feature-card {
+    background: rgba(26, 31, 58, 0.6);
+    border: 1px solid rgba(0, 255, 136, 0.2);
+    border-radius: 16px;
+    padding: 32px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #00ff88, #00aaff);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 32px rgba(0, 255, 136, 0.2);
+    border-color: #00ff88;
+}
+
+.feature-card:hover::before {
+    transform: scaleX(1);
+}
+
+.feature-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 10px rgba(0, 255, 136, 0.5));
+}
+
+.feature-title {
+    font-size: 24px;
+    margin-bottom: 16px;
+    color: #fff;
+}
+
+.feature-description {
+    color: #8b92b8;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.feature-stats {
+    display: flex;
+    gap: 16px;
+}
+
+.feature-stats .stat {
+    padding: 6px 14px;
+    background: rgba(0, 255, 136, 0.1);
+    border-radius: 20px;
+    font-size: 12px;
+    color: #00ff88;
+    font-weight: 600;
+}
+
+/* Testimonial Cards */
+.testimonial-card {
+    background: rgba(26, 31, 58, 0.6);
+    border: 1px solid rgba(0, 255, 136, 0.2);
+    border-radius: 16px;
+    padding: 32px;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 255, 136, 0.2);
+    border-color: #00ff88;
+}
+
+.testimonial-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.testimonial-title {
+    font-size: 20px;
+    margin-bottom: 16px;
+    color: #fff;
+}
+
+.testimonial-content {
+    color: #8b92b8;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.testimonial-meta {
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.highlight-text {
+    color: #00ff88;
+    font-weight: 600;
+}
