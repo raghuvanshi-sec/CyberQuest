@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - CyberQuest</title>
+    <link rel="icon" href="/images/logo.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            color: #e0e6ff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        
+        /* Header */
+        .header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 32px; padding: 20px;
+            background: rgba(26, 31, 58, 0.6); backdrop-filter: blur(10px);
+            border-radius: 16px; border: 1px solid rgba(0, 255, 136, 0.2);
+            position: relative; z-index: 100;
+        }
+        .logo h1 {
+            font-size: 24px;
+            background: linear-gradient(135deg, #00ff88 0%, #00aaff 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-links { display: flex; gap: 24px; align-items: center; }
+        .nav-links a { color: #b4bae0; text-decoration: none; font-size: 14px; transition: color 0.3s; }
+        .nav-links a:hover { color: #00ff88; }
+        .nav-links a.active { color: #00ff88; font-weight: 600; }
+
+        /* Profile Layout */
+        .profile-grid {
+            display: grid; grid-template-columns: 280px 1fr; gap: 24px;
+        }
+        
+        .profile-sidebar {
+            background: rgba(26, 31, 58, 0.7); backdrop-filter: blur(20px);
+            border-radius: 16px; padding: 20px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            height: fit-content;
+        }
+        
+        .sidebar-item {
+            display: flex; align-items: center; gap: 12px;
+            padding: 12px 16px; margin-bottom: 8px;
+            border-radius: 8px; color: #b4bae0; cursor: pointer;
+            transition: all 0.3s;
+        }
+        .sidebar-item:hover, .sidebar-item.active {
+            background: rgba(0, 255, 136, 0.1); color: #00ff88;
+        }
+        .sidebar-item i { width: 20px; text-align: center; }
+
+        .profile-content {
+            display: flex; flex-direction: column; gap: 24px;
+        }
+        
+        .card {
+            background: rgba(26, 31, 58, 0.7); backdrop-filter: blur(20px);
+            border-radius: 16px; padding: 32px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+        }
+        .card-header { margin-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 16px; }
+        .card-title { font-size: 20px; color: #fff; margin-bottom: 4px; }
+        .card-subtitle { color: #8b92b8; font-size: 14px; }
+        
+        /* Stats (New) */
+        .header-stats {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+            margin-bottom: 24px;
+        }
+        .stat-card {
+            background: rgba(10, 14, 39, 0.4); padding: 16px; border-radius: 12px; text-align: center;
+            border: 1px solid rgba(0, 255, 136, 0.1);
+        }
+        .stat-val { font-size: 24px; font-weight: 700; color: #00ff88; }
+        .stat-lbl { font-size: 12px; color: #8b92b8; }
+
+        /* Forms */
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; color: #b4bae0; font-size: 14px; }
+        input[type="text"], input[type="email"], input[type="password"] {
+            width: 100%; padding: 12px 16px;
+            background: rgba(10, 14, 39, 0.6);
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            border-radius: 8px; color: #e0e6ff; font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        input:focus { outline: none; border-color: #00ff88; }
+        
+        .btn {
+            padding: 12px 24px; border: none; border-radius: 8px;
+            font-weight: 600; cursor: pointer; transition: all 0.3s;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #00ff88 0%, #00aaff 100%); color: #0a0e27;
+        }
+        .btn-primary:hover { box-shadow: 0 4px 12px rgba(0, 255, 136, 0.3); }
+
+        /* Avatar Section */
+        .avatar-section { display: flex; align-items: center; gap: 24px; margin-bottom: 32px; }
+        .avatar-preview {
+            width: 100px; height: 100px; border-radius: 50%;
+            background: #0a0e27; border: 2px solid #00ff88;
+            overflow: hidden; display: flex; align-items: center; justify-content: center;
+        }
+        .avatar-preview img { width: 100%; height: 100%; object-fit: cover; }
+        .avatar-preview span { font-size: 40px; }
+        .avatar-actions { display: flex; flex-direction: column; gap: 8px; }
+        .btn-upload {
+            background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2);
+            position: relative; overflow: hidden;
+        }
+        .btn-upload input {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;
+        }
+        .btn-remove { color: #ff00aa; background: none; font-size: 14px; cursor: pointer; text-decoration: underline; border: none; }
+
+        /* Alerts */
+        .alert {
+            padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; font-size: 14px;
+            display: none;
+        }
+        .alert-success { background: rgba(0, 255, 136, 0.1); color: #00ff88; border: 1px solid rgba(0, 255, 136, 0.2); }
+        .alert-error { background: rgba(255, 0, 170, 0.1); color: #ff00aa; border: 1px solid rgba(255, 0, 170, 0.2); }
+
+        @media (max-width: 768px) {
+            .profile-grid { grid-template-columns: 1fr; }
+            .header { flex-direction: column; gap: 16px; }
+        }
+
+        /* Appearance Controls */
+        .color-options { display: flex; gap: 12px; }
+        .color-option {
+            width: 32px; height: 32px; border-radius: 50%;
+            background: var(--color); cursor: pointer;
+            border: 2px solid transparent; transition: all 0.2s;
+        }
+        .color-option.active { border-color: #fff; transform: scale(1.1); box-shadow: 0 0 10px var(--color); }
+        
+        .toggle-switch {
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(10, 14, 39, 0.6); padding: 12px 16px;
+            border-radius: 8px; border: 1px solid rgba(0, 255, 136, 0.2);
+        }
+        .switch {
+            position: relative; display: inline-block; width: 48px; height: 24px;
+        }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #0a0e27; transition: .4s;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .slider:before {
+            position: absolute; content: ""; height: 18px; width: 18px;
+            left: 2px; bottom: 2px; background-color: white; transition: .4s;
+        }
+        input:checked + .slider { background-color: #00ff88; border-color: #00ff88; }
+        input:checked + .slider:before { transform: translateX(24px); }
+        .slider.round { border-radius: 24px; }
+        .slider.round:before { border-radius: 50%; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo"><h1>🛡️ CyberQuest</h1></div>
+            <div class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="quiz.html">Quizzes</a>
+                <a href="games.html">Games</a>
+                <a href="badges.html">Badges</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                
+                <!-- Profile Dropdown -->
+                <div class="profile-dropdown">
+                    <button class="profile-button">
+                        <span class="profile-icon">👤</span>
+                        <span>Profile</span>
+                    </button>
+                    <div class="profile-menu">
+                        <div class="profile-menu-header">
+                            <h4 id="dropdown-username">User</h4>
+                            <p id="dropdown-email">user@email.com</p>
+                        </div>
+                        <div class="profile-stats">
+                            <div class="profile-stat">
+                                <div class="profile-stat-value xp">0</div>
+                                <div class="profile-stat-label">XP</div>
+                            </div>
+                            <div class="profile-stat">
+                                <div class="profile-stat-value badges">0</div>
+                                <div class="profile-stat-label">Badges</div>
+                            </div>
+                        </div>
+                        <div class="profile-menu-items">
+                            <a href="profile.html" class="profile-menu-item"><i>👤</i><span>My Profile</span></a>
+                            <a href="profile.html#appearance" class="profile-menu-item"><i>⚙️</i><span>Settings</span></a>
+                            <div class="profile-menu-divider"></div>
+                            <a href="#" class="profile-menu-item" onclick="logout(); return false;" style="color: #ff00aa;"><i>🚪</i><span>Logout</span></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-grid">
+            <div class="profile-sidebar">
+                <div class="sidebar-item active" onclick="showSection('profile')">
+                    <i>👤</i> Edit Profile
+                </div>
+                <div class="sidebar-item" onclick="showSection('security')">
+                    <i>🔒</i> Security
+                </div>
+                <div class="sidebar-item" onclick="showSection('appearance')">
+                    <i>⚙️</i> Website Settings
+                </div>
+            </div>
+
+            <div class="profile-content">
+                <!-- Profile Section -->
+                <div id="section-profile" class="card">
+                    <!-- ... existing profile content ... -->
+                    <div class="card-header">
+                        <h2 class="card-title">Profile Settings</h2>
+                        <p class="card-subtitle">Update your personal information</p>
+                    </div>
+
+                    <div class="alert" id="profile-alert"></div>
+
+                    <div class="avatar-section">
+                        <div class="avatar-preview" id="avatar-preview">
+                            <span id="avatar-placeholder">👤</span>
+                            <img id="avatar-img" src="" style="display: none;">
+                        </div>
+                        <div class="avatar-actions">
+                            <button class="btn btn-upload">
+                                Change Avatar
+                                <input type="file" id="avatar-input" accept="image/*">
+                            </button>
+                            <button class="btn-remove" onclick="removeAvatar()">Remove Avatar</button>
+                        </div>
+                    </div>
+
+                    <form id="profile-form">
+                        <div class="form-group">
+                            <label>Username</label>
+                            <input type="text" id="username" required minlength="3">
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="btn-save-profile">Save Changes</button>
+                    </form>
+                </div>
+
+                <!-- Security Section -->
+                <div id="section-security" class="card" style="display: none;">
+                    <div class="card-header">
+                        <h2 class="card-title">Security</h2>
+                        <p class="card-subtitle">Manage your password and account security</p>
+                    </div>
+
+                    <div class="alert" id="security-alert"></div>
+
+                    <form id="password-form">
+                        <div class="form-group">
+                            <label>Current Password</label>
+                            <input type="password" id="current-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label>New Password</label>
+                            <input type="password" id="new-password" required minlength="8">
+                            <small style="color:#8b92b8; display:block; margin-top:4px;">At least 8 chars, 1 uppercase, 1 symbol</small>
+                        </div>
+                        <div class="form-group">
+                            <label>Confirm New Password</label>
+                            <input type="password" id="confirm-password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="btn-change-password">Update Password</button>
+                    </form>
+                </div>
+
+                <!-- Appearance Section -->
+                <div id="section-appearance" class="card" style="display: none;">
+                    <div class="card-header">
+                        <h2 class="card-title">Website Settings</h2>
+                        <p class="card-subtitle">Customize your CyberQuest experience</p>
+                    </div>
+                    <div class="form-group">
+                        <label>Theme Mode</label>
+                        <div class="theme-options" style="display: flex; gap: 10px; margin-bottom: 20px;">
+                            <div class="theme-option active" onclick="selectPreset(this, 'cyber')" style="padding: 10px 20px; border: 1px solid #00ff88; border-radius: 8px; cursor: pointer; background: rgba(0,255,136,0.1);">Cyber</div>
+                            <div class="theme-option" onclick="selectPreset(this, 'dark')" style="padding: 10px 20px; border: 1px solid #555; border-radius: 8px; cursor: pointer; background: #222;">Dark</div>
+                            <div class="theme-option" onclick="selectPreset(this, 'dracula')" style="padding: 10px 20px; border: 1px solid #bd93f9; border-radius: 8px; cursor: pointer; background: #282a36; color: #f8f8f2;">Dracula</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Accent Color</label>
+                        <div class="color-options">
+                            <div class="color-option active" style="--color: #00ff88;" onclick="selectColor(this, '#00ff88')"></div>
+                            <div class="color-option" style="--color: #00aaff;" onclick="selectColor(this, '#00aaff')"></div>
+                            <div class="color-option" style="--color: #aaff00;" onclick="selectColor(this, '#aaff00')"></div>
+                            <div class="color-option" style="--color: #ff00aa;" onclick="selectColor(this, '#ff00aa')"></div>
+                            <div class="color-option" style="--color: #aa00ff;" onclick="selectColor(this, '#aa00ff')"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Animations</label>
+                        <div class="toggle-switch">
+                            <span>Enable Background Effects</span>
+                            <label class="switch">
+                                <input type="checkbox" id="animation-toggle" checked onchange="updateAnimState(this.checked)">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-primary" onclick="applySettings()" style="width: auto; padding: 10px 30px;">Apply Changes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab Switching
+        function showSection(sectionId) {
+            document.querySelectorAll('.card').forEach(el => el.style.display = 'none');
+            document.getElementById('section-' + sectionId).style.display = 'block';
+            
+            document.querySelectorAll('.sidebar-item').forEach(el => el.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+        }
+
+        // Settings State
+        let pendingColor = localStorage.getItem('accentColor') || '#00ff88';
+        let pendingPreset = localStorage.getItem('themePreset') || 'cyber';
+        let pendingAnim = localStorage.getItem('enableAnimations') !== 'false';
+
+        // Select Color (UI Only)
+        function selectColor(el, color) {
+            document.querySelectorAll('.color-option').forEach(opt => opt.classList.remove('active'));
+            el.classList.add('active');
+            pendingColor = color;
+        }
+
+        // Select Preset (UI Only)
+        function selectPreset(el, preset) {
+            document.querySelectorAll('.theme-option').forEach(opt => {
+                opt.style.borderColor = '#555'; // Reset border
+                opt.classList.remove('active');
+            });
+            el.classList.add('active');
+            el.style.borderColor = '#00ff88'; // Highlight
+            pendingPreset = preset;
+        }
+
+        // Update Animation State
+        function updateAnimState(checked) {
+            pendingAnim = checked;
+        }
+
+        // Apply Changes
+        function applySettings() {
+            if (window.setTheme) window.setTheme(pendingColor, pendingPreset);
+            if (window.toggleAnimations) window.toggleAnimations(pendingAnim);
+            
+            // Redirect to home page (Dashboard)
+            window.location.href = 'dashboard.html';
+        }
+
+        // Initialize Settings UI
+        document.addEventListener('DOMContentLoaded', () => {
+             const savedColor = localStorage.getItem('accentColor') || '#00ff88';
+             const savedPreset = localStorage.getItem('themePreset') || 'cyber';
+             const savedAnim = localStorage.getItem('enableAnimations') !== 'false';
+             
+             // Restore Color UI
+             const colorOptions = document.querySelectorAll('.color-option');
+             colorOptions.forEach(opt => {
+                 if(opt.getAttribute('style').includes(savedColor)) {
+                     opt.classList.add('active');
+                 } else {
+                     opt.classList.remove('active');
+                 }
+             });
+
+             // Restore Preset UI
+             const themeOptions = document.querySelectorAll('.theme-option');
+             themeOptions.forEach(opt => {
+                 // Simple text check or attribute check.
+                 // We rely on order or click handlers. 
+                 // Let's match by innerText (lowercase) or just logic:
+                 const layout = opt.innerText.toLowerCase();
+                 if(layout === savedPreset) {
+                     opt.classList.add('active');
+                     opt.style.borderColor = '#00ff88';
+                 } else {
+                     opt.classList.remove('active');
+                     opt.style.borderColor = '#555'; // Default border
+                 }
+             });
+             
+             const animToggle = document.getElementById('animation-toggle');
+             if(animToggle) animToggle.checked = savedAnim;
+             
+             // Initial State
+             pendingColor = savedColor;
+             pendingPreset = savedPreset;
+             pendingAnim = savedAnim;
+
+             // Hash Navigation
+             const hash = window.location.hash.replace('#', '');
+             if (hash && document.getElementById('section-' + hash)) {
+                 showSection(hash);
+                 // Highlight Sidebar
+                 if (hash === 'appearance') {
+                    const items = document.querySelectorAll('.sidebar-item');
+                    if (items.length > 0) {
+                        items.forEach(i => i.classList.remove('active'));
+                        items[items.length - 1].classList.add('active');
+                    }
+                 }
+             }
+        });
+
+        // Auth & Data Loading
+        const token = localStorage.getItem('authToken') || sessionStorage.getItem('authToken');
+        
+        async function loadUserData() {
+            // ... (keep existing)
+
+            if (!token) return window.location.href = 'login.html';
+            
+            try {
+                const res = await fetch('/api/auth/me', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                
+                if (data.success) {
+                    const user = data.data.user;
+                    const badges = data.data.badges;
+
+                    // Form Data
+                    document.getElementById('username').value = user.username;
+                    document.getElementById('email').value = user.email;
+                    
+                    if (user.avatar_url) {
+                        document.getElementById('avatar-img').src = user.avatar_url;
+                        document.getElementById('avatar-img').style.display = 'block';
+                        document.getElementById('avatar-placeholder').style.display = 'none';
+                    }
+
+                    // Stats (If elements exist)
+                    // We need to inject the stats HTML first or just rely on the API data
+                    // Let's dynamically add the Stats section to the "profile" tab or sidebar if not present?
+                    // actually, I added current .header-stats classes in CSS, but check HTML.
+                    // HTML shows <div id="section-profile">...
+                    // I will insert stats above the form in the Profile section.
+                    
+                    const statsHtml = `
+                        <div class="header-stats">
+                            <div class="stat-card">
+                                <div class="stat-val">${user.level || 1}</div>
+                                <div class="stat-lbl">Level</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-val">${user.xp || 0}</div>
+                                <div class="stat-lbl">XP</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-val">${badges.count || 0}</div>
+                                <div class="stat-lbl">Badges</div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    // Prepend stats to profile section (only once)
+                    const profileSection = document.getElementById('section-profile');
+                    if(!profileSection.querySelector('.header-stats')) {
+                       const header = profileSection.querySelector('.card-header');
+                       header.insertAdjacentHTML('afterend', statsHtml); 
+                    }
+                }
+            } catch (e) { console.error(e); }
+        }
+
+        // Profile Update
+        document.getElementById('profile-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('btn-save-profile');
+            const alert = document.getElementById('profile-alert');
+            
+            btn.disabled = true;
+            btn.textContent = 'Saving...';
+            
+            try {
+                const res = await fetch('/api/users/profile', {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        username: document.getElementById('username').value,
+                        email: document.getElementById('email').value
+                    })
+                });
+                
+                const data = await res.json();
+                
+                alert.style.display = 'block';
+                alert.className = `alert ${data.success ? 'alert-success' : 'alert-error'}`;
+                alert.textContent = data.success ? 'Profile updated successfully!' : (data.error || 'Failed to update');
+                
+            } catch (error) {
+                alert.style.display = 'block';
+                alert.className = 'alert alert-error';
+                alert.textContent = 'Connection error';
+            }
+            
+            btn.disabled = false;
+            btn.textContent = 'Save Changes';
+        });
+
+        // Avatar Upload
+        document.getElementById('avatar-input').addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            
+            const formData = new FormData();
+            formData.append('avatar', file);
+            
+            try {
+                const res = await fetch('/api/users/avatar', {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` },
+                    body: formData
+                });
+                const data = await res.json();
+                
+                if (data.success) {
+                    document.getElementById('avatar-img').src = data.data.avatar_url;
+                    document.getElementById('avatar-img').style.display = 'block';
+                    document.getElementById('avatar-placeholder').style.display = 'none';
+                    // force refresh profile dropdown logic if needed, or reload
+                } else {
+                    alert(data.error);
+                }
+            } catch (e) { console.error(e); }
+        });
+
+        async function removeAvatar() {
+            if(!confirm('Are you sure?')) return;
+            try {
+                await fetch('/api/users/avatar', {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                window.location.reload();
+            } catch(e) {}
+        }
+
+        // Password Update
+        document.getElementById('password-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('btn-change-password');
+            const alert = document.getElementById('security-alert');
+            
+            const currentObj = document.getElementById('current-password');
+            const newObj = document.getElementById('new-password');
+            const confirmObj = document.getElementById('confirm-password');
+            
+            if(newObj.value !== confirmObj.value) {
+                alert.style.display = 'block';
+                alert.className = 'alert alert-error';
+                alert.textContent = "Passwords do not match";
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = 'Updating...';
+            
+            try {
+                const res = await fetch('/api/auth/change-password', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        currentPassword: currentObj.value,
+                        newPassword: newObj.value,
+                        confirmPassword: confirmObj.value
+                    })
+                });
+                
+                const data = await res.json();
+                
+                alert.style.display = 'block';
+                alert.className = `alert ${data.success ? 'alert-success' : 'alert-error'}`;
+                alert.textContent = data.success ? 'Password updated successfully!' : (data.error || 'Failed to update');
+                
+                if(data.success) {
+                    currentObj.value = '';
+                    newObj.value = '';
+                    confirmObj.value = '';
+                }
+                
+            } catch (error) {
+                alert.style.display = 'block';
+                alert.className = 'alert alert-error';
+                alert.textContent = 'Connection error';
+            }
+            
+            btn.disabled = false;
+            btn.textContent = 'Update Password';
+        });
+
+        loadUserData();
+    </script>
+    
+    <!-- Shared Scripts -->
+    <link rel="stylesheet" href="/css/profile-dropdown.css">
+    <script src="/js/theme.js"></script>
+    <script src="/js/profile-dropdown.js"></script>
+    <!-- CyberBear AI Chatbot -->
+    <link rel="stylesheet" href="/css/chatbot.css">
+    <script src="/js/chatbot.js"></script>
+</body>
+</html>

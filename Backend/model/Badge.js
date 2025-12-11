@@ -129,7 +129,7 @@ badgeSchema.virtual('categoryEmoji').get(function() {
         beginner: '🎯',
         achievement: '🏆',
         milestone: '⭐',
-        expert: '👨‍💻'
+        expert: '👨💻'
     };
     return emojis[this.category] || '🏅';
 });
@@ -419,4 +419,5 @@ badgeSchema.pre('save', function(next) {
     next();
 });
 
-module.exports = mongoose.model('Badge', badgeSchema);
+// Check if model already exists to prevent OverwriteModelError
+module.exports = mongoose.models.Badge || mongoose.model('Badge', badgeSchema);

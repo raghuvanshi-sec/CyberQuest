@@ -4,7 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - CyberQuest</title>
+    <link rel="icon" href="/images/logo.jpg">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/background.css">
     <style>
         * {
             margin: 0;
@@ -36,11 +38,14 @@
             backdrop-filter: blur(10px);
             border-radius: 16px;
             border: 1px solid rgba(0, 255, 136, 0.2);
+            position: relative;
+            z-index: 100;
         }
 
         .logo h1 {
             font-size: 24px;
             background: linear-gradient(135deg, #00ff88 0%, #00aaff 100%);
+            background-clip: text;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -340,14 +345,47 @@
                 <h1>🛡️ CyberQuest</h1>
             </div>
             <div class="nav-links">
+                <a href="index.html">Home</a>
                 <a href="dashboard.html">Dashboard</a>
                 <a href="quiz.html">Quizzes</a>
                 <a href="games.html">Games</a>
                 <a href="badges.html">Badges</a>
                 <a href="leaderboard.html">Leaderboard</a>
                 <a href="tools.html">Tools</a>
-                <a href="#" class="btn-logout" onclick="logout()">Logout</a>
-            </div>
+                
+                <!-- Profile Dropdown -->
+                <div class="profile-dropdown">
+                    <button class="profile-button">
+                        <span class="profile-icon">👤</span>
+                        <span>Profile</span>
+                    </button>
+                    <div class="profile-menu">
+                        <div class="profile-menu-header">
+                            <h4 id="dropdown-username">User</h4>
+                            <p id="dropdown-email">user@email.com</p>
+                        </div>
+                        
+                        <div class="profile-stats">
+                            <div class="profile-stat">
+                                <div class="profile-stat-value xp">0</div>
+                                <div class="profile-stat-label">XP</div>
+                            </div>
+                            <div class="profile-stat">
+                                <div class="profile-stat-value badges">0</div>
+                                <div class="profile-stat-label">Badges</div>
+                            </div>
+                        </div>
+                        
+                        <div class="profile-menu-items">
+                            <a href="profile.html" class="profile-menu-item"><i>👤</i><span>My Profile</span></a>
+                            <a href="badges.html" class="profile-menu-item"><i>🏆</i><span>My Badges</span></a>
+                            <a href="profile.html#appearance" class="profile-menu-item"><i>⚙️</i><span>Website Settings</span></a>
+                            <div class="profile-menu-divider"></div>
+                            <a href="#" class="profile-menu-item" onclick="logout(); return false;" style="color: #ff00aa;"><i>🚪</i><span>Logout</span></a>
+                        </div>
+                    </div>
+                </div>
+                </div>
         </div>
 
         <div class="welcome-section">
@@ -446,7 +484,16 @@
                 <!-- Will be populated by JavaScript -->
             </div>
         </div>
+        <div class="card" style="margin-top: 24px;">
+            <h2 class="card-title">Skill Analytics</h2>
+            <div style="height: 300px; position: relative;">
+                <canvas id="skillsChart"></canvas>
+            </div>
+        </div>
     </div>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <script>
         function logout() {
@@ -470,45 +517,162 @@
 
         // Load dashboard data
         async function loadDashboard() {
-            const auth = checkAuth();
-            if (!auth) return;
+            const token = checkAuth()?.token;
+            if (!token) return;
 
-            document.getElementById('user-name').textContent = auth.user.username;
+            try {
+                // Fetch user data including stats and badges
+                const response = await fetch('/api/auth/me', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
 
-            // Set user stats from demo user
-            document.getElementById('current-level').textContent = auth.user.level || 1;
-            document.getElementById('next-level').textContent = (auth.user.level || 1) + 1;
-            document.getElementById('current-xp').textContent = auth.user.xp || 0;
+                if (!response.ok) {
+                    if (response.status === 401 || response.status === 403) {
+                        // Token invalid/expired - force logout
+                        console.warn('Session expired, redirecting to login...');
+                        logout();
+                        return;
+                    }
+                    throw new Error('Failed to load user data');
+                }
+
+                const data = await response.json();
+                const user = data.data.user;
+                const badges = data.data.badges;
+
+                document.getElementById('user-name').textContent = user.username;
+
+                // Update Stats
+                document.getElementById('total-score').textContent = user.progress?.totalScore || 0;
+                document.getElementById('quizzes-completed').textContent = user.progress?.quizzesCompleted || 0;
+                document.getElementById('games-played').textContent = user.progress?.gamesCompleted || 0;
+                document.getElementById('badges-earned').textContent = badges.count || 0;
+
+                // Update Level Progress
+                const currentLevel = user.level || 1;
+                const nextLevel = currentLevel + 1;
+                const currentXp = user.xp || 0;
+                const requiredXp = currentLevel * 100; // Formula from backend
+                const progressPercent = Math.min((currentXp / requiredXp) * 100, 100);
+
+                document.getElementById('current-level').textContent = currentLevel;
+                document.getElementById('next-level').textContent = nextLevel;
+                document.getElementById('current-xp').textContent = currentXp;
+                document.getElementById('required-xp').textContent = requiredXp;
+                document.getElementById('level-progress').style.width = `${progressPercent}%`;
+
+                // Update Recent Activity (Mock for now, or fetch if available)
+                // Leaving static for now as per plan, but could verify if backend provides it?
+                // Backend /me does not provide activity log.
+
+                // Update Latest Achievements
+                const achievementsGrid = document.getElementById('achievements');
+                if (badges.recent && Array.isArray(badges.recent) && badges.recent.length > 0) {
+                    achievementsGrid.innerHTML = badges.recent.map(ub => {
+                        const badge = ub.badgeId;
+                        if (!badge) return ''; // Skip invalid badge references
+                        
+                        return `
+                        <div class="achievement-badge" title="${badge.description || 'Achievement'}">
+                            <div class="achievement-icon">${badge.iconName || '🏆'}</div>
+                            <div class="achievement-name">${badge.name || 'Badge'}</div>
+                        </div>
+                        `;
+                    }).join('');
+                } else {
+                    achievementsGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #8b92b8;">No badges earned yet. Start playing!</p>';
+                }
+
+                // Render Analytics Chart
+                renderChart(user.progress?.categoryStats);
+
+            } catch (error) {
+                console.error('Dashboard load error:', error);
+                // Fallback to local storage or show error?? 
+                // Mostly already handled by initial stale data if we don't clear it.
+            }
+        }
+
+        function renderChart(stats) {
+            const ctx = document.getElementById('skillsChart').getContext('2d');
             
-            // Calculate progress
-            const xp = auth.user.xp || 0;
-            const requiredXp = (auth.user.level || 1) * 100;
-            const progress = Math.min((xp / requiredXp) * 100, 100);
-            document.getElementById('level-progress').style.width = progress + '%';
-            document.getElementById('required-xp').textContent = requiredXp;
+            // Default data if stats are missing
+            const easyScore = stats?.easy?.averageScore || 0;
+            const mediumScore = stats?.medium?.averageScore || 0;
+            const hardScore = stats?.hard?.averageScore || 0;
 
-            // Load achievements (sample badges)
-            const achievementsGrid = document.getElementById('achievements');
-            const sampleAchievements = [
-                { icon: '🎯', name: 'First Quiz', locked: false },
-                { icon: '🎮', name: 'First Game', locked: false },
-                { icon: '🔐', name: 'Rookie', locked: false },
-                { icon: '🏆', name: 'Champion', locked: true },
-                { icon: '⭐', name: 'Expert', locked: true },
-                { icon: '💎', name: 'Master', locked: true },
-                { icon: '👑', name: 'Legend', locked: true },
-                { icon: '🚀', name: 'Pro', locked: true }
-            ];
+            const easyCount = stats?.easy?.quizzesCompleted || 0;
+            const mediumCount = stats?.medium?.quizzesCompleted || 0;
+            const hardCount = stats?.hard?.quizzesCompleted || 0;
 
-            achievementsGrid.innerHTML = sampleAchievements.map(achievement => `
-                <div class="achievement-badge ${achievement.locked ? 'locked' : ''}">
-                    <div class="achievement-icon">${achievement.icon}</div>
-                    <div class="achievement-name">${achievement.name}</div>
-                </div>
-            `).join('');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Beginner', 'Intermediate', 'Expert'],
+                    datasets: [
+                        {
+                            label: 'Average Score (%)',
+                            data: [easyScore, mediumScore, hardScore],
+                            backgroundColor: 'rgba(0, 255, 136, 0.5)',
+                            borderColor: '#00ff88',
+                            borderWidth: 1,
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: 'Quizzes Completed',
+                            data: [easyCount, mediumCount, hardCount],
+                            backgroundColor: 'rgba(0, 170, 255, 0.5)',
+                            borderColor: '#00aaff',
+                            borderWidth: 1,
+                            yAxisID: 'y1'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { color: '#e0e6ff' } }
+                    },
+                    scales: {
+                        y: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            max: 100,
+                            title: { display: true, text: 'Score', color: '#00ff88' },
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#b4bae0' }
+                        },
+                        y1: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            title: { display: true, text: 'Count', color: '#00aaff' },
+                            grid: { drawOnChartArea: false },
+                            ticks: { color: '#b4bae0' }
+                        },
+                        x: {
+                            ticks: { color: '#b4bae0' },
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
         }
 
         window.addEventListener('DOMContentLoaded', loadDashboard);
     </script>
+
+    <!-- Profile Dropdown -->
+    <link rel="stylesheet" href="/css/profile-dropdown.css?v=2">
+    <script src="/js/theme.js"></script>
+    <script src="/js/profile-dropdown.js?v=2"></script>
+
+    <!-- CyberBear AI Chatbot -->
+    <link rel="stylesheet" href="/css/chatbot.css">
+    <script src="/js/chatbot.js"></script>
+    <!-- Background Animation -->
+    <script src="/js/background-animation.js"></script>
 </body>
 </html>

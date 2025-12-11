@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mini Games - CyberQuest</title>
+    <link rel="icon" href="/images/logo.jpg">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -28,11 +29,14 @@
             backdrop-filter: blur(10px);
             border-radius: 16px;
             border: 1px solid rgba(0, 255, 136, 0.2);
+            position: relative;
+            z-index: 100;
         }
 
         .logo h1 {
             font-size: 24px;
             background: linear-gradient(135deg, #00ff88 0%, #00aaff 100%);
+            background-clip: text;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -51,11 +55,11 @@
         }
 
         .nav-links a:hover { color: #00ff88; }
-
         .page-title {
             font-size: 36px;
             margin-bottom: 8px;
             background: linear-gradient(135deg, #00ff88 0%, #00aaff 100%);
+            background-clip: text;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -172,6 +176,114 @@
             .games-grid { grid-template-columns: 1fr; }
             .header { flex-direction: column; gap: 16px; }
         }
+
+        /* Game Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1f3a 0%, #151932 100%);
+            margin: 5% auto;
+            padding: 0;
+            border: 1px solid #00ff88;
+            width: 90%;
+            max-width: 800px;
+            border-radius: 16px;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.2);
+            position: relative;
+            animation: modalSlide 0.3s ease-out;
+            color: #e0e6ff;
+        }
+
+        @keyframes modalSlide {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title { font-size: 24px; font-weight: 700; color: #fff; }
+        .close-btn { color: #8b92b8; font-size: 28px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .close-btn:hover { color: #ff00aa; }
+
+        .game-area { padding: 32px; min-height: 400px; display: flex; flex-direction: column; }
+        
+        .game-status-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 12px 20px;
+            border-radius: 8px;
+        }
+        
+        .timer-box { font-family: monospace; font-size: 20px; color: #ffaa00; }
+        .score-box { font-weight: 700; color: #00ff88; }
+        .round-box { color: #00aaff; }
+
+        /* Game Specific Styles */
+        /* Password Game */
+        .password-input-group { margin-bottom: 24px; }
+        .password-input {
+            width: 100%; padding: 16px; font-size: 18px;
+            background: rgba(255, 255, 255, 0.05); border: 2px solid #00aaff;
+            border-radius: 8px; color: #fff; outline: none;
+        }
+        .req-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-top: 20px; }
+        .req-item { font-size: 14px; padding: 8px; border-radius: 6px; background: rgba(255,0,0,0.1); color: #ff5555; transition: 0.3s; display: flex; align-items: center; gap: 8px; }
+        .req-item.met { background: rgba(0,255,136,0.1); color: #00ff88; }
+
+        /* Phishing Game */
+        .email-client { background: #fff; color: #333; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+        .email-header { margin-bottom: 16px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .email-from { font-size: 14px; color: #666; }
+        .email-subject { font-weight: 700; font-size: 18px; margin: 4px 0; }
+        .email-body { line-height: 1.6; font-size: 15px; }
+        .phishing-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .btn-phish { padding: 15px; font-size: 18px; border-radius: 8px; cursor: pointer; border: none; font-weight: bold; transition: 0.2s; }
+        .btn-safe { background: #00ff88; color: #004400; }
+        .btn-fake { background: #ff00aa; color: #440022; }
+        
+        /* Network Game */
+        .scenario-box { font-size: 18px; margin-bottom: 24px; line-height: 1.6; }
+        .options-grid { display: grid; gap: 12px; }
+        .option-btn {
+            background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 16px; text-align: left; color: #fff; border-radius: 8px; cursor: pointer; transition: 0.2s;
+        }
+        .option-btn:hover { background: rgba(0, 170, 255, 0.2); border-color: #00aaff; }
+
+        /* Feedback */
+        .feedback-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center;
+            flex-direction: column; z-index: 10; border-radius: 16px;
+        }
+        .feedback-correct { color: #00ff88; font-size: 48px; margin-bottom: 16px; }
+        .feedback-wrong { color: #ff00aa; font-size: 48px; margin-bottom: 16px; }
+
+        .game-over-summary { text-align: center; }
+        .final-score { font-size: 64px; color: #00ff88; font-weight: 700; margin: 20px 0; }
+        .btn-close-modal {
+            background: white; color: #0a0e27; padding: 12px 32px; border: none;
+            border-radius: 24px; font-weight: bold; font-size: 16px; cursor: pointer; margin-top: 20px;
+        }
     </style>
 </head>
 <body>
@@ -185,6 +297,39 @@
                 <a href="badges.html">Badges</a>
                 <a href="leaderboard.html">Leaderboard</a>
                 <a href="tools.html">Tools</a>
+                
+                <!-- Profile Dropdown -->
+                <div class="profile-dropdown" style="margin-left: 16px;">
+                    <button class="profile-button">
+                        <span class="profile-icon">👤</span>
+                        <span>Profile</span>
+                    </button>
+                    <div class="profile-menu">
+                        <div class="profile-menu-header">
+                            <h4 id="dropdown-username">User</h4>
+                            <p id="dropdown-email">user@email.com</p>
+                        </div>
+                        <div class="profile-stats">
+                            <div class="profile-stat">
+                                <div class="profile-stat-value xp">0</div>
+                                <div class="profile-stat-label">XP</div>
+                            </div>
+                            <div class="profile-stat">
+                                <div class="profile-stat-value badges">0</div>
+                                <div class="profile-stat-label">Badges</div>
+                            </div>
+                        </div>
+                        <div class="profile-menu-items">
+                            <a href="profile.html" class="profile-menu-item"><i>👤</i><span>Your Profile</span></a>
+                            <a href="badges.html" class="profile-menu-item"><i>🏆</i><span>Badges Earned</span></a>
+                            <a href="progress.html" class="profile-menu-item"><i>📊</i><span>Progress Report</span></a>
+                            <a href="analytics.html" class="profile-menu-item"><i>📈</i><span>Analytics & Graph</span></a>
+                            <div class="profile-menu-divider"></div>
+                            <a href="profile.html#appearance" class="profile-menu-item"><i>⚙️</i><span>Website Settings</span></a>
+                            <a href="#" class="profile-menu-item" onclick="logout(); return false;" style="color: #ff00aa;"><i>🚪</i><span>Logout</span></a>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -201,7 +346,34 @@
         </div>
     </div>
 
+        <div id="game-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <span class="modal-title" id="modal-game-title">Game Title</span>
+                    <span class="close-btn" onclick="closeModal()">&times;</span>
+                </div>
+                <div class="game-area" id="game-area">
+                    <!-- Dynamic Game Content -->
+                </div>
+                <!-- Feedback Overlay -->
+                <div id="feedback-overlay" class="feedback-overlay">
+                    <div id="feedback-icon"></div>
+                    <div id="feedback-text" style="font-size: 24px; color: white;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
+        // Global Game State
+        let currentGame = null;
+        let gameSessionId = null;
+        let gameTimer = null;
+        let currentRound = 0;
+        let totalScore = 0;
+        let gameData = null;
+        let startTime = null;
+
         function checkAuth() {
             const token = localStorage.getItem('authToken') || sessionStorage.getItem('authToken');
             if (!token) {
@@ -211,35 +383,382 @@
             return token;
         }
 
-        const sampleGames = [
-            { icon: '🔐', title: 'Password Strength Challenge', description: 'Test and improve your password creation skills. Learn what makes a password strong and crack weak ones!', difficulty: 'easy', type: 'password' },
-            { icon: '🎣', title: 'Phishing Email Detective', description: 'Identify phishing attempts and protect yourself from social engineering attacks. Can you spot the fake emails?', difficulty: 'medium', type: 'phishing' },
-            { icon: '🌐', title: 'Network Defense Puzzle', description: 'Build secure network defenses and stop cyber attacks. Understand firewalls, ports, and network security.', difficulty: 'hard', type: 'network' },
-            { icon: '💀', title: 'Malware Identification', description: 'Learn to recognize different types of malware and understand how they work and spread.', difficulty: 'medium', type: 'malware' },
-            { icon: '🔒', title: 'Encryption Challenge', description: 'Master encryption techniques and learn how to protect sensitive data from unauthorized access.', difficulty: 'hard', type: 'encryption' }
-        ];
-
         async function loadGames() {
             const token = checkAuth();
             if (!token) return;
 
-            const grid = document.getElementById('games-grid');
-            
-            grid.innerHTML = sampleGames.map(game => `
-                <div class="game-card" onclick="alert('Game: ${game.title}\\n\\nFull game implementation coming soon! This will be an interactive ${game.type} challenge.')">
-                    <div class="game-icon">${game.icon}</div>
-                    <h3 class="game-title">${game.title}</h3>
-                    <p class="game-description">${game.description}</p>
-                    <div class="game-meta">
-                        <span class="meta-badge difficulty-${game.difficulty}">${game.difficulty.toUpperCase()}</span>
-                        <span class="meta-badge" style="background: rgba(0, 170, 255, 0.2); color: #00aaff;">${game.type}</span>
+            try {
+                const response = await fetch('/api/games', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                
+                if (!response.ok) throw new Error('Failed to load games');
+                
+                const data = await response.json();
+                const games = data.data.games;
+                const grid = document.getElementById('games-grid');
+                
+                if (games.length === 0) {
+                    grid.innerHTML = '<p style="text-align:center; grid-column:1/-1;">No games found.</p>';
+                    return;
+                }
+
+                const typeIcons = {
+                    'password': '🔐', 'phishing': '🎣', 'network': '🌐', 'malware': '💀', 'encryption': '🔒'
+                };
+
+                grid.innerHTML = games.map(game => `
+                    <div class="game-card" onclick="startGame('${game._id}')">
+                        <div class="game-icon">${game.iconName || typeIcons[game.gameType] || '🎮'}</div>
+                        <h3 class="game-title">${game.name}</h3>
+                        <p class="game-description">${game.description}</p>
+                        <div class="game-meta">
+                            <span class="meta-badge difficulty-${game.difficulty}">${game.difficulty.toUpperCase()}</span>
+                            <span class="meta-badge" style="background: rgba(0, 170, 255, 0.2); color: #00aaff;">${game.gameType}</span>
+                        </div>
+                        <div class="game-meta" style="margin-top: 8px;">
+                            ${game.high_score ? `<span style="font-size: 12px; color: #00ff88;">High Score: ${game.high_score}</span>` : ''}
+                        </div>
+                        <button class="btn-play">Play Now</button>
                     </div>
-                    <button class="btn-play">Play Now</button>
+                `).join('');
+
+            } catch (error) {
+                console.error('Error loading games:', error);
+                document.getElementById('games-grid').innerHTML = '<p>Error loading games. Please try again later.</p>';
+            }
+        }
+
+        async function startGame(gameId) {
+            const token = checkAuth();
+            if (!token) return;
+
+            // Reset State
+            clearInterval(gameTimer);
+            currentRound = 0;
+            totalScore = 0;
+            
+            try {
+                const response = await fetch(`/api/games/${gameId}/start`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (!response.ok) {
+                    const err = await response.json();
+                    alert(err.error || 'Failed to start game');
+                    return;
+                }
+
+                const data = await response.json();
+                currentGame = data.data.game;
+                gameSessionId = data.data.session_id;
+                gameData = data.data.challenge_data;
+                startTime = new Date(); // Track local start for display
+
+                openModal(currentGame.name);
+                playRound();
+
+            } catch (error) {
+                console.error('Error starting game:', error);
+                alert('Connection error starting game.');
+            }
+        }
+
+        function openModal(title) {
+            document.getElementById('modal-game-title').textContent = title;
+            document.getElementById('game-modal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            document.getElementById('feedback-overlay').style.display = 'none';
+        }
+
+        function closeModal() {
+            if (confirm("Quit game? Progress will be lost.")) {
+                document.getElementById('game-modal').style.display = 'none';
+                document.body.style.overflow = 'auto';
+                clearInterval(gameTimer);
+            }
+        }
+
+        function playRound() {
+            // Hide feedback from previous round
+            document.getElementById('feedback-overlay').style.display = 'none';
+
+            const area = document.getElementById('game-area');
+            const totalRounds = gameData.total_rounds;
+            
+            if (currentRound >= totalRounds) {
+                endGame();
+                return;
+            }
+
+            const roundData = gameData.rounds ? gameData.rounds[currentRound] : gameData.emails[currentRound];
+            currentRound++;
+
+            // Header for round
+            let html = `
+                <div class="game-status-bar">
+                    <span class="round-box">Round ${currentRound}/${totalRounds}</span>
+                    <span class="timer-box" id="game-timer">--</span>
+                    <span class="score-box">Score: ${totalScore}</span>
                 </div>
-            `).join('');
+            `;
+
+            // Game Specific Render
+            if (currentGame.type === 'password') {
+                html += renderPasswordGame(roundData);
+            } else if (currentGame.type === 'phishing') {
+                html += renderPhishingGame(roundData);
+            } else if (currentGame.type === 'network') {
+                html += renderNetworkGame(roundData);
+            } else {
+                html += `<p>Game type not supported yet.</p>`;
+            }
+
+            area.innerHTML = html;
+            startRoundTimer(currentGame.type === 'password' ? roundData.time_limit : 30);
+            
+            // Post-render setup
+            if (currentGame.type === 'password') {
+                setupPasswordValidation(roundData.requirements);
+            }
+        }
+
+        // --- Game Types Renderers ---
+
+        function renderPasswordGame(data) {
+            return `
+                <div style="text-align: center;">
+                    <h3>Create a Strong Password</h3>
+                    <p style="color:#8b92b8; margin-bottom: 20px;">Must verify all requirements below.</p>
+                </div>
+                <div class="password-input-group">
+                    <input type="text" id="pass-input" class="password-input" placeholder="Type your password here..." autocomplete="off">
+                    <div class="req-list" id="req-list">
+                        ${data.requirements.map((req, idx) => `
+                            <div class="req-item" id="req-${idx}">
+                                <span>❌</span> ${req.description}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                <button class="btn-play" onclick="submitPassword()" style="margin-top: 20px;">Submit Password</button>
+            `;
+        }
+
+        function renderPhishingGame(data) {
+            // data is essentially an email object
+            return `
+                <div>
+                    <h3>Is this email Real or Phishing?</h3>
+                    <p style="color:#8b92b8; margin-bottom: 20px;">Examine the sender, subject, and content carefully.</p>
+                    
+                    <div class="email-client">
+                        <div class="email-header">
+                            <div><strong>From:</strong> <span class="email-from">${data.sender}</span></div>
+                            <div class="email-subject">${data.subject}</div>
+                        </div>
+                        <div class="email-body">
+                            ${data.content}
+                            <br><br>
+                            <a href="#" style="color: blue; text-decoration: underline; pointer-events: none;">Link to website</a>
+                        </div>
+                    </div>
+
+                    <div class="phishing-controls">
+                        <button class="btn-phish btn-safe" onclick="submitPhishing(false)">✅ Legitimate Email</button>
+                        <button class="btn-phish btn-fake" onclick="submitPhishing(true)">🚨 Phishing Attack</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderNetworkGame(data) {
+            return `
+                <div>
+                   <h3>Network Security Scenario</h3>
+                   <div class="scenario-box">
+                        ${data.description}
+                   </div>
+                   <div class="options-grid">
+                        ${data.options.map(opt => `
+                            <button class="option-btn" onclick="submitNetwork('${opt.replace(/'/g, "\\'")}')">${opt}</button>
+                        `).join('')}
+                   </div>
+                </div>
+            `;
+        }
+
+        // --- Logic & Validation ---
+
+        function setupPasswordValidation(reqs) {
+            const input = document.getElementById('pass-input');
+            input.focus();
+            input.addEventListener('input', (e) => {
+                const val = e.target.value;
+                reqs.forEach((req, idx) => {
+                    const el = document.getElementById(`req-${idx}`);
+                    let met = false;
+                    
+                    if (req.type === 'length') met = val.length >= 8; // simplified
+                    if (req.type === 'uppercase') met = /[A-Z]/.test(val);
+                    if (req.type === 'lowercase') met = /[a-z]/.test(val);
+                    if (req.type === 'numbers') met = /[0-9]/.test(val);
+                    if (req.type === 'special') met = /[!@#$%^&*]/.test(val);
+                    if (req.type === 'no_common') met = !gameData.common_passwords.includes(val.toLowerCase());
+
+                    if (met) {
+                        el.classList.add('met');
+                        el.innerHTML = '<span>✅</span> ' + req.description;
+                    } else {
+                        el.classList.remove('met');
+                        el.innerHTML = '<span>❌</span> ' + req.description;
+                    }
+                });
+            });
+        }
+
+        function submitPassword() {
+            const roundRequirements = gameData.rounds[currentRound - 1].requirements;
+            const input = document.getElementById('pass-input');
+            const metCount = document.querySelectorAll('.req-item.met').length;
+            
+            if (metCount === roundRequirements.length) {
+                showFeedback(true, "Strong Password!");
+                totalScore += 20; // 5 rounds -> 100 max
+            } else {
+                showFeedback(false, "Weak Password! Requirements not met.");
+            }
+            // Move next after delay
+            setTimeout(playRound, 1500);
+        }
+
+        function submitPhishing(isUserVotePhishing) {
+             const actualIsPhishing = gameData.emails[currentRound - 1].is_phishing;
+             
+             if (isUserVotePhishing === actualIsPhishing) {
+                 showFeedback(true, "Correct Analysis!");
+                 totalScore += 10; // 10 rounds -> 100 max
+             } else {
+                 showFeedback(false, "Incorrect! " + (actualIsPhishing ? "It was a SCAM!" : "It was safe."));
+             }
+             setTimeout(playRound, 1500);
+        }
+
+        function submitNetwork(selectedOption) {
+            const correct = gameData.rounds[currentRound - 1].correct_action;
+            
+            if (selectedOption === correct) {
+                 showFeedback(true, "Correct Action!");
+                 totalScore += 12.5; // 8 rounds -> 100 max
+            } else {
+                 showFeedback(false, "Wrong Move!");
+            }
+            setTimeout(playRound, 1500);
+        }
+
+        function showFeedback(isSuccess, text) {
+            const overlay = document.getElementById('feedback-overlay');
+            const icon = document.getElementById('feedback-icon');
+            const txt = document.getElementById('feedback-text');
+            
+            overlay.style.display = 'flex';
+            txt.textContent = text;
+            
+            if (isSuccess) {
+                icon.className = 'feedback-correct';
+                icon.textContent = '✅';
+            } else {
+                icon.className = 'feedback-wrong';
+                icon.textContent = '❌';
+            }
+        }
+
+        function startRoundTimer(seconds) {
+            clearInterval(gameTimer);
+            let timeLeft = seconds;
+            const timerEl = document.getElementById('game-timer');
+            timerEl.textContent = `⏱️ ${timeLeft}s`;
+            
+            gameTimer = setInterval(() => {
+                timeLeft--;
+                timerEl.textContent = `⏱️ ${timeLeft}s`;
+                if (timeLeft <= 0) {
+                    clearInterval(gameTimer);
+                    showFeedback(false, "Time's Up!");
+                    setTimeout(playRound, 1500);
+                }
+            }, 1000);
+        }
+
+        async function endGame() {
+            const area = document.getElementById('game-area');
+            const token = checkAuth();
+            
+            area.innerHTML = `<div style="text-align:center; padding-top:50px;"><h2>Calculating Results...</h2></div>`;
+            
+            try {
+                const response = await fetch(`/api/games/${currentGame.id}/complete`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify({
+                        session_id: gameSessionId,
+                        score: Math.round(totalScore),
+                        completion_time: Math.round((new Date() - startTime) / 1000),
+                        game_data: {} // Optional extra data
+                    })
+                });
+
+                const resData = await response.json();
+                
+                if (resData.success) {
+                    const data = resData.data;
+                    let badgeHtml = '';
+                    if (data.badges_earned && data.badges_earned.length > 0) {
+                         badgeHtml = `<div style="margin: 20px 0;">
+                            <h3 style="color:#fff;">🏆 Badge Earned!</h3>
+                            ${data.badges_earned.map(b => `<div style="color:#ffd700; font-size:18px;">${b.name}</div>`).join('')}
+                         </div>`;
+                    }
+
+                    area.innerHTML = `
+                        <div class="game-over-summary">
+                            <h2>Game Complete!</h2>
+                            <div class="final-score">${data.score} / ${currentGame.max_score}</div>
+                            <p style="color:#8b92b8; font-size: 18px;">Xp Gained: <span style="color:#00aaff;">+${data.xp_gained}</span></p>
+                            ${data.level_up ? `<h3 style="color:#00ff88; margin: 10px 0;">🚀 LEVEL UP! Level ${data.new_level}</h3>` : ''}
+                            ${badgeHtml}
+                            <button class="btn-close-modal" onclick="closeModalAndReload()">Close & Return</button>
+                        </div>
+                    `;
+                    document.getElementById('feedback-overlay').style.display = 'none';
+                    
+                } else {
+                     area.innerHTML = `<p>Error submitting score: ${resData.error}</p><button class="btn-close-modal" onclick="closeModal()">Close</button>`;
+                }
+
+            } catch (error) {
+                console.error(error);
+                area.innerHTML = `<p>Connection failed.</p><button class="btn-close-modal" onclick="closeModal()">Close</button>`;
+            }
+        }
+
+        function closeModalAndReload() {
+            document.getElementById('game-modal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+            window.location.reload(); // Refresh to update dashboard/stats
         }
 
         window.addEventListener('DOMContentLoaded', loadGames);
     </script>
+
+<!-- Profile Dropdown -->
+<link rel="stylesheet" href="/css/profile-dropdown.css">
+<script src="/js/theme.js"></script>
+<script src="/js/profile-dropdown.js"></script>
+
+<!-- CyberBear AI Chatbot -->
+<link rel="stylesheet" href="/css/chatbot.css">
+<script src="/js/chatbot.js"></script>
 </body>
 </html>

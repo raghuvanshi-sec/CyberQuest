@@ -1,0 +1,2854 @@
+{
+  "metadata": {
+    "version": "2.0",
+    "totalQuizzes": 28,
+    "totalCategories": 5,
+    "totalLevels": 6,
+    "created": "2025-12-07"
+  },
+  "categories": [
+    {
+      "id": "fundamentals",
+      "name": "Cybersecurity Fundamentals",
+      "description": "Master the basics of cybersecurity from ground up",
+      "icon": "🔰",
+      "color": "#00ff88"
+    },
+    {
+      "id": "network-security",
+      "name": "Network Security",
+      "description": "Protect networks and communications",
+      "icon": "🌐",
+      "color": "#00aaff"
+    },
+    {
+      "id": "web-security",
+      "name": "Web Application Security",
+      "description": "Secure web applications and APIs",
+      "icon": "🔒",
+      "color": "#ff00aa"
+    },
+    {
+      "id": "cryptography",
+      "name": "Cryptography & Encryption",
+      "description": "Master encryption and secure communications",
+      "icon": "🔐",
+      "color": "#ffaa00"
+    },
+    {
+      "id": "incident-response",
+      "name": "Incident Response & Forensics",
+      "description": "Handle security incidents like a pro",
+      "icon": "🚨",
+      "color": "#aa00ff"
+    }
+  ],
+  "levels": [
+    {
+      "id": "rookie",
+      "name": "Rookie",
+      "description": "Just starting your cybersecurity journey",
+      "icon": "🌱",
+      "xpMultiplier": 1,
+      "passingScore": 60,
+      "order": 1
+    },
+    {
+      "id": "veteran",
+      "name": "Veteran",
+      "description": "You know the fundamentals well",
+      "icon": "⚔️",
+      "xpMultiplier": 1.5,
+      "passingScore": 65,
+      "order": 2
+    },
+    {
+      "id": "elite",
+      "name": "Elite",
+      "description": "Advanced knowledge and skills",
+      "icon": "🎯",
+      "xpMultiplier": 2,
+      "passingScore": 70,
+      "order": 3
+    },
+    {
+      "id": "pro",
+      "name": "Pro",
+      "description": "Professional-level expertise",
+      "icon": "💎",
+      "xpMultiplier": 2.5,
+      "passingScore": 75,
+      "order": 4
+    },
+    {
+      "id": "master",
+      "name": "Master",
+      "description": "True mastery of cybersecurity",
+      "icon": "👑",
+      "xpMultiplier": 3,
+      "passingScore": 80,
+      "order": 5
+    },
+    {
+      "id": "legendary",
+      "name": "Legendary",
+      "description": "Elite of the elite - legendary skills",
+      "icon": "🏆",
+      "xpMultiplier": 5,
+      "passingScore": 85,
+      "order": 6
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "basics-1",
+      "categoryId": "fundamentals",
+      "level": "rookie",
+      "title": "Cybersecurity Basics",
+      "description": "Test your knowledge of fundamental cybersecurity concepts",
+      "timeLimit": 300,
+      "passingScore": 70,
+      "xpReward": 50,
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What does the CIA triad stand for in cybersecurity?",
+          "options": [
+            "Confidentiality, Integrity, Availability",
+            "Computer, Internet, Authentication",
+            "Cybersecurity, Information, Analysis",
+            "Central Intelligence Agency"
+          ],
+          "correctAnswer": 0,
+          "explanation": "The CIA triad represents the three pillars of information security: Confidentiality (keeping data private), Integrity (keeping data accurate), and Availability (ensuring data is accessible when needed)."
+        },
+        {
+          "id": "q2",
+          "question": "Which of the following is an example of a strong password?",
+          "options": [
+            "password123",
+            "MyN@me2024",
+            "Tr0ub4dor&3",
+            "qwerty"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Tr0ub4dor&3 is the strongest as it combines uppercase, lowercase, numbers, and special characters while being long enough (12+ characters recommended)."
+        },
+        {
+          "id": "q3",
+          "question": "What is phishing?",
+          "options": [
+            "A type of fishing technique",
+            "A social engineering attack to steal sensitive information",
+            "A network monitoring tool",
+            "A type of firewall"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Phishing is a social engineering attack where attackers impersonate legitimate organizations to trick victims into revealing sensitive information like passwords or credit card numbers."
+        },
+        {
+          "id": "q4",
+          "question": "What is two-factor authentication (2FA)?",
+          "options": [
+            "Using two different passwords",
+            "Logging in twice",
+            "Using two methods to verify identity",
+            "Having two user accounts"
+          ],
+          "correctAnswer": 2,
+          "explanation": "2FA adds an extra layer of security by requiring two different authentication factors (something you know + something you have, or something you are) to verify your identity."
+        },
+        {
+          "id": "q5",
+          "question": "What is malware?",
+          "options": [
+            "Hardware that is broken",
+            "Software designed to damage or exploit systems",
+            "A type of antivirus",
+            "A programming language"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Malware (malicious software) refers to any software intentionally designed to cause damage to computers, servers, networks, or steal data."
+        }
+      ]
+    },
+    {
+      "id": "network-security-1",
+      "categoryId": "network-security",
+      "level": "veteran",
+      "title": "Network Security",
+      "description": "Learn about protecting networks from threats",
+      "timeLimit": 420,
+      "passingScore": 75,
+      "xpReward": 100,
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What does a firewall do?",
+          "options": [
+            "Prevents computer from overheating",
+            "Monitors and controls network traffic",
+            "Scans for viruses",
+            "Encrypts data"
+          ],
+          "correctAnswer": 1,
+          "explanation": "A firewall is a security system that monitors and controls incoming and outgoing network traffic based on predetermined security rules."
+        },
+        {
+          "id": "q2",
+          "question": "What is a VPN (Virtual Private Network)?",
+          "options": [
+            "A type of virus",
+            "A secure, encrypted connection over a public network",
+            "A virtual machine",
+            "A password manager"
+          ],
+          "correctAnswer": 1,
+          "explanation": "A VPN creates an encrypted tunnel between your device and the internet, protecting your data and hiding your IP address for privacy."
+        },
+        {
+          "id": "q3",
+          "question": "What port does HTTPS use by default?",
+          "options": [
+            "80",
+            "22",
+            "443",
+            "21"
+          ],
+          "correctAnswer": 2,
+          "explanation": "HTTPS (HTTP Secure) uses port 443 by default. Port 80 is for HTTP, 22 for SSH, and 21 for FTP."
+        },
+        {
+          "id": "q4",
+          "question": "What is a DDoS attack?",
+          "options": [
+            "Data Deletion of Server attack",
+            "Distributed Denial of Service attack",
+            "Direct Download of Spyware attack",
+            "Database Duplication of Systems attack"
+          ],
+          "correctAnswer": 1,
+          "explanation": "A DDoS (Distributed Denial of Service) attack floods a server with traffic from multiple sources to overwhelm it and make it unavailable to legitimate users."
+        },
+        {
+          "id": "q5",
+          "question": "What is the purpose of SSL/TLS?",
+          "options": [
+            "To speed up website loading",
+            "To encrypt data transmitted over networks",
+            "To compress files",
+            "To scan for malware"
+          ],
+          "correctAnswer": 1,
+          "explanation": "SSL/TLS (Secure Sockets Layer/Transport Layer Security) encrypts data transmitted between browsers and servers to protect sensitive information from interception."
+        }
+      ]
+    },
+    {
+      "id": "web-security-1",
+      "categoryId": "web-security",
+      "level": "veteran",
+      "title": "Web Application Security",
+      "description": "Master common web vulnerabilities and defenses",
+      "timeLimit": 480,
+      "passingScore": 75,
+      "xpReward": 120,
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What is SQL injection?",
+          "options": [
+            "A database optimization technique",
+            "An attack that inserts malicious SQL code into queries",
+            "A method to speed up SQL queries",
+            "A type of database backup"
+          ],
+          "correctAnswer": 1,
+          "explanation": "SQL injection is a code injection attack where malicious SQL statements are inserted into input fields to manipulate or access database data."
+        },
+        {
+          "id": "q2",
+          "question": "What is XSS (Cross-Site Scripting)?",
+          "options": [
+            "A JavaScript framework",
+            "An attack that injects malicious scripts into web pages",
+            "A CSS styling technique",
+            "A type of encryption"
+          ],
+          "correctAnswer": 1,
+          "explanation": "XSS allows attackers to inject malicious scripts into web pages viewed by other users, potentially stealing cookies, session tokens, or other sensitive information."
+        },
+        {
+          "id": "q3",
+          "question": "What does CSRF stand for?",
+          "options": [
+            "Computer Security Response Framework",
+            "Cross-Site Request Forgery",
+            "Cyber Security Risk Factor",
+            "Central Security Reference File"
+          ],
+          "correctAnswer": 1,
+          "explanation": "CSRF (Cross-Site Request Forgery) tricks authenticated users into submitting malicious requests without their knowledge."
+        },
+        {
+          "id": "q4",
+          "question": "What is the OWASP Top 10?",
+          "options": [
+            "Top 10 antivirus programs",
+            "Top 10 web application security risks",
+            "Top 10 programming languages",
+            "Top 10 hackers in the world"
+          ],
+          "correctAnswer": 1,
+          "explanation": "The OWASP Top 10 is a standard awareness document for developers and web application security, listing the 10 most critical security risks."
+        },
+        {
+          "id": "q5",
+          "question": "Which HTTP header helps prevent XSS attacks?",
+          "options": [
+            "Content-Type",
+            "Content-Security-Policy",
+            "Cache-Control",
+            "Accept-Language"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Content-Security-Policy (CSP) header helps prevent XSS by controlling which resources the browser is allowed to load for a specific page."
+        }
+      ]
+    },
+    {
+      "id": "cryptography-1",
+      "categoryId": "cryptography",
+      "level": "elite",
+      "title": "Cryptography Fundamentals",
+      "description": "Understand encryption, hashing, and secure communication",
+      "timeLimit": 600,
+      "passingScore": 80,
+      "xpReward": 150,
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What is the difference between encryption and hashing?",
+          "options": [
+            "Encryption is reversible, hashing is one-way",
+            "They are the same thing",
+            "Hashing is reversible, encryption is one-way",
+            "Neither is reversible"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Encryption is a reversible process (can be decrypted with a key), while hashing is a one-way function that cannot be reversed to get the original data."
+        },
+        {
+          "id": "q2",
+          "question": "Which is a symmetric encryption algorithm?",
+          "options": [
+            "RSA",
+            "AES",
+            "ECC",
+            "Diffie-Hellman"
+          ],
+          "correctAnswer": 1,
+          "explanation": "AES (Advanced Encryption Standard) is a symmetric encryption algorithm that uses the same key for encryption and decryption. RSA and ECC are asymmetric algorithms."
+        },
+        {
+          "id": "q3",
+          "question": "What is a digital signature used for?",
+          "options": [
+            "To encrypt data",
+            "To verify authenticity and integrity of digital messages",
+            "To compress files",
+            "To speed up internet connection"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Digital signatures use asymmetric cryptography to verify that a message came from a specific sender and hasn't been altered in transit."
+        },
+        {
+          "id": "q4",
+          "question": "What is a hash collision?",
+          "options": [
+            "When two different inputs produce the same hash output",
+            "When a hash function crashes",
+            "When encryption fails",
+            "When two servers have the same IP"
+          ],
+          "correctAnswer": 0,
+          "explanation": "A hash collision occurs when two different inputs produce the same hash value. Good hash functions minimize the probability of collisions."
+        },
+        {
+          "id": "q5",
+          "question": "Which of these is NOT a cryptographic hash function?",
+          "options": [
+            "SHA-256",
+            "MD5",
+            "AES",
+            "SHA-3"
+          ],
+          "correctAnswer": 2,
+          "explanation": "AES is an encryption algorithm, not a hash function. SHA-256, MD5, and SHA-3 are all cryptographic hash functions."
+        }
+      ]
+    },
+    {
+      "id": "incident-response-1",
+      "categoryId": "incident-response",
+      "level": "elite",
+      "title": "Incident Response",
+      "description": "Learn how to respond to security incidents",
+      "timeLimit": 420,
+      "passingScore": 80,
+      "xpReward": 130,
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What are the main phases of incident response?",
+          "options": [
+            "Detection, Prevention, Recovery",
+            "Preparation, Detection, Analysis, Containment, Eradication, Recovery",
+            "Planning, Testing, Deployment",
+            "Investigation, Arrest, Prosecution"
+          ],
+          "correctAnswer": 1,
+          "explanation": "The NIST incident response lifecycle includes: Preparation, Detection & Analysis, Containment/Eradication/Recovery, and Post-Incident Activity."
+        },
+        {
+          "id": "q2",
+          "question": "What is the first step when you discover a security breach?",
+          "options": [
+            "Delete all files",
+            "Shut down all systems immediately",
+            "Document and contain the incident",
+            "Post about it on social media"
+          ],
+          "correctAnswer": 2,
+          "explanation": "The first step is to document the incident and contain it to prevent further damage, while preserving evidence for investigation."
+        },
+        {
+          "id": "q3",
+          "question": "What is forensic imaging?",
+          "options": [
+            "Taking photos of crime scenes",
+            "Creating exact copies of storage devices for investigation",
+            "Drawing diagrams of networks",
+            "Editing security camera footage"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Forensic imaging creates bit-by-bit copies of storage devices to preserve evidence without modifying the original data during investigation."
+        },
+        {
+          "id": "q4",
+          "question": "What is a Security Information and Event Management (SIEM) system?",
+          "options": [
+            "A type of firewall",
+            "A centralized system for collecting and analyzing security logs",
+            "An antivirus program",
+            "A password manager"
+          ],
+          "correctAnswer": 1,
+          "explanation": "SIEM systems aggregate and analyze log data from across an organization's IT infrastructure to detect security threats and incidents in real-time."
+        },
+        {
+          "id": "q5",
+          "question": "What is the purpose of post-incident review?",
+          "options": [
+            "To punish responsible parties",
+            "To learn from the incident and improve defenses",
+            "To delete all evidence",
+            "To cover up the incident"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Post-incident reviews analyze what happened, how it was handled, and identify improvements to prevent similar incidents and improve response procedures."
+        }
+      ]
+    },
+    {
+      "id": "fundamentals-veteran",
+      "categoryId": "fundamentals",
+      "level": "veteran",
+      "title": "Cybersecurity Fundamentals - Veteran",
+      "description": "You know the fundamentals well - Master the basics of cybersecurity from ground up",
+      "timeLimit": 420,
+      "passingScore": 65,
+      "xpReward": 75,
+      "questions": [
+        {
+          "id": "q41",
+          "question": "Which of these is the safest way to pay online?",
+          "options": [
+            "Cash on delivery",
+            "Credit/Debit card on any site",
+            "Verified payment gateways"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Trusted gateways (PayPal, Razorpay, etc.) provide buyer protection."
+        },
+        {
+          "id": "q42",
+          "question": "What is the risk of using cracked/pirated software?",
+          "options": [
+            "Malware infection",
+            "Better performance",
+            "Free customer support"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Pirated software often includes hidden malware."
+        },
+        {
+          "id": "q43",
+          "question": "True or False: QR codes can be used to spread malware.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Fake QR codes can redirect to malicious sites."
+        },
+        {
+          "id": "q44",
+          "question": "Which of these passwords is most secure?",
+          "options": [
+            "iloveyou",
+            "Summer2025",
+            "Xy!7@Lm#29Q"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Randomized long passwords are strongest."
+        },
+        {
+          "id": "q45",
+          "question": "Why should you avoid oversharing travel plans online?",
+          "options": [
+            "To avoid theft when you’re away",
+            "Because nobody cares",
+            "To save internet data"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Criminals can use posts to plan robberies."
+        },
+        {
+          "id": "q46",
+          "question": "True or False: Strong passwords should be at least 12 characters long.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Longer passwords are harder to brute-force."
+        },
+        {
+          "id": "q47",
+          "question": "Which of these actions makes your smartphone more secure?",
+          "options": [
+            "Disabling auto-updates",
+            "Enabling screen lock",
+            "Installing apps from unknown sources"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Screen locks prevent unauthorized physical access."
+        },
+        {
+          "id": "q48",
+          "question": "What is the safest way to dispose of an old hard drive?",
+          "options": [
+            "Delete files and sell it",
+            "Physically destroy or securely wipe it",
+            "Just unplug and throw it"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Deleted files can still be recovered unless securely wiped."
+        }
+      ]
+    },
+    {
+      "id": "fundamentals-elite",
+      "categoryId": "fundamentals",
+      "level": "elite",
+      "title": "Cybersecurity Fundamentals - Elite",
+      "description": "Advanced knowledge and skills - Master the basics of cybersecurity from ground up",
+      "timeLimit": 540,
+      "passingScore": 70,
+      "xpReward": 100,
+      "questions": [
+        {
+          "id": "q81",
+          "question": "Which of these is considered a safe practice for email attachments?",
+          "options": [
+            "Open only from trusted senders",
+            "Open all attachments",
+            "Forward suspicious attachments"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Unknown attachments may contain malware or phishing attempts."
+        },
+        {
+          "id": "q82",
+          "question": "What is the main purpose of a strong PIN/password?",
+          "options": [
+            "Prevent unauthorized access",
+            "Make apps load faster",
+            "Save battery"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Strong credentials help protect accounts from hackers."
+        },
+        {
+          "id": "q83",
+          "question": "True or False: Social media privacy settings are unimportant.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Proper privacy settings limit who can access your personal information."
+        },
+        {
+          "id": "q84",
+          "question": "Which of these is a form of malware?",
+          "options": [
+            "Worm",
+            "Word document",
+            "PDF reader"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Worms spread across systems to cause damage or steal data."
+        },
+        {
+          "id": "q85",
+          "question": "Why should you avoid public Wi-Fi for sensitive tasks?",
+          "options": [
+            "It can be monitored by hackers",
+            "It is slower",
+            "It drains battery"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Open networks can allow attackers to intercept sensitive data."
+        },
+        {
+          "id": "q86",
+          "question": "True or False: Password managers can generate and store strong passwords safely.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Password managers encrypt credentials and prevent reuse of weak passwords."
+        },
+        {
+          "id": "q87",
+          "question": "Which of these is a sign of a scam email?",
+          "options": [
+            "Spelling mistakes and urgent requests",
+            "Proper grammar and professional logos",
+            "Known sender"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Scammers use urgency and errors to trick victims into quick action."
+        },
+        {
+          "id": "q88",
+          "question": "What is ransomware?",
+          "options": [
+            "Malware that locks files and demands payment",
+            "A software update",
+            "A firewall feature"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Ransomware encrypts data and asks for money to unlock it."
+        }
+      ]
+    },
+    {
+      "id": "fundamentals-pro",
+      "categoryId": "fundamentals",
+      "level": "pro",
+      "title": "Cybersecurity Fundamentals - Pro",
+      "description": "Professional-level expertise - Master the basics of cybersecurity from ground up",
+      "timeLimit": 660,
+      "passingScore": 75,
+      "xpReward": 125,
+      "questions": [
+        {
+          "id": "q21",
+          "question": "Which of these is an example of a denial-of-service (DoS) attack?",
+          "options": [
+            "Flooding a server with traffic to make it unavailable",
+            "Sending spam emails",
+            "Keylogging passwords"
+          ],
+          "correctAnswer": 0,
+          "explanation": "DoS attacks overload resources, disrupting services."
+        },
+        {
+          "id": "q22",
+          "question": "What is a common sign of malware infection?",
+          "options": [
+            "Slow performance, pop-ups, unknown programs",
+            "Faster performance",
+            "Brighter screen"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Malware can consume resources and display unwanted messages."
+        },
+        {
+          "id": "q23",
+          "question": "True or False: HTTPS guarantees that your data is safe from server-side breaches.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 1,
+          "explanation": "HTTPS protects data in transit, but not if servers are compromised."
+        },
+        {
+          "id": "q24",
+          "question": "Which of these is an example of a brute-force attack?",
+          "options": [
+            "Trying all password combinations to gain access",
+            "Phishing an email",
+            "Installing antivirus"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Brute-force attacks systematically attempt every possible password."
+        },
+        {
+          "id": "q25",
+          "question": "What is the main purpose of intrusion detection systems (IDS)?",
+          "options": [
+            "Monitor network or system for malicious activity",
+            "Increase speed of network",
+            "Update software automatically"
+          ],
+          "correctAnswer": 0,
+          "explanation": "IDS alert administrators about suspicious behavior for action."
+        },
+        {
+          "id": "q26",
+          "question": "True or False: Public USB charging stations can be used safely with a data blocker.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Data blockers prevent data transfer while allowing charging, protecting against juice jacking."
+        },
+        {
+          "id": "q27",
+          "question": "What is man-in-the-middle (MITM) attack?",
+          "options": [
+            "Intercepting communication between two parties",
+            "Deleting files remotely",
+            "Installing antivirus remotely"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Attackers intercept or alter communication without the parties knowing."
+        },
+        {
+          "id": "q28",
+          "question": "Which of these is a secure password storage method for apps?",
+          "options": [
+            "Hashing with salt",
+            "Plain text storage",
+            "Reversible encryption without salt"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Hashing with salt makes it extremely difficult for attackers to reverse passwords."
+        }
+      ]
+    },
+    {
+      "id": "fundamentals-master",
+      "categoryId": "fundamentals",
+      "level": "master",
+      "title": "Cybersecurity Fundamentals - Master",
+      "description": "True mastery of cybersecurity - Master the basics of cybersecurity from ground up",
+      "timeLimit": 780,
+      "passingScore": 80,
+      "xpReward": 150,
+      "questions": [
+        {
+          "id": "q61",
+          "question": "What is clickjacking?",
+          "options": [
+            "Tricking users into clicking hidden buttons or links",
+            "Installing antivirus software",
+            "Encrypting data"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Clickjacking hijacks user clicks for malicious actions."
+        },
+        {
+          "id": "q62",
+          "question": "Which of these helps prevent man-in-the-middle (MITM) attacks?",
+          "options": [
+            "Use HTTPS and VPNs",
+            "Use open Wi-Fi without encryption",
+            "Disable antivirus"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Encryption protects data from interception by attackers."
+        },
+        {
+          "id": "q63",
+          "question": "True or False: Multi-layer security (defense in depth) is more effective than relying on a single tool.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Multiple layers reduce the chance of a successful attack."
+        },
+        {
+          "id": "q64",
+          "question": "What is a session hijacking attack?",
+          "options": [
+            "Stealing a user’s session token to impersonate them",
+            "Phishing via email",
+            "Installing antivirus remotely"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Attackers gain unauthorized access by hijacking active sessions."
+        },
+        {
+          "id": "q65",
+          "question": "Which of these is a secure practice for IoT devices?",
+          "options": [
+            "Change default passwords, apply updates, network segmentation",
+            "Leave default passwords",
+            "Disable updates"
+          ],
+          "correctAnswer": 0,
+          "explanation": "IoT devices are often targeted; securing them reduces risk."
+        },
+        {
+          "id": "q66",
+          "question": "True or False: Email attachments should always be scanned before opening.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Scanning prevents malware infection from malicious files."
+        },
+        {
+          "id": "q67",
+          "question": "What is a whaling attack?",
+          "options": [
+            "Phishing targeting high-profile executives",
+            "Spam email",
+            "Antivirus update"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Whaling targets key individuals with significant access or authority."
+        },
+        {
+          "id": "q68",
+          "question": "Which of these is a safe practice for cloud storage?",
+          "options": [
+            "Encrypt data, use MFA, set proper permissions",
+            "Share passwords freely",
+            "Use public links for sensitive files"
+          ],
+          "correctAnswer": 0,
+          "explanation": "These measures reduce the risk of unauthorized access."
+        }
+      ]
+    },
+    {
+      "id": "fundamentals-legendary",
+      "categoryId": "fundamentals",
+      "level": "legendary",
+      "title": "Cybersecurity Fundamentals - Legendary",
+      "description": "Elite of the elite - legendary skills - Master the basics of cybersecurity from ground up",
+      "timeLimit": 900,
+      "passingScore": 85,
+      "xpReward": 250,
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What does the CIA triad stand for in cybersecurity?",
+          "options": [
+            "Confidentiality, Integrity, Availability",
+            "Computer, Internet, Authentication",
+            "Cybersecurity, Information, Analysis",
+            "Central Intelligence Agency"
+          ],
+          "correctAnswer": 0,
+          "explanation": "The CIA triad represents the three pillars of information security: Confidentiality (keeping data private), Integrity (keeping data accurate), and Availability (ensuring data is accessible when needed).",
+          "category": "Fundamentals",
+          "difficulty": "beginner"
+        },
+        {
+          "id": "q2",
+          "question": "Which of the following is an example of a strong password?",
+          "options": [
+            "password123",
+            "MyN@me2024",
+            "Tr0ub4dor&3",
+            "qwerty"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Tr0ub4dor&3 is the strongest as it combines uppercase, lowercase, numbers, and special characters while being long enough (12+ characters recommended).",
+          "category": "Fundamentals",
+          "difficulty": "beginner"
+        },
+        {
+          "id": "q3",
+          "question": "What is phishing?",
+          "options": [
+            "A type of fishing technique",
+            "A social engineering attack to steal sensitive information",
+            "A network monitoring tool",
+            "A type of firewall"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Phishing is a social engineering attack where attackers impersonate legitimate organizations to trick victims into revealing sensitive information like passwords or credit card numbers.",
+          "category": "Fundamentals",
+          "difficulty": "beginner"
+        },
+        {
+          "id": "q4",
+          "question": "What is two-factor authentication (2FA)?",
+          "options": [
+            "Using two different passwords",
+            "Logging in twice",
+            "Using two methods to verify identity",
+            "Having two user accounts"
+          ],
+          "correctAnswer": 2,
+          "explanation": "2FA adds an extra layer of security by requiring two different authentication factors (something you know + something you have, or something you are) to verify your identity.",
+          "category": "Fundamentals",
+          "difficulty": "beginner"
+        },
+        {
+          "id": "q5",
+          "question": "What is malware?",
+          "options": [
+            "Hardware that is broken",
+            "Software designed to damage or exploit systems",
+            "A type of antivirus",
+            "A programming language"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Malware (malicious software) refers to any software intentionally designed to cause damage to computers, servers, networks, or steal data.",
+          "category": "Fundamentals",
+          "difficulty": "beginner"
+        },
+        {
+          "id": "q1",
+          "question": "What does a firewall do?",
+          "options": [
+            "Prevents computer from overheating",
+            "Monitors and controls network traffic",
+            "Scans for viruses",
+            "Encrypts data"
+          ],
+          "correctAnswer": 1,
+          "explanation": "A firewall is a security system that monitors and controls incoming and outgoing network traffic based on predetermined security rules.",
+          "category": "Network Security",
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "q2",
+          "question": "What is a VPN (Virtual Private Network)?",
+          "options": [
+            "A type of virus",
+            "A secure, encrypted connection over a public network",
+            "A virtual machine",
+            "A password manager"
+          ],
+          "correctAnswer": 1,
+          "explanation": "A VPN creates an encrypted tunnel between your device and the internet, protecting your data and hiding your IP address for privacy.",
+          "category": "Network Security",
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "q3",
+          "question": "What port does HTTPS use by default?",
+          "options": [
+            "80",
+            "22",
+            "443",
+            "21"
+          ],
+          "correctAnswer": 2,
+          "explanation": "HTTPS (HTTP Secure) uses port 443 by default. Port 80 is for HTTP, 22 for SSH, and 21 for FTP.",
+          "category": "Network Security",
+          "difficulty": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "network-security-rookie",
+      "categoryId": "network-security",
+      "level": "rookie",
+      "title": "Network Security - Rookie",
+      "description": "Just starting your cybersecurity journey - Protect networks and communications",
+      "timeLimit": 300,
+      "passingScore": 60,
+      "xpReward": 50,
+      "questions": [
+        {
+          "id": "q9",
+          "question": "Why should you avoid downloading apps from unknown websites?",
+          "options": [
+            "They may contain malware",
+            "They are slower",
+            "They take up more space"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Unverified apps can be modified with hidden malware."
+        },
+        {
+          "id": "q10",
+          "question": "What does the 'https://' in a website mean?",
+          "options": [
+            "Website is free",
+            "Connection is encrypted",
+            "Website loads faster"
+          ],
+          "correctAnswer": 1,
+          "explanation": "HTTPS uses SSL/TLS to secure data transmission."
+        },
+        {
+          "id": "q11",
+          "question": "What is the safest way to create a password?",
+          "options": [
+            "Use personal info",
+            "Use dictionary words",
+            "Use random mix of characters"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Random mixes are harder to guess or crack."
+        },
+        {
+          "id": "q12",
+          "question": "Which is an example of a phishing message?",
+          "options": [
+            "Bank asks to click a suspicious link",
+            "Friend greeting you",
+            "Official app update"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Phishing emails often impersonate banks or services."
+        },
+        {
+          "id": "q13",
+          "question": "True or False: Turning off Bluetooth when not needed improves security.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Hackers can exploit open Bluetooth connections."
+        },
+        {
+          "id": "q14",
+          "question": "Which of these is an example of malware?",
+          "options": [
+            "Trojan horse",
+            "Web browser",
+            "Calculator app"
+          ],
+          "correctAnswer": 0,
+          "explanation": "A Trojan disguises as a normal app but is harmful."
+        },
+        {
+          "id": "q15",
+          "question": "What is the main purpose of a firewall?",
+          "options": [
+            "Block viruses",
+            "Control incoming/outgoing traffic",
+            "Increase speed"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Firewalls filter network traffic for safety."
+        },
+        {
+          "id": "q16",
+          "question": "True or False: Using a VPN hides your IP address.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 0,
+          "explanation": "VPN masks your IP and encrypts your connection."
+        }
+      ]
+    },
+    {
+      "id": "network-security-elite",
+      "categoryId": "network-security",
+      "level": "elite",
+      "title": "Network Security - Elite",
+      "description": "Advanced knowledge and skills - Protect networks and communications",
+      "timeLimit": 540,
+      "passingScore": 70,
+      "xpReward": 100,
+      "questions": [
+        {
+          "id": "q89",
+          "question": "True or False: Logging out from shared devices is unnecessary if you close the browser.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Closing the browser does not always end sessions; logging out is safer."
+        },
+        {
+          "id": "q90",
+          "question": "Which of these actions can prevent keylogger attacks?",
+          "options": [
+            "Use virtual keyboard",
+            "Type faster",
+            "Ignore system updates"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Virtual keyboards avoid recording keystrokes for sensitive info."
+        },
+        {
+          "id": "q91",
+          "question": "Why should you not share OTPs or verification codes?",
+          "options": [
+            "They are confidential",
+            "They are unnecessary",
+            "They expire quickly"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Sharing OTPs allows attackers to access your accounts."
+        },
+        {
+          "id": "q92",
+          "question": "True or False: Phishing can occur via email, messages, or phone calls.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Phishing can happen across multiple communication channels."
+        },
+        {
+          "id": "q93",
+          "question": "Which of these is a safe online shopping habit?",
+          "options": [
+            "Use verified websites",
+            "Click unknown ads",
+            "Share card details via chat"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Always shop on trusted platforms with secure payment gateways."
+        },
+        {
+          "id": "q94",
+          "question": "True or False: Malware can hide inside downloaded games or apps.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Attackers can bundle malware with seemingly harmless apps."
+        },
+        {
+          "id": "q95",
+          "question": "Why should you monitor account activity regularly?",
+          "options": [
+            "To detect unauthorized access quickly",
+            "To waste time",
+            "To increase battery life"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Early detection limits damage from account breaches."
+        },
+        {
+          "id": "q96",
+          "question": "True or False: Clicking on shortened URLs is always safe.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Shortened URLs can hide malicious destinations."
+        }
+      ]
+    },
+    {
+      "id": "network-security-pro",
+      "categoryId": "network-security",
+      "level": "pro",
+      "title": "Network Security - Pro",
+      "description": "Professional-level expertise - Protect networks and communications",
+      "timeLimit": 660,
+      "passingScore": 75,
+      "xpReward": 125,
+      "questions": [
+        {
+          "id": "q29",
+          "question": "True or False: Social engineering attacks rely on technical vulnerabilities.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Social engineering exploits human behavior, not software flaws."
+        },
+        {
+          "id": "q30",
+          "question": "What is a DDoS attack?",
+          "options": [
+            "Distributed Denial of Service attack",
+            "Database denial operation",
+            "Device data optimization service"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Multiple devices flood a target system to disrupt service availability."
+        },
+        {
+          "id": "q31",
+          "question": "Which of these is a secure method to access company resources remotely?",
+          "options": [
+            "VPN with MFA",
+            "Open public Wi-Fi",
+            "Emailing credentials"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Combining VPN and multi-factor authentication enhances remote access security."
+        },
+        {
+          "id": "q32",
+          "question": "True or False: Anti-virus alone is enough to prevent ransomware attacks.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Ransomware requires backups, patches, and security awareness, not just antivirus."
+        },
+        {
+          "id": "q33",
+          "question": "What is credential stuffing?",
+          "options": [
+            "Using leaked username/password combinations to access accounts",
+            "Phishing attack",
+            "Keylogger attack"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Attackers try known credentials on multiple platforms to gain access."
+        },
+        {
+          "id": "q34",
+          "question": "Which of these is a sign of a compromised account?",
+          "options": [
+            "Unexpected login notifications",
+            "Familiar activity only",
+            "Normal password prompts"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Notifications of unknown logins indicate potential compromise."
+        },
+        {
+          "id": "q35",
+          "question": "True or False: Using single sign-on (SSO) reduces the number of passwords you need to manage.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 0,
+          "explanation": "SSO centralizes authentication, reducing password fatigue."
+        },
+        {
+          "id": "q36",
+          "question": "What is a rogue access point?",
+          "options": [
+            "Unauthorized Wi-Fi access point set up by attackers",
+            "Firewall device",
+            "VPN server"
+          ],
+          "correctAnswer": 0,
+          "explanation": "It tricks users into connecting, allowing attackers to intercept traffic."
+        }
+      ]
+    },
+    {
+      "id": "network-security-master",
+      "categoryId": "network-security",
+      "level": "master",
+      "title": "Network Security - Master",
+      "description": "True mastery of cybersecurity - Protect networks and communications",
+      "timeLimit": 780,
+      "passingScore": 80,
+      "xpReward": 150,
+      "questions": [
+        {
+          "id": "q69",
+          "question": "True or False: Antivirus signatures alone can protect against zero-day malware.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Zero-day malware is unknown; behavior-based detection is also needed."
+        },
+        {
+          "id": "q70",
+          "question": "What is the main goal of a penetration test?",
+          "options": [
+            "Identify vulnerabilities before attackers exploit them",
+            "Delete malware automatically",
+            "Improve system speed"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Penetration testing simulates attacks to strengthen security."
+        },
+        {
+          "id": "q71",
+          "question": "Which of these is an effective way to prevent brute-force attacks?",
+          "options": [
+            "Rate limiting and account lockouts",
+            "Using short passwords",
+            "Sharing credentials"
+          ],
+          "correctAnswer": 0,
+          "explanation": "These measures reduce the chance of guessing passwords."
+        },
+        {
+          "id": "q72",
+          "question": "True or False: Network segmentation can help contain security breaches.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Segmenting networks limits the spread of attacks."
+        },
+        {
+          "id": "q73",
+          "question": "What is a backdoor in cybersecurity?",
+          "options": [
+            "A hidden way to access a system bypassing normal authentication",
+            "A firewall rule",
+            "A VPN type"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Backdoors can be intentionally or maliciously installed for unauthorized access."
+        },
+        {
+          "id": "q74",
+          "question": "Which of these helps reduce insider threat risks?",
+          "options": [
+            "Least privilege principle, monitoring, access control",
+            "Sharing credentials",
+            "Disabling logs"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Restricting access and monitoring behavior prevents misuse."
+        },
+        {
+          "id": "q75",
+          "question": "True or False: Security awareness must include both technical and non-technical staff.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 0,
+          "explanation": "All employees can be potential targets; awareness is critical for everyone."
+        },
+        {
+          "id": "q76",
+          "question": "Which of these is a common way attackers bypass firewalls?",
+          "options": [
+            "Tunneling malicious traffic through allowed protocols",
+            "Disabling antivirus",
+            "Changing wallpaper"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Attackers hide harmful traffic within normal network protocols to evade detection."
+        }
+      ]
+    },
+    {
+      "id": "network-security-legendary",
+      "categoryId": "network-security",
+      "level": "legendary",
+      "title": "Network Security - Legendary",
+      "description": "Elite of the elite - legendary skills - Protect networks and communications",
+      "timeLimit": 900,
+      "passingScore": 85,
+      "xpReward": 250,
+      "questions": [
+        {
+          "id": "q4",
+          "question": "What is a DDoS attack?",
+          "options": [
+            "Data Deletion of Server attack",
+            "Distributed Denial of Service attack",
+            "Direct Download of Spyware attack",
+            "Database Duplication of Systems attack"
+          ],
+          "correctAnswer": 1,
+          "explanation": "A DDoS (Distributed Denial of Service) attack floods a server with traffic from multiple sources to overwhelm it and make it unavailable to legitimate users.",
+          "category": "Network Security",
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "q5",
+          "question": "What is the purpose of SSL/TLS?",
+          "options": [
+            "To speed up website loading",
+            "To encrypt data transmitted over networks",
+            "To compress files",
+            "To scan for malware"
+          ],
+          "correctAnswer": 1,
+          "explanation": "SSL/TLS (Secure Sockets Layer/Transport Layer Security) encrypts data transmitted between browsers and servers to protect sensitive information from interception.",
+          "category": "Network Security",
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "q1",
+          "question": "What is SQL injection?",
+          "options": [
+            "A database optimization technique",
+            "An attack that inserts malicious SQL code into queries",
+            "A method to speed up SQL queries",
+            "A type of database backup"
+          ],
+          "correctAnswer": 1,
+          "explanation": "SQL injection is a code injection attack where malicious SQL statements are inserted into input fields to manipulate or access database data.",
+          "category": "Web Security",
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "q2",
+          "question": "What is XSS (Cross-Site Scripting)?",
+          "options": [
+            "A JavaScript framework",
+            "An attack that injects malicious scripts into web pages",
+            "A CSS styling technique",
+            "A type of encryption"
+          ],
+          "correctAnswer": 1,
+          "explanation": "XSS allows attackers to inject malicious scripts into web pages viewed by other users, potentially stealing cookies, session tokens, or other sensitive information.",
+          "category": "Web Security",
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "q3",
+          "question": "What does CSRF stand for?",
+          "options": [
+            "Computer Security Response Framework",
+            "Cross-Site Request Forgery",
+            "Cyber Security Risk Factor",
+            "Central Security Reference File"
+          ],
+          "correctAnswer": 1,
+          "explanation": "CSRF (Cross-Site Request Forgery) tricks authenticated users into submitting malicious requests without their knowledge.",
+          "category": "Web Security",
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "q4",
+          "question": "What is the OWASP Top 10?",
+          "options": [
+            "Top 10 antivirus programs",
+            "Top 10 web application security risks",
+            "Top 10 programming languages",
+            "Top 10 hackers in the world"
+          ],
+          "correctAnswer": 1,
+          "explanation": "The OWASP Top 10 is a standard awareness document for developers and web application security, listing the 10 most critical security risks.",
+          "category": "Web Security",
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "q5",
+          "question": "Which HTTP header helps prevent XSS attacks?",
+          "options": [
+            "Content-Type",
+            "Content-Security-Policy",
+            "Cache-Control",
+            "Accept-Language"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Content-Security-Policy (CSP) header helps prevent XSS by controlling which resources the browser is allowed to load for a specific page.",
+          "category": "Web Security",
+          "difficulty": "intermediate"
+        },
+        {
+          "id": "q1",
+          "question": "What is the difference between encryption and hashing?",
+          "options": [
+            "Encryption is reversible, hashing is one-way",
+            "They are the same thing",
+            "Hashing is reversible, encryption is one-way",
+            "Neither is reversible"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Encryption is a reversible process (can be decrypted with a key), while hashing is a one-way function that cannot be reversed to get the original data.",
+          "category": "Cryptography",
+          "difficulty": "advanced"
+        }
+      ]
+    },
+    {
+      "id": "web-security-rookie",
+      "categoryId": "web-security",
+      "level": "rookie",
+      "title": "Web Application Security - Rookie",
+      "description": "Just starting your cybersecurity journey - Secure web applications and APIs",
+      "timeLimit": 300,
+      "passingScore": 60,
+      "xpReward": 50,
+      "questions": [
+        {
+          "id": "q17",
+          "question": "What should you do if your device asks for a software update?",
+          "options": [
+            "Ignore it",
+            "Update from official source",
+            "Search update from random site"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Updates fix security vulnerabilities."
+        },
+        {
+          "id": "q18",
+          "question": "Which is the safest type of email attachment to open?",
+          "options": [
+            ".exe from unknown sender",
+            ".pdf from known colleague",
+            ".zip from stranger"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Executable files are dangerous; always verify sender."
+        },
+        {
+          "id": "q19",
+          "question": "True or False: Covering your webcam can protect privacy.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Hackers can remotely activate webcams."
+        },
+        {
+          "id": "q20",
+          "question": "What is shoulder surfing?",
+          "options": [
+            "Looking over someone’s shoulder to steal info",
+            "Hacking Wi-Fi",
+            "Email scam"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Attackers can steal passwords by watching keystrokes."
+        },
+        {
+          "id": "q21",
+          "question": "Which of these is a common scam call?",
+          "options": [
+            "Claiming you won lottery",
+            "Asking about favorite color",
+            "Greeting politely"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Scammers trick victims with fake prizes."
+        },
+        {
+          "id": "q22",
+          "question": "Why should you log out from public/shared computers?",
+          "options": [
+            "Saves battery",
+            "Prevents others from using your account",
+            "Improves speed"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Not logging out risks unauthorized access."
+        },
+        {
+          "id": "q23",
+          "question": "True or False: Social media oversharing can lead to identity theft.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Hackers can use personal posts to guess security answers."
+        },
+        {
+          "id": "q24",
+          "question": "Which is safer: Clicking links or typing URLs manually?",
+          "options": [
+            "Clicking links",
+            "Typing manually",
+            "Both are equal"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Links can be disguised; typing ensures correct website."
+        }
+      ]
+    },
+    {
+      "id": "web-security-elite",
+      "categoryId": "web-security",
+      "level": "elite",
+      "title": "Web Application Security - Elite",
+      "description": "Advanced knowledge and skills - Secure web applications and APIs",
+      "timeLimit": 540,
+      "passingScore": 70,
+      "xpReward": 100,
+      "questions": [
+        {
+          "id": "q97",
+          "question": "Which of these is a safe habit for email attachments?",
+          "options": [
+            "Scan with antivirus before opening",
+            "Open directly",
+            "Forward to friends without checking"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Scanning attachments helps prevent malware infection."
+        },
+        {
+          "id": "q98",
+          "question": "True or False: Strong security habits include unique passwords for each account.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Unique passwords reduce risk if one account is compromised."
+        },
+        {
+          "id": "q99",
+          "question": "What should you do if you suspect a device is infected?",
+          "options": [
+            "Run antivirus scan immediately",
+            "Ignore it",
+            "Share device with others"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Scanning helps identify and remove malware before it spreads."
+        },
+        {
+          "id": "q100",
+          "question": "Why should you avoid using predictable sequences in passwords?",
+          "options": [
+            "They are easy to guess",
+            "They look nice",
+            "They load faster"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Sequences like '123456' or 'abcd' are vulnerable to attacks."
+        },
+        {
+          "id": "q1",
+          "question": "What is a zero-day vulnerability?",
+          "options": [
+            "A vulnerability known to hackers but not yet patched",
+            "A virus that deletes files",
+            "An old software bug"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Zero-day means developers have had zero days to fix it; attackers can exploit it immediately."
+        },
+        {
+          "id": "q2",
+          "question": "True or False: Multi-factor authentication significantly reduces account hacking risks.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 0,
+          "explanation": "MFA adds an extra layer, making unauthorized access much harder."
+        },
+        {
+          "id": "q3",
+          "question": "What is SQL Injection?",
+          "options": [
+            "A code injection attack targeting databases",
+            "A type of malware",
+            "A firewall feature"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Attackers inject malicious SQL commands to access or manipulate data."
+        },
+        {
+          "id": "q4",
+          "question": "Which of these is a strong practice for Wi-Fi security?",
+          "options": [
+            "WPA3 encryption",
+            "No password",
+            "WEP encryption"
+          ],
+          "correctAnswer": 0,
+          "explanation": "WPA3 is the most secure Wi-Fi encryption standard currently available."
+        }
+      ]
+    },
+    {
+      "id": "web-security-pro",
+      "categoryId": "web-security",
+      "level": "pro",
+      "title": "Web Application Security - Pro",
+      "description": "Professional-level expertise - Secure web applications and APIs",
+      "timeLimit": 660,
+      "passingScore": 75,
+      "xpReward": 125,
+      "questions": [
+        {
+          "id": "q37",
+          "question": "Which of these helps prevent phishing attacks?",
+          "options": [
+            "Email filtering and awareness training",
+            "Ignoring software updates",
+            "Using public Wi-Fi without VPN"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Filtering suspicious emails and user awareness reduces successful phishing attempts."
+        },
+        {
+          "id": "q38",
+          "question": "True or False: Encryption protects data at rest, in transit, or both.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Encryption can secure stored data and data being transmitted over networks."
+        },
+        {
+          "id": "q39",
+          "question": "What is a sandbox in cybersecurity?",
+          "options": [
+            "Isolated environment to run suspicious code",
+            "Firewall type",
+            "Anti-virus feature"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Sandboxing prevents malware from affecting the main system."
+        },
+        {
+          "id": "q40",
+          "question": "Which of these is a strong method to verify a website’s authenticity?",
+          "options": [
+            "Check SSL certificate and domain",
+            "Trust based on looks",
+            "Click random links"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Valid SSL certificates and proper domain names reduce risk of phishing."
+        },
+        {
+          "id": "q41",
+          "question": "True or False: Security patches should be applied as soon as possible.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Prompt patching reduces risk of exploits for known vulnerabilities."
+        },
+        {
+          "id": "q42",
+          "question": "What is a logic bomb?",
+          "options": [
+            "Malicious code triggered by certain conditions",
+            "Antivirus feature",
+            "Encryption tool"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Logic bombs execute harmful actions when specific events occur."
+        },
+        {
+          "id": "q43",
+          "question": "Which of these increases security on mobile devices?",
+          "options": [
+            "Regular updates, strong passwords, app permissions review",
+            "Installing random apps",
+            "Sharing passwords"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Safe practices reduce the chance of malware and data breaches."
+        },
+        {
+          "id": "q44",
+          "question": "True or False: A VPN encrypts all traffic from your device, including apps.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 0,
+          "explanation": "VPNs route all device traffic through encrypted tunnels."
+        }
+      ]
+    },
+    {
+      "id": "web-security-master",
+      "categoryId": "web-security",
+      "level": "master",
+      "title": "Web Application Security - Master",
+      "description": "True mastery of cybersecurity - Secure web applications and APIs",
+      "timeLimit": 780,
+      "passingScore": 80,
+      "xpReward": 150,
+      "questions": [
+        {
+          "id": "q77",
+          "question": "True or False: Security logs should be monitored regularly to detect anomalies.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Regular log monitoring helps identify suspicious activity early."
+        },
+        {
+          "id": "q78",
+          "question": "What is a key benefit of intrusion prevention systems (IPS) over intrusion detection systems (IDS)?",
+          "options": [
+            "IPS can actively block attacks, IDS only alerts",
+            "IPS makes systems faster",
+            "IDS blocks attacks automatically"
+          ],
+          "correctAnswer": 0,
+          "explanation": "IPS can prevent attacks in real-time, while IDS only notifies administrators."
+        },
+        {
+          "id": "q79",
+          "question": "True or False: Two-factor authentication (2FA) is enough for high-security environments.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 1,
+          "explanation": "High-security environments may require multi-factor authentication or additional security controls."
+        },
+        {
+          "id": "q80",
+          "question": "Which of these is a common attack on IoT devices?",
+          "options": [
+            "Default password exploitation",
+            "Firewall update",
+            "VPN usage"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Many IoT devices come with default credentials that attackers can exploit."
+        },
+        {
+          "id": "q81",
+          "question": "True or False: Email spoofing involves sending emails that appear to come from a trusted source.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Spoofing tricks recipients into trusting malicious emails."
+        },
+        {
+          "id": "q82",
+          "question": "What is the main goal of a phishing attack?",
+          "options": [
+            "Steal sensitive information like passwords or financial data",
+            "Install antivirus",
+            "Improve system performance"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Phishing deceives users to reveal confidential information."
+        },
+        {
+          "id": "q83",
+          "question": "Which of these is a recommended method to secure a website?",
+          "options": [
+            "Use HTTPS, input validation, regular updates",
+            "Ignore SSL certificates",
+            "Disable firewalls"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Proper website security protects users and reduces vulnerabilities."
+        },
+        {
+          "id": "q84",
+          "question": "True or False: Insider threats can be mitigated by monitoring user behavior and enforcing policies.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Behavior monitoring and policies help detect and prevent malicious insider actions."
+        }
+      ]
+    },
+    {
+      "id": "web-security-legendary",
+      "categoryId": "web-security",
+      "level": "legendary",
+      "title": "Web Application Security - Legendary",
+      "description": "Elite of the elite - legendary skills - Secure web applications and APIs",
+      "timeLimit": 900,
+      "passingScore": 85,
+      "xpReward": 250,
+      "questions": [
+        {
+          "id": "q2",
+          "question": "Which is a symmetric encryption algorithm?",
+          "options": [
+            "RSA",
+            "AES",
+            "ECC",
+            "Diffie-Hellman"
+          ],
+          "correctAnswer": 1,
+          "explanation": "AES (Advanced Encryption Standard) is a symmetric encryption algorithm that uses the same key for encryption and decryption. RSA and ECC are asymmetric algorithms.",
+          "category": "Cryptography",
+          "difficulty": "advanced"
+        },
+        {
+          "id": "q3",
+          "question": "What is a digital signature used for?",
+          "options": [
+            "To encrypt data",
+            "To verify authenticity and integrity of digital messages",
+            "To compress files",
+            "To speed up internet connection"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Digital signatures use asymmetric cryptography to verify that a message came from a specific sender and hasn't been altered in transit.",
+          "category": "Cryptography",
+          "difficulty": "advanced"
+        },
+        {
+          "id": "q4",
+          "question": "What is a hash collision?",
+          "options": [
+            "When two different inputs produce the same hash output",
+            "When a hash function crashes",
+            "When encryption fails",
+            "When two servers have the same IP"
+          ],
+          "correctAnswer": 0,
+          "explanation": "A hash collision occurs when two different inputs produce the same hash value. Good hash functions minimize the probability of collisions.",
+          "category": "Cryptography",
+          "difficulty": "advanced"
+        },
+        {
+          "id": "q5",
+          "question": "Which of these is NOT a cryptographic hash function?",
+          "options": [
+            "SHA-256",
+            "MD5",
+            "AES",
+            "SHA-3"
+          ],
+          "correctAnswer": 2,
+          "explanation": "AES is an encryption algorithm, not a hash function. SHA-256, MD5, and SHA-3 are all cryptographic hash functions.",
+          "category": "Cryptography",
+          "difficulty": "advanced"
+        },
+        {
+          "id": "q1",
+          "question": "What are the main phases of incident response?",
+          "options": [
+            "Detection, Prevention, Recovery",
+            "Preparation, Detection, Analysis, Containment, Eradication, Recovery",
+            "Planning, Testing, Deployment",
+            "Investigation, Arrest, Prosecution"
+          ],
+          "correctAnswer": 1,
+          "explanation": "The NIST incident response lifecycle includes: Preparation, Detection & Analysis, Containment/Eradication/Recovery, and Post-Incident Activity.",
+          "category": "Incident Response",
+          "difficulty": "advanced"
+        },
+        {
+          "id": "q2",
+          "question": "What is the first step when you discover a security breach?",
+          "options": [
+            "Delete all files",
+            "Shut down all systems immediately",
+            "Document and contain the incident",
+            "Post about it on social media"
+          ],
+          "correctAnswer": 2,
+          "explanation": "The first step is to document the incident and contain it to prevent further damage, while preserving evidence for investigation.",
+          "category": "Incident Response",
+          "difficulty": "advanced"
+        },
+        {
+          "id": "q3",
+          "question": "What is forensic imaging?",
+          "options": [
+            "Taking photos of crime scenes",
+            "Creating exact copies of storage devices for investigation",
+            "Drawing diagrams of networks",
+            "Editing security camera footage"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Forensic imaging creates bit-by-bit copies of storage devices to preserve evidence without modifying the original data during investigation.",
+          "category": "Incident Response",
+          "difficulty": "advanced"
+        },
+        {
+          "id": "q4",
+          "question": "What is a Security Information and Event Management (SIEM) system?",
+          "options": [
+            "A type of firewall",
+            "A centralized system for collecting and analyzing security logs",
+            "An antivirus program",
+            "A password manager"
+          ],
+          "correctAnswer": 1,
+          "explanation": "SIEM systems aggregate and analyze log data from across an organization's IT infrastructure to detect security threats and incidents in real-time.",
+          "category": "Incident Response",
+          "difficulty": "advanced"
+        }
+      ]
+    },
+    {
+      "id": "cryptography-rookie",
+      "categoryId": "cryptography",
+      "level": "rookie",
+      "title": "Cryptography & Encryption - Rookie",
+      "description": "Just starting your cybersecurity journey - Master encryption and secure communications",
+      "timeLimit": 300,
+      "passingScore": 60,
+      "xpReward": 50,
+      "questions": [
+        {
+          "id": "q25",
+          "question": "What should you do before installing a new app?",
+          "options": [
+            "Read reviews & permissions",
+            "Install directly",
+            "Trust every app"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Permissions reveal if app asks unnecessary access."
+        },
+        {
+          "id": "q26",
+          "question": "What does 'two-factor authentication' add to your login process?",
+          "options": [
+            "A second layer of security",
+            "Faster login speed",
+            "Free internet access"
+          ],
+          "correctAnswer": 0,
+          "explanation": "2FA requires password + a second factor like OTP or fingerprint."
+        },
+        {
+          "id": "q27",
+          "question": "True or False: Writing your passwords on sticky notes is safe.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Anyone who sees the note can access your accounts."
+        },
+        {
+          "id": "q28",
+          "question": "Which of these is an example of suspicious behavior?",
+          "options": [
+            "Website URL with spelling mistakes",
+            "Website with https://",
+            "App from official store"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Attackers use fake domains (e.g., paypaI.com instead of paypal.com)."
+        },
+        {
+          "id": "q29",
+          "question": "Why should you clear your browser cookies and cache regularly?",
+          "options": [
+            "To reduce storage and protect privacy",
+            "To increase screen brightness",
+            "To make keyboard faster"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Cookies may store sensitive session data."
+        },
+        {
+          "id": "q30",
+          "question": "Which device lock method is more secure?",
+          "options": [
+            "4-digit PIN",
+            "Pattern",
+            "Fingerprint/Face ID"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Biometric locks are harder to guess than PINs or patterns."
+        },
+        {
+          "id": "q31",
+          "question": "True or False: Clicking 'Remember Me' on shared computers is safe.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 1,
+          "explanation": "It saves your login, letting others access your account."
+        },
+        {
+          "id": "q32",
+          "question": "Which of these should you NOT share online?",
+          "options": [
+            "Pet’s name",
+            "Bank account number",
+            "Favorite movie"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Financial details should never be shared online."
+        }
+      ]
+    },
+    {
+      "id": "cryptography-veteran",
+      "categoryId": "cryptography",
+      "level": "veteran",
+      "title": "Cryptography & Encryption - Veteran",
+      "description": "You know the fundamentals well - Master encryption and secure communications",
+      "timeLimit": 420,
+      "passingScore": 65,
+      "xpReward": 75,
+      "questions": [
+        {
+          "id": "q65",
+          "question": "True or False: Cybersecurity is only important for companies, not individuals.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Individuals are also targeted by hackers and scammers."
+        },
+        {
+          "id": "q66",
+          "question": "Which of these is a safe way to handle suspicious emails?",
+          "options": [
+            "Reply to verify sender",
+            "Click unsubscribe links",
+            "Delete without interacting"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Even unsubscribe links in spam can be malicious."
+        },
+        {
+          "id": "q67",
+          "question": "What is the purpose of CAPTCHA?",
+          "options": [
+            "To block automated bots",
+            "To make login slower",
+            "To improve screen resolution"
+          ],
+          "correctAnswer": 0,
+          "explanation": "CAPTCHAs verify human users and stop spam bots."
+        },
+        {
+          "id": "q68",
+          "question": "True or False: Bluetooth can be hacked if left on unnecessarily.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Attackers can exploit open Bluetooth connections."
+        },
+        {
+          "id": "q69",
+          "question": "Which of these is a secure method for storing passwords?",
+          "options": [
+            "Password manager",
+            "Writing in notebook",
+            "Saving in phone notes app"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Password managers encrypt and protect your credentials."
+        },
+        {
+          "id": "q70",
+          "question": "What does 'ransomware' do?",
+          "options": [
+            "Encrypts your files and demands payment",
+            "Improves system speed",
+            "Provides free storage"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Ransomware locks data until ransom is paid."
+        },
+        {
+          "id": "q71",
+          "question": "True or False: Free charging stations at airports can be unsafe.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Juice jacking can install malware through USB ports."
+        },
+        {
+          "id": "q72",
+          "question": "Which of these is an example of a phishing message?",
+          "options": [
+            "Bank email asking for password reset via link",
+            "Reminder to update your antivirus",
+            "Friend sending you a meme"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Phishing tries to trick you into giving sensitive info."
+        }
+      ]
+    },
+    {
+      "id": "cryptography-pro",
+      "categoryId": "cryptography",
+      "level": "pro",
+      "title": "Cryptography & Encryption - Pro",
+      "description": "Professional-level expertise - Master encryption and secure communications",
+      "timeLimit": 660,
+      "passingScore": 75,
+      "xpReward": 125,
+      "questions": [
+        {
+          "id": "q45",
+          "question": "What is the main purpose of penetration testing?",
+          "options": [
+            "Identify and fix security vulnerabilities",
+            "Speed up a network",
+            "Clean malware automatically"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Pen testing simulates attacks to strengthen defenses."
+        },
+        {
+          "id": "q46",
+          "question": "Which of these is a common way malware spreads?",
+          "options": [
+            "Email attachments, infected websites, removable media",
+            "Screen brightness changes",
+            "Software updates only"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Attackers use multiple vectors to infect devices."
+        },
+        {
+          "id": "q47",
+          "question": "True or False: Password reuse across multiple platforms increases risk of account compromise.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 0,
+          "explanation": "If one account is breached, others with same password are vulnerable."
+        },
+        {
+          "id": "q48",
+          "question": "What is spear phishing often based on?",
+          "options": [
+            "Personal information about the target",
+            "Random spam templates",
+            "Firewall rules"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Attackers craft targeted messages using known details about the victim."
+        },
+        {
+          "id": "q49",
+          "question": "Which of these practices helps prevent insider threats?",
+          "options": [
+            "Access control, monitoring, least privilege",
+            "Sharing all credentials",
+            "Disabling antivirus"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Limiting access and monitoring reduces insider misuse risks."
+        },
+        {
+          "id": "q50",
+          "question": "True or False: Phishing awareness training is unnecessary for experienced employees.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Even experienced users can fall for well-crafted phishing attacks."
+        },
+        {
+          "id": "q51",
+          "question": "Which of these is a key advantage of multi-factor authentication (MFA)?",
+          "options": [
+            "Adds extra layer of security beyond passwords",
+            "Speeds up login",
+            "Reduces app size"
+          ],
+          "correctAnswer": 0,
+          "explanation": "MFA requires multiple verification methods, making unauthorized access harder."
+        },
+        {
+          "id": "q52",
+          "question": "True or False: Using outdated software increases vulnerability to cyber attacks.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Old versions may contain unpatched security flaws."
+        }
+      ]
+    },
+    {
+      "id": "cryptography-master",
+      "categoryId": "cryptography",
+      "level": "master",
+      "title": "Cryptography & Encryption - Master",
+      "description": "True mastery of cybersecurity - Master encryption and secure communications",
+      "timeLimit": 780,
+      "passingScore": 80,
+      "xpReward": 150,
+      "questions": [
+        {
+          "id": "q85",
+          "question": "What is a threat vector?",
+          "options": [
+            "Path or method an attacker uses to gain access to a system",
+            "Firewall setting",
+            "Antivirus feature"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Identifying threat vectors helps organizations defend against attacks."
+        },
+        {
+          "id": "q86",
+          "question": "True or False: Patch management is critical for reducing the risk of exploitation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Timely patches fix vulnerabilities that attackers could exploit."
+        },
+        {
+          "id": "q87",
+          "question": "Which of these is a safe way to manage encryption keys?",
+          "options": [
+            "Use secure key management systems",
+            "Store in plain text",
+            "Email keys to colleagues"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Proper key management ensures encrypted data remains secure."
+        },
+        {
+          "id": "q88",
+          "question": "What is a watering hole attack?",
+          "options": [
+            "Compromising websites frequented by target victims",
+            "Malware sent via email",
+            "Brute-force password attack"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Attackers infect sites visited by specific groups to gain access."
+        },
+        {
+          "id": "q89",
+          "question": "True or False: Using the same password across multiple services is safe if the password is complex.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Password reuse increases risk because one breach can compromise multiple accounts."
+        },
+        {
+          "id": "q90",
+          "question": "Which of these is an effective method to prevent brute-force attacks?",
+          "options": [
+            "Account lockout after repeated failures",
+            "Using easy-to-remember passwords",
+            "Disabling MFA"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Limiting attempts reduces the chance of guessing passwords."
+        },
+        {
+          "id": "q91",
+          "question": "True or False: Physical security is part of overall cybersecurity.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Protecting devices and servers physically prevents unauthorized access and theft."
+        },
+        {
+          "id": "q92",
+          "question": "What is a certificate authority (CA)?",
+          "options": [
+            "Trusted entity that issues digital certificates",
+            "Firewall software",
+            "Encryption algorithm"
+          ],
+          "correctAnswer": 0,
+          "explanation": "CAs validate identities and help establish secure HTTPS connections."
+        }
+      ]
+    },
+    {
+      "id": "incident-response-rookie",
+      "categoryId": "incident-response",
+      "level": "rookie",
+      "title": "Incident Response & Forensics - Rookie",
+      "description": "Just starting your cybersecurity journey - Handle security incidents like a pro",
+      "timeLimit": 300,
+      "passingScore": 60,
+      "xpReward": 50,
+      "questions": [
+        {
+          "id": "q33",
+          "question": "What is the safest way to update your banking app?",
+          "options": [
+            "From SMS links",
+            "From official app store",
+            "From any APK site"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Only official stores verify apps for safety."
+        },
+        {
+          "id": "q34",
+          "question": "Why should you back up important files?",
+          "options": [
+            "To save space on phone",
+            "To recover after data loss",
+            "To speed up apps"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Backups protect against ransomware, theft, or accidental deletion."
+        },
+        {
+          "id": "q35",
+          "question": "True or False: Public Wi-Fi is safe if it does not require a password.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Open Wi-Fi can be monitored by attackers."
+        },
+        {
+          "id": "q36",
+          "question": "What is 'pharming'?",
+          "options": [
+            "Redirecting users to fake websites",
+            "Farming digital crops",
+            "Deleting files on your computer"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Pharming manipulates DNS to send users to fake sites."
+        },
+        {
+          "id": "q37",
+          "question": "What should you do if you get an email from an unknown sender with an attachment?",
+          "options": [
+            "Open it immediately",
+            "Delete or mark as spam",
+            "Forward to friends"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Unknown attachments often contain malware."
+        },
+        {
+          "id": "q38",
+          "question": "Which of these is a red flag in online shopping sites?",
+          "options": [
+            "Too-good-to-be-true offers",
+            "Secure payment gateway",
+            "Clear return policy"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Fake stores lure customers with unrealistic discounts."
+        },
+        {
+          "id": "q39",
+          "question": "Why should you avoid clicking pop-up ads?",
+          "options": [
+            "They may install malware",
+            "They improve battery life",
+            "They increase browsing speed"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Malicious pop-ups can auto-download harmful files."
+        },
+        {
+          "id": "q40",
+          "question": "True or False: Using the same PIN for ATM and phone is safe.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 1,
+          "explanation": "If stolen, one PIN gives access to multiple services."
+        }
+      ]
+    },
+    {
+      "id": "incident-response-veteran",
+      "categoryId": "incident-response",
+      "level": "veteran",
+      "title": "Incident Response & Forensics - Veteran",
+      "description": "You know the fundamentals well - Handle security incidents like a pro",
+      "timeLimit": 420,
+      "passingScore": 65,
+      "xpReward": 75,
+      "questions": [
+        {
+          "id": "q73",
+          "question": "Why should you disable 'auto-connect to Wi-Fi' on your phone?",
+          "options": [
+            "To save data usage",
+            "To avoid connecting to fake networks",
+            "To increase battery life only"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Attackers can set up rogue Wi-Fi hotspots."
+        },
+        {
+          "id": "q74",
+          "question": "Which of these is the safest method for online banking?",
+          "options": [
+            "Using official banking app",
+            "Using shared cybercafé computer",
+            "Using public Wi-Fi without VPN"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Official apps provide secure communication and authentication."
+        },
+        {
+          "id": "q75",
+          "question": "True or False: Antivirus alone is enough to protect you from all cyber threats.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Cybersecurity also needs strong passwords, awareness, and safe practices."
+        },
+        {
+          "id": "q76",
+          "question": "Which of these is a sign of a secure website?",
+          "options": [
+            "HTTPS in URL",
+            "Red background",
+            "Lots of ads"
+          ],
+          "correctAnswer": 0,
+          "explanation": "HTTPS ensures encrypted communication between your browser and website."
+        },
+        {
+          "id": "q77",
+          "question": "True or False: You should always accept friend requests from strangers.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Accepting strangers may expose personal info to attackers."
+        },
+        {
+          "id": "q78",
+          "question": "What is a common way hackers steal passwords?",
+          "options": [
+            "Keylogging",
+            "Watching movies",
+            "Typing fast"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Keyloggers record keystrokes to steal sensitive information."
+        },
+        {
+          "id": "q79",
+          "question": "Why should you keep your software updated?",
+          "options": [
+            "To fix bugs and vulnerabilities",
+            "To make it colorful",
+            "To slow down the system"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Updates patch security holes hackers could exploit."
+        },
+        {
+          "id": "q80",
+          "question": "True or False: Public computers are safe for online banking if you log out.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Malware or cached data may still compromise your information."
+        }
+      ]
+    },
+    {
+      "id": "incident-response-pro",
+      "categoryId": "incident-response",
+      "level": "pro",
+      "title": "Incident Response & Forensics - Pro",
+      "description": "Professional-level expertise - Handle security incidents like a pro",
+      "timeLimit": 660,
+      "passingScore": 75,
+      "xpReward": 125,
+      "questions": [
+        {
+          "id": "q53",
+          "question": "What is a rootkit?",
+          "options": [
+            "Malware that hides its presence and provides attacker control",
+            "Encryption tool",
+            "Firewall configuration"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Rootkits are stealthy and allow attackers to manipulate systems undetected."
+        },
+        {
+          "id": "q54",
+          "question": "Which of these can prevent malware infections effectively?",
+          "options": [
+            "Regular updates, antivirus, safe browsing habits",
+            "Using public Wi-Fi only",
+            "Disabling firewalls"
+          ],
+          "correctAnswer": 0,
+          "explanation": "A combination of safe practices reduces malware risk."
+        },
+        {
+          "id": "q55",
+          "question": "True or False: Security questions should use answers that cannot be guessed from social media.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Predictable answers increase account compromise risk."
+        },
+        {
+          "id": "q56",
+          "question": "What is a honeypot in cybersecurity?",
+          "options": [
+            "A decoy system to lure attackers",
+            "Malware scanner",
+            "Firewall software"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Honeypots help detect and study attacker behavior without risking real systems."
+        },
+        {
+          "id": "q57",
+          "question": "True or False: HTTPS ensures data is encrypted in transit but does not guarantee server security.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 0,
+          "explanation": "HTTPS protects traffic, but compromised servers can still leak data."
+        },
+        {
+          "id": "q58",
+          "question": "What is a privilege escalation attack?",
+          "options": [
+            "Attacker gains higher access rights than intended",
+            "System reboot attack",
+            "Malware deletion process"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Attackers exploit vulnerabilities to gain admin-level privileges."
+        },
+        {
+          "id": "q59",
+          "question": "Which of these is a secure practice for API usage?",
+          "options": [
+            "Use authentication tokens and rate limits",
+            "Expose keys publicly",
+            "Ignore logging"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Secure APIs prevent unauthorized access and abuse."
+        },
+        {
+          "id": "q60",
+          "question": "True or False: Security awareness training should be ongoing and updated regularly.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Cyber threats evolve, so continuous education is essential."
+        }
+      ]
+    },
+    {
+      "id": "incident-response-master",
+      "categoryId": "incident-response",
+      "level": "master",
+      "title": "Incident Response & Forensics - Master",
+      "description": "True mastery of cybersecurity - Handle security incidents like a pro",
+      "timeLimit": 780,
+      "passingScore": 80,
+      "xpReward": 150,
+      "questions": [
+        {
+          "id": "q93",
+          "question": "True or False: Social engineering attacks are always technical in nature.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 1,
+          "explanation": "They often exploit human psychology rather than technology."
+        },
+        {
+          "id": "q94",
+          "question": "Which of these is a key security principle for software development?",
+          "options": [
+            "Secure by design, input validation, regular testing",
+            "Ignore updates",
+            "Use default passwords"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Building security into software prevents vulnerabilities from the start."
+        },
+        {
+          "id": "q95",
+          "question": "True or False: Public cloud services require the user to manage all security themselves.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Cloud providers manage infrastructure security, but users are responsible for their data and access."
+        },
+        {
+          "id": "q96",
+          "question": "What is privilege creep?",
+          "options": [
+            "Accumulation of excessive user permissions over time",
+            "Firewall bypass",
+            "Antivirus update failure"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Privilege creep increases risk if accounts are compromised."
+        },
+        {
+          "id": "q97",
+          "question": "True or False: Security awareness training should include examples of current attack techniques.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Real examples make training relevant and effective."
+        },
+        {
+          "id": "q98",
+          "question": "Which of these helps prevent insider data leaks?",
+          "options": [
+            "Data loss prevention (DLP) tools and access controls",
+            "Sharing passwords",
+            "Disabling antivirus"
+          ],
+          "correctAnswer": 0,
+          "explanation": "DLP systems monitor and restrict sensitive data usage."
+        },
+        {
+          "id": "q99",
+          "question": "True or False: Regular penetration testing helps identify unknown vulnerabilities.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Pen testing reveals weaknesses before attackers exploit them."
+        },
+        {
+          "id": "q100",
+          "question": "Which of these is a recommended way to secure mobile devices?",
+          "options": [
+            "Use strong passcodes, enable encryption, update apps regularly",
+            "Leave default passwords",
+            "Share device with others freely"
+          ],
+          "correctAnswer": 0,
+          "explanation": "These practices protect data and prevent unauthorized access."
+        }
+      ]
+    }
+  ],
+  "badges": [
+    {
+      "id": "first-quiz",
+      "name": "First Steps",
+      "description": "Complete your first quiz",
+      "icon": "🌟",
+      "requirement": "Complete 1 quiz"
+    },
+    {
+      "id": "rookie-master",
+      "name": "Rookie Champion",
+      "description": "Complete all Rookie level quizzes",
+      "icon": "🌱",
+      "requirement": "Complete all Rookie quizzes"
+    },
+    {
+      "id": "veteran-master",
+      "name": "Veteran Warrior",
+      "description": "Complete all Veteran level quizzes",
+      "icon": "⚔️",
+      "requirement": "Complete all Veteran quizzes"
+    },
+    {
+      "id": "elite-master",
+      "name": "Elite Champion",
+      "description": "Complete all Elite level quizzes",
+      "icon": "🎯",
+      "requirement": "Complete all Elite quizzes"
+    },
+    {
+      "id": "pro-master",
+      "name": "Professional Expert",
+      "description": "Complete all Pro level quizzes",
+      "icon": "💎",
+      "requirement": "Complete all Pro quizzes"
+    },
+    {
+      "id": "master-master",
+      "name": "True Master",
+      "description": "Complete all Master level quizzes",
+      "icon": "👑",
+      "requirement": "Complete all Master quizzes"
+    },
+    {
+      "id": "legendary-master",
+      "name": "Legendary Hero",
+      "description": "Complete all Legendary level quizzes",
+      "icon": "🏆",
+      "requirement": "Complete all Legendary quizzes"
+    },
+    {
+      "id": "category-fundamentals",
+      "name": "Fundamentals Expert",
+      "description": "Master all Fundamentals quizzes",
+      "icon": "🔰",
+      "requirement": "Complete all Fundamentals category quizzes"
+    },
+    {
+      "id": "perfect-score",
+      "name": "Perfectionist",
+      "description": "Get 100% on any quiz",
+      "icon": "💯",
+      "requirement": "Score 100% on a quiz"
+    },
+    {
+      "id": "all-quizzes",
+      "name": "Ultimate Champion",
+      "description": "Complete ALL quizzes",
+      "icon": "🏅",
+      "requirement": "Complete every quiz in the system"
+    }
+  ]
+}

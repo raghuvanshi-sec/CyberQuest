@@ -4,7 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - CyberQuest</title>
+    <link rel="icon" href="/images/logo.jpg">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/background.css">
     <style>
         * {
             margin: 0;
@@ -291,6 +293,54 @@
             text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
         }
 
+        .signup-link {
+            text-align: center;
+            margin-top: 24px;
+            color: #8b92b8;
+            font-size: 14px;
+        }
+
+        .signup-link a {
+            color: #00ff88;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .signup-link a:hover {
+            color: #00aaff;
+        }
+
+        /* OAuth Buttons */
+        .oauth-buttons {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .btn-oauth {
+            width: 100%;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: #e0e6ff;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .btn-oauth:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
         @media (max-width: 480px) {
             .login-card {
                 padding: 32px 24px;
@@ -344,10 +394,26 @@
                     <label for="remember">Remember me</label>
                 </div>
 
-                <button type="button" class="btn" id="login-btn" onclick="handleLogin(event)">
+                <button type="button" class="btn" id="login-btn" onclick="console.log('🖱️ Login button clicked!'); handleLogin(event)">
                     Sign In Securely
                 </button>
             </form>
+
+            <div class="divider">
+                <span>or continue with</span>
+            </div>
+
+            <!-- OAuth Buttons -->
+            <div class="oauth-buttons">
+                <button class="btn-oauth" onclick="loginWithGoogle()">
+                    <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+                    Continue with Google
+                </button>
+                <button class="btn-oauth" onclick="loginWithMicrosoft()">
+                    <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#f35325" d="M0 0h23v23H0z"/><path fill="#81bc06" d="M25 0h23v23H25z"/><path fill="#05a6f0" d="M0 25h23v23H0z"/><path fill="#ffba08" d="M25 25h23v23H25z"/></svg>
+                    Continue with Microsoft
+                </button>
+            </div>
 
             <div class="divider">
                 <span>Demo Credentials</span>
@@ -359,6 +425,10 @@
                     Email: <code>demo@cyberquest.com</code><br>
                     Password: <code>demo123</code>
                 </p>
+            </div>
+
+            <div class="signup-link">
+                Don't have an account? <a href="signup.html">Create Account</a>
             </div>
 
             <div class="back-link">
@@ -382,6 +452,12 @@
         const drops = Array(Math.floor(columns)).fill(1);
 
         function drawMatrix() {
+            // Check setting
+            if (localStorage.getItem('enableAnimations') === 'false') {
+                ctx.clearRect(0, 0, canvas.width, canvas.height); // Clear or keep black
+                return;
+            }
+
             ctx.fillStyle = 'rgba(10, 14, 39, 0.05)';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -399,6 +475,8 @@
             }
         }
 
+        // Initial check to avoid starting loop if disabled? 
+        // Actually loop is fine, just efficient return.
         setInterval(drawMatrix, 50);
 
         window.addEventListener('resize', () => {
@@ -421,15 +499,22 @@
 
         // Handle login button click
         window.handleLogin = async function() {
+            console.log('🔍 handleLogin function called');
             const email = document.getElementById('email').value;
             const password = document.getElementById('password').value;
             const remember = document.getElementById('remember').checked;
             
+            console.log('📧 Email:', email);
+            console.log('🔒 Password:', password ? '****' : '(empty)');
+            
             // Validate inputs
             if (!email || !password) {
+                console.log('❌ Validation failed: missing email or password');
                 showError('Please enter both email and password');
                 return;
             }
+
+            console.log('✅ Validation passed, attempting login...');
 
             // Show loading state
             loginBtn.classList.add('btn-loading');
@@ -448,7 +533,14 @@
 
                 const data = await response.json();
 
-                if (response.ok && data.success) {
+                if (!response.ok) {
+                    showError(data.error || 'Login failed');
+                    loginBtn.classList.remove('btn-loading');
+                    loginBtn.disabled = false;
+                    return;
+                }
+
+                if (data.success) {
                     // Real API login successful
                     const user = {
                         username: data.data.user.username,
@@ -473,10 +565,14 @@
                 }
             } catch (error) {
                 console.error('API login error:', error);
-                // Fall through to demo mode
+                // Only show network/parsing errors here
+                showError('Connection error: ' + error.message);
+                loginBtn.classList.remove('btn-loading');
+                loginBtn.disabled = false;
+                return;
             }
 
-            // Demo mode fallback (if API fails or for demo account)
+            // Demo mode fallback only if explicit match
             if (email === 'demo@cyberquest.com' && password === 'demo123') {
                 const demoUser = {
                     username: 'demo',
@@ -511,6 +607,47 @@
             document.getElementById('email').value = 'demo@cyberquest.com';
             document.getElementById('password').value = 'demo123';
         });
+
+        // Check for OAuth callback token
+        const urlParams = new URLSearchParams(window.location.search);
+        const token = urlParams.get('token');
+        const userStr = urlParams.get('user');
+
+        if (token && userStr) {
+            try {
+                const user = JSON.parse(decodeURIComponent(userStr));
+                
+                localStorage.setItem('authToken', token);
+                localStorage.setItem('user', JSON.stringify(user));
+                
+                // Clean URL
+                window.history.replaceState({}, document.title, '/login.html');
+                
+                // Redirect to dashboard
+                window.location.href = '/dashboard.html';
+            } catch (e) {
+                console.error('Error parsing OAuth data', e);
+            }
+        }
+
+        // OAuth Login Functions
+        function loginWithGoogle() {
+            window.location.href = '/api/auth/google';
+        }
+
+        function loginWithMicrosoft() {
+            window.location.href = '/api/auth/microsoft';
+        }
     </script>
+
+<!-- Theme Script -->
+<script src="/js/theme.js"></script>
+<!-- Background Animation -->
+<script src="/js/background-animation.js"></script>
+<!-- CyberBear AI Chatbot -->
+<link rel="stylesheet" href="/css/chatbot.css">
+<script src="/js/chatbot.js"></script>
+<!-- Background Animation -->
+<script src="/js/background-animation.js"></script>
 </body>
 </html>

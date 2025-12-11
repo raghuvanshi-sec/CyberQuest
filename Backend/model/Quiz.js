@@ -7,37 +7,16 @@ const questionSchema = new mongoose.Schema({
         trim: true,
         maxlength: [1000, 'Question text cannot exceed 1000 characters']
     },
-    optionA: {
+    options: [{
         type: String,
-        required: [true, 'Option A is required'],
+        required: [true, 'Option text is required'],
         trim: true,
         maxlength: [200, 'Option cannot exceed 200 characters']
-    },
-    optionB: {
-        type: String,
-        required: [true, 'Option B is required'],
-        trim: true,
-        maxlength: [200, 'Option cannot exceed 200 characters']
-    },
-    optionC: {
-        type: String,
-        required: [true, 'Option C is required'],
-        trim: true,
-        maxlength: [200, 'Option cannot exceed 200 characters']
-    },
-    optionD: {
-        type: String,
-        required: [true, 'Option D is required'],
-        trim: true,
-        maxlength: [200, 'Option cannot exceed 200 characters']
-    },
+    }],
     correctAnswer: {
-        type: String,
-        required: [true, 'Correct answer is required'],
-        enum: {
-            values: ['a', 'b', 'c', 'd'],
-            message: 'Correct answer must be a, b, c, or d'
-        }
+        type: Number,
+        required: [true, 'Correct answer index is required'],
+        min: [0, 'Correct answer index must be non-negative']
     },
     explanation: {
         type: String,
@@ -419,10 +398,10 @@ quizSchema.pre('save', function(next) {
     // Ensure totalQuestions is updated when questions array changes
     if (this.isModified('questions')) {
         // Validate that questions have valid correct answers
-        const validAnswers = ['a', 'b', 'c', 'd'];
+        // Validate that questions have valid correct answers
         this.questions.forEach((question, index) => {
-            if (!validAnswers.includes(question.correctAnswer)) {
-                return next(new Error(`Question ${index + 1} has invalid correct answer: ${question.correctAnswer}`));
+            if (question.correctAnswer < 0 || question.correctAnswer >= question.options.length) {
+                return next(new Error(`Question ${index + 1} has invalid correct answer index: ${question.correctAnswer}`));
             }
         });
     }

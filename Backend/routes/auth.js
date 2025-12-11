@@ -1,21 +1,16 @@
 const express = require('express');
 const bcrypt = require('bcryptjs');
+const passport = require('passport');
 const crypto = require('crypto');
-const jwt = require('jsonwebtoken');
+const jwt = require('jsonwebtoken'); 
 const { body, validationResult } = require('express-validator');
 const User = require('../model/User');
 const UserProgress = require('../model/UserProgress');
-const { authenticateToken, userRateLimit } = require('../middleware/auth');
+const UserBadge = require('../model/UserBadge');
+const { authenticateToken, userRateLimit, generateToken } = require('../middleware/auth');
 const { sendVerificationEmail } = require('../utils/email-service');
 
 const router = express.Router();
-
-// Helper to generate JWT token
-const generateToken = (userId) => {
-    return jwt.sign({ userId }, process.env.JWT_SECRET || 'your-secret-key', {
-        expiresIn: '7d'
-    });
-};
 
 // Validation rules
 const registerValidation = [
@@ -69,6 +64,75 @@ const resetPasswordValidation = [
             return true;
         })
 ];
+
+// @route   GET /api/auth/google
+// @desc    Auth with Google
+// @access  Public
+router.get('/google', passport.authenticate('google', { scope: ['profile', 'email'] }));
+
+// @route   GET /api/auth/google/callback
+// @desc    Google auth callback
+// @access  Public
+router.get('/google/callback', 
+    passport.authenticate('google', { session: false, failureRedirect: '/login.html' }),
+    (req, res) => {
+        // Generate JWT
+        const payload = {
+            user: {
+                id: req.user.id,
+                username: req.user.username,
+                email: req.user.email,
+                isAdmin: req.user.isAdmin
+            }
+        };
+
+        jwt.sign(
+            payload,
+            process.env.JWT_SECRET,
+            { expiresIn: '24h' },
+            (err, token) => {
+                if (err) throw err;
+                // Redirect to login with token
+                const userStr = encodeURIComponent(JSON.stringify(req.user));
+                res.redirect(`/login.html?token=${token}&user=${userStr}`);
+            }
+        );
+    }
+);
+
+// @route   GET /api/auth/microsoft
+// @desc    Auth with Microsoft
+// @access  Public
+router.get('/microsoft', passport.authenticate('microsoft', { prompt: 'select_account' }));
+
+// @route   GET /api/auth/microsoft/callback
+// @desc    Microsoft auth callback
+// @access  Public
+router.get('/microsoft/callback', 
+    passport.authenticate('microsoft', { session: false, failureRedirect: '/login.html' }),
+    (req, res) => {
+        // Generate JWT
+        const payload = {
+            user: {
+                id: req.user.id,
+                username: req.user.username,
+                email: req.user.email,
+                isAdmin: req.user.isAdmin
+            }
+        };
+
+        jwt.sign(
+            payload,
+            process.env.JWT_SECRET,
+            { expiresIn: '24h' },
+            (err, token) => {
+                if (err) throw err;
+                // Redirect with token
+                res.redirect(`/login.html?token=${token}&user=${encodeURIComponent(JSON.stringify(req.user))}`);
+            }
+        );
+    }
+);
 
 // POST /api/auth/register - User registration
 router.post('/register', registerValidation, async (req, res) => {
@@ -129,12 +193,22 @@ router.post('/register', registerValidation, async (req, res) => {
         user.emailVerificationToken = verificationToken;
         await user.save();
 
-        // Send verification email (async, don't wait)
+        // Send verification email (async)
         sendVerificationEmail(user.email, verificationToken, user.username)
             .catch(err => console.error('Email sending failed:', err));
 
-        // Generate token
-        const token = generateToken(user._id);
+        // Generate token using imported helper
+        const token = generateToken(user); 
+
+        // Real-time update for admins/dashboard
+        const io = req.app.get('io');
+        if (io) {
+            io.emit('newUser', {
+                username: user.username,
+                email: user.email,
+                joinedAt: user.createdAt
+            });
+        }
 
         res.status(201).json({
             success: true,
@@ -201,7 +275,7 @@ router.post('/login', loginValidation, async (req, res) => {
         const progress = await UserProgress.findOne({ userId: user._id });
 
         // Generate token
-        const token = generateToken(user._id);
+        const token = generateToken(user);
 
         res.json({
             success: true,
@@ -269,12 +343,9 @@ router.post('/reset-password-request', userRateLimit(3, 15 * 60 * 1000), async (
         }
 
         // Check if user exists
-        const userQuery = await query(
-            'SELECT id, username FROM users WHERE email = $1',
-            [email]
-        );
+        const user = await User.findOne({ email });
 
-        if (userQuery.rows.length === 0) {
+        if (!user) {
             // Don't reveal if email exists or not
             return res.json({
                 success: true,
@@ -282,27 +353,19 @@ router.post('/reset-password-request', userRateLimit(3, 15 * 60 * 1000), async (
             });
         }
 
-        const user = userQuery.rows[0];
-
-        // Generate reset token (in production, you'd email this)
+        // Generate reset token
         const resetToken = crypto.randomBytes(32).toString('hex');
-        const resetTokenExpiry = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24 hours
+        
+        user.passwordResetToken = resetToken;
+        user.passwordResetExpires = Date.now() + 24 * 60 * 60 * 1000; // 24 hours
+        await user.save();
 
-        // Store reset token (you'd typically store this in a separate table)
-        await query(
-            `UPDATE users SET
-                 updated_at = CURRENT_TIMESTAMP
-                 WHERE id = $1`,
-            [user.id]
-        );
-
-        // In development, log the token (in production, send email)
+        // In development, log the token
         console.log(`Password reset for ${email}: ${resetToken}`);
 
         res.json({
             success: true,
             message: 'If an account with that email exists, a password reset link has been sent',
-            // In development, return the token for testing
             ...(process.env.NODE_ENV !== 'production' && { resetToken })
         });
 
@@ -330,9 +393,25 @@ router.post('/reset-password-confirm', resetPasswordValidation, async (req, res)
 
         const { token, password } = req.body;
 
-        // In a real implementation, you'd validate the token from your database
-        // For now, we'll skip the token validation and just return success
-        // This is a simplified version for development
+        // Validate token
+        const user = await User.findOne({
+            passwordResetToken: token,
+            passwordResetExpires: { $gt: Date.now() }
+        });
+
+        if (!user) {
+            return res.status(400).json({
+                success: false,
+                error: 'Password reset token is invalid or has expired'
+            });
+        }
+
+        // Update password
+        const saltRounds = 12;
+        user.passwordHash = await bcrypt.hash(password, saltRounds);
+        user.passwordResetToken = undefined;
+        user.passwordResetExpires = undefined;
+        await user.save();
 
         res.json({
             success: true,
@@ -351,17 +430,11 @@ router.post('/reset-password-confirm', resetPasswordValidation, async (req, res)
 // GET /api/auth/me - Get current user
 router.get('/me', authenticateToken, async (req, res) => {
     try {
-        // Get user badges
-        const badgesQuery = await query(
-            `SELECT b.id, b.name, b.description, b.icon_name, b.category, ub.earned_date
-             FROM badges b
-             JOIN user_badges ub ON b.id = ub.badge_id
-             WHERE ub.user_id = $1
-             ORDER BY ub.earned_date DESC`,
-            [req.user.id]
-        );
-
-        const badges = badgesQuery.rows;
+        // Get badge stats
+        const badgeStats = await UserBadge.getUserBadgeStats(req.user.id);
+        
+        // Get recent badges
+        const recentBadges = await UserBadge.findRecentByUser(req.user.id, 30, 5);
 
         res.json({
             success: true,
@@ -372,12 +445,15 @@ router.get('/me', authenticateToken, async (req, res) => {
                     email: req.user.email,
                     level: req.user.level,
                     xp: req.user.xp,
-                    avatar_url: req.user.avatar_url,
-                    is_admin: req.user.is_admin,
-                    created_at: req.user.created_at,
-                    progress: req.user.progress
+                    avatar_url: req.user.avatarUrl,
+                    is_admin: req.user.isAdmin,
+                    created_at: req.user.createdAt,
+                    progress: req.userProgress
                 },
-                badges
+                badges: {
+                    count: badgeStats.earnedBadges || badgeStats.totalBadges || 0,
+                    recent: recentBadges
+                }
             }
         });
 
@@ -387,6 +463,56 @@ router.get('/me', authenticateToken, async (req, res) => {
             success: false,
             error: 'Failed to get user data'
         });
+    }
+});
+
+// POST /api/auth/change-password - Change password
+router.post('/change-password', authenticateToken, [
+    body('currentPassword').notEmpty().withMessage('Current password required'),
+    body('newPassword')
+        .isLength({ min: 8 })
+        .withMessage('Password must be at least 8 characters')
+        .matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>])/)
+        .withMessage('Password must contain uppercase, lowercase, number, and special character'),
+    body('confirmPassword')
+        .custom((value, { req }) => {
+            if (value !== req.body.newPassword) {
+                throw new Error('Password confirmation does not match');
+            }
+            return true;
+        })
+], async (req, res) => {
+    try {
+        const errors = validationResult(req);
+        if (!errors.isEmpty()) {
+            return res.status(400).json({ success: false, error: 'Validation failed', details: errors.array() });
+        }
+
+        const { currentPassword, newPassword } = req.body;
+        const user = await User.findById(req.user.id).select('+passwordHash');
+
+        if (!user) {
+            return res.status(404).json({ success: false, error: 'User not found' });
+        }
+
+        // Verify current password
+        const isMatch = await bcrypt.compare(currentPassword, user.passwordHash);
+        if (!isMatch) {
+            return res.status(401).json({ success: false, error: 'Incorrect current password' });
+        }
+
+        // Update password
+        const saltRounds = 12;
+        user.passwordHash = await bcrypt.hash(newPassword, saltRounds);
+        user.passwordResetToken = undefined;
+        user.passwordResetExpires = undefined;
+        await user.save();
+
+        res.json({ success: true, message: 'Password updated successfully' });
+
+    } catch (error) {
+        console.error('Change password error:', error);
+        res.status(500).json({ success: false, error: 'Failed to update password' });
     }
 });
 

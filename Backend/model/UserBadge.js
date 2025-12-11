@@ -133,7 +133,7 @@ userBadgeSchema.statics.findRecentByUser = function(userId, days = 7, limit = 10
 
 userBadgeSchema.statics.getUserBadgeStats = async function(userId) {
     const stats = await this.aggregate([
-        { $match: { userId } },
+        { $match: { userId: new mongoose.Types.ObjectId(userId) } },
         {
             $group: {
                 _id: null,

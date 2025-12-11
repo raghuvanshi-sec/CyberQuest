@@ -4,12 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Badges - CyberQuest</title>
+    <link rel="icon" href="/images/logo.jpg">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/background.css">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        body {
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
             font-family: 'Inter', sans-serif;
+        }
+
+        body {
             background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
             color: #e0e6ff;
             min-height: 100vh;
@@ -28,11 +34,14 @@
             backdrop-filter: blur(10px);
             border-radius: 16px;
             border: 1px solid rgba(0, 255, 136, 0.2);
+            position: relative;
+            z-index: 100;
         }
 
         .logo h1 {
             font-size: 24px;
             background: linear-gradient(135deg, #00ff88 0%, #00aaff 100%);
+            background-clip: text;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -51,14 +60,15 @@
         }
 
         .nav-links a:hover { color: #00ff88; }
-
         .page-title {
             font-size: 36px;
             margin-bottom: 8px;
             background: linear-gradient(135deg, #00ff88 0%, #00aaff 100%);
+            background-clip: text;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
+        
 
         .page-subtitle {
             color: #8b92b8;
@@ -235,29 +245,37 @@
     </div>
 
     <script>
-        function checkAuth() {
+        async function loadBadges() {
             const token = localStorage.getItem('authToken') || sessionStorage.getItem('authToken');
             if (!token) {
                 window.location.href = 'login.html';
-                return null;
+                return;
             }
-            return token;
-        }
 
-        const badges = [
-            { icon: '🎯', name: 'Cyber Rookie', description: 'Complete your first quiz', rarity: 'common', category: 'beginner', earned: true },
-            { icon: '👟', name: 'First Steps', description: 'Complete your first game', rarity: 'common', category: 'beginner', earned: true },
-            { icon: '🔒', name: 'Account Secured', description: 'Set up your profile', rarity: 'common', category: 'beginner', earned: true },
-            { icon: '📚', name: 'Knowledge Seeker', description: 'Complete 5 quizzes', rarity: 'uncommon', category: 'achievement', earned: false, progress: '1/5' },
-            { icon: '🎮', name: 'Gamer', description: 'Play 10 games', rarity: 'uncommon', category: 'achievement', earned: false, progress: '2/10' },
-            { icon: '💯', name: 'Perfect Score', description: 'Get 100% on a quiz', rarity: 'rare', category: 'achievement', earned: false },
-            { icon: '⚡', name: 'Speed Demon', description: 'Complete a quiz in under 2 minutes', rarity: 'rare', category: 'achievement', earned: false },
-            { icon: '🔥', name: 'On Fire', description: 'Maintain a 7-day streak', rarity: 'rare', category: 'achievement', earned: false },
-            { icon: '🏆', name: 'Champion', description: 'Complete all beginner content', rarity: 'epic', category: 'achievement', earned: false },
-            { icon: '👑', name: 'Cyber King', description: 'Reach level 25', rarity: 'epic', category: 'expert', earned: false },
-            { icon: '💎', name: 'Security Expert', description: 'Complete all expert challenges', rarity: 'legendary', category: 'expert', earned: false },
-            { icon: '🌟', name: 'Master Hacker', description: 'Earn all other badges', rarity: 'legendary', category: 'expert', earned: false }
-        ];
+            try {
+                const response = await fetch('/api/badges', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (!response.ok) throw new Error('Failed to load badges');
+
+                const data = await response.json();
+                
+                // Update stats
+                const stats = data.data.statistics;
+                document.getElementById('earned-count').textContent = stats.earned;
+                document.getElementById('total-count').textContent = stats.total;
+                document.getElementById('completion-rate').textContent = stats.completion + '%';
+
+                // Render badges
+                window.allBadges = data.data.badges; // Store for filtering
+                renderBadges();
+
+            } catch (error) {
+                console.error('Error loading badges:', error);
+                document.getElementById('badges-grid').innerHTML = '<p style="color:red; text-align:center; grid-column:1/-1;">Failed to load badges. Please try again later.</p>';
+            }
+        }
 
         let currentFilter = 'all';
 
@@ -273,45 +291,88 @@
 
         function renderBadges() {
             const grid = document.getElementById('badges-grid');
-            let filteredBadges = badges;
+            if (!window.allBadges) return;
+
+            let filteredBadges = window.allBadges;
 
             if (currentFilter === 'earned') {
-                filteredBadges = badges.filter(b => b.earned);
+                filteredBadges = window.allBadges.filter(b => b.earned);
             } else if (currentFilter === 'locked') {
-                filteredBadges = badges.filter(b => !b.earned);
+                filteredBadges = window.allBadges.filter(b => !b.earned);
             } else if (currentFilter !== 'all') {
-                filteredBadges = badges.filter(b => b.category === currentFilter);
+                filteredBadges = window.allBadges.filter(b => b.category === currentFilter);
+            }
+
+            if (filteredBadges.length === 0) {
+                 grid.innerHTML = '<p style="text-align:center; grid-column:1/-1; color:#8b92b8;">No badges found for this filter.</p>';
+                 return;
             }
 
             grid.innerHTML = filteredBadges.map(badge => `
-                <div class="badge-card ${!badge.earned ? 'locked' : ''}" onclick="showBadgeDetail('${badge.name}')">
-                    <div class="badge-icon">${badge.earned ? badge.icon : '🔒'}</div>
+                <div class="badge-card ${!badge.earned ? 'locked' : ''}" onclick="showBadgeDetail('${badge._id}')">
+                    <div class="badge-icon">${badge.iconName || '🏆'}</div>
                     <div class="badge-name">${badge.name}</div>
                     <div class="badge-description">${badge.description}</div>
-                    <span class="badge-rarity rarity-${badge.rarity}">${badge.rarity}</span>
-                    ${badge.progress && !badge.earned ? `<div class="progress-text">Progress: ${badge.progress}</div>` : ''}
+                    <span class="badge-rarity rarity-${badge.rarity || 'common'}">${badge.rarity || 'common'}</span>
+                    ${badge.earned && badge.earnedDate ? `<div class="progress-text">Earned: ${new Date(badge.earnedDate).toLocaleDateString()}</div>` : ''}
                 </div>
             `).join('');
         }
 
-        function showBadgeDetail(name) {
-            const badge = badges.find(b => b.name === name);
+        function showBadgeDetail(id) {
+            const badge = window.allBadges.find(b => b._id === id);
+            if (!badge) return;
+
             if (badge.earned) {
-                alert(`🎉 ${badge.name}\n\n${badge.description}\n\nRarity: ${badge.rarity.toUpperCase()}\nStatus: EARNED ✓`);
+                alert(`🎉 ${badge.name}\n\n${badge.description}\n\nRarity: ${(badge.rarity || 'common').toUpperCase()}\nStatus: EARNED ✓\nDate: ${new Date(badge.earnedDate).toLocaleDateString()}`);
             } else {
-                alert(`🔒 ${badge.name}\n\n${badge.description}\n\nRarity: ${badge.rarity.toUpperCase()}\nStatus: Locked\n\n${badge.progress ? `Progress: ${badge.progress}` : 'Keep playing to unlock!'}`);
+                alert(`🔒 ${badge.name}\n\n${badge.description}\n\nRarity: ${(badge.rarity || 'common').toUpperCase()}\nStatus: Locked\n\nTo unlock: Read the description and keep playing!`);
             }
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            checkAuth();
-            renderBadges();
-            
-            const earnedCount = badges.filter(b => b.earned).length;
-            document.getElementById('earned-count').textContent = earnedCount;
-            document.getElementById('total-count').textContent = badges.length;
-            document.getElementById('completion-rate').textContent = Math.round((earnedCount / badges.length) * 100) + '%';
+            loadBadges();
         });
     </script>
+
+    <!-- Socket.IO for Real-time Updates -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        
+        socket.on('connect', () => {
+            console.log('Connected to real-time updates');
+        });
+
+        socket.on('badgesEarned', (data) => {
+            const currentUser = JSON.parse(localStorage.getItem('user') || sessionStorage.getItem('user') || '{}');
+            if (data.userId === currentUser.id) {
+                console.log('New badge earned!', data.badges);
+                loadBadges(); // Reload to show new badge
+                
+                // Optional: Show alert/toast
+                const badgeNames = data.badges.map(b => b.name).join(', ');
+                alert(`🎉 You earned new badge(s): ${badgeNames}!`);
+            }
+        });
+
+        socket.on('userProgressUpdate', (data) => {
+            const currentUser = JSON.parse(localStorage.getItem('user') || sessionStorage.getItem('user') || '{}');
+            if (data.userId === currentUser.id) {
+                // Refresh logic if progress bars were on this page
+                // Since this page shows badge stats (completion rate), we should reload
+                loadBadges();
+            }
+        });
+    </script>
+
+    <!-- Shared Scripts -->
+    <link rel="stylesheet" href="/css/profile-dropdown.css">
+    <script src="/js/theme.js"></script>
+    <script src="/js/profile-dropdown.js"></script>
+
+<!-- CyberBear AI Chatbot -->
+<link rel="stylesheet" href="/css/chatbot.css">
+<script src="/js/chatbot.js"></script>
 </body>
 </html>

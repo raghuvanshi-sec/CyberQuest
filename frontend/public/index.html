@@ -4,17 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CyberQuest - Level Up Your Cybersecurity Skills</title>
-    <meta name="description" content="Gamified cybersecurity learning platform with interactive games, quizzes, and educational tools">
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-
     <!-- CSS -->
     <link rel="stylesheet" href="/css/main.css">
     <link rel="stylesheet" href="/css/components.css">
     <link rel="stylesheet" href="/css/responsive.css">
+    <link rel="stylesheet" href="/css/background.css">
 
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
@@ -30,7 +24,7 @@
     <nav class="navbar">
         <div class="nav-container">
             <div class="nav-brand">
-                <div class="brand-icon">🛡️</div>
+                <img src="/images/logo.jpg" alt="Logo" class="nav-logo">
                 <span class="brand-text">CyberQuest</span>
             </div>
             <ul class="nav-menu" id="nav-menu">
@@ -62,14 +56,15 @@
         <div class="hero-bg"></div>
         <div class="hero-content">
             <div class="hero-text">
-                <h1 class="hero-title">
+                <img src="/images/logo.jpg" alt="CyberQuest Logo" class="hero-logo" data-aos="zoom-in" data-aos-duration="1000">
+                <h1 class="hero-title" data-aos="fade-up" data-aos-delay="200">
                     <span class="gradient-text">Level up</span> your cybersecurity skills through <span class="gradient-text">games, quests, and challenges</span>
                 </h1>
-                <p class="hero-subtitle">
+                <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="400">
                     Master the art of digital defense through interactive learning,
                     real-world scenarios, and gamified progress tracking.
                 </p>
-                <div class="hero-buttons">
+                <div class="hero-buttons" data-aos="fade-up" data-aos-delay="600">
                     <a href="/login.html#signup" class="btn-primary btn-lg">
                         <span class="btn-icon">🚀</span>
                         Start Your Journey
@@ -80,14 +75,15 @@
                     </a>
                 </div>
             </div>
-            <div class="hero-visual">
-                <div class="floating-icons">
-                    <div class="floating-icon" style="--delay: 0s; --duration: 4s;">🔐</div>
-                    <div class="floating-icon" style="--delay: 1s; --duration: 5s;">🛡️</div>
-                    <div class="floating-icon" style="--delay: 2s; --duration: 6s;">🎮</div>
-                    <div class="floating-icon" style="--delay: 3s; --duration: 4.5s;">🏆</div>
-                    <div class="floating-icon" style="--delay: 4s; --duration: 5.5s;">🔍</div>
-                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="floating-icons">
+                <div class="floating-icon" style="--delay: 0s; --duration: 4s;">🔐</div>
+                <div class="floating-icon" style="--delay: 1s; --duration: 5s;">🛡️</div>
+                <div class="floating-icon" style="--delay: 2s; --duration: 6s;">🎮</div>
+                <div class="floating-icon" style="--delay: 3s; --duration: 4.5s;">🏆</div>
+                <div class="floating-icon" style="--delay: 4s; --duration: 5.5s;">🔍</div>
             </div>
         </div>
     </section>
@@ -400,7 +396,7 @@
                         <li><a href="/login.html">Login</a></li>
                         <li><a href="/login.html#signup">Sign Up</a></li>
                         <li><a href="/games.html">Mini Games</a></li>
-                        <li><a href="/quizzes.html">Quizzes</a></li>
+                        <li><a href="/quiz.html">Quizzes</a></li>
                         <li><a href="/tools.html">Cyber Tools</a></li>
                     </ul>
                 </div>
@@ -480,5 +476,13 @@
             });
         }
     </script>
+
+<!-- Theme Script -->
+<script src="/js/theme.js"></script>
+<!-- Background Animation -->
+<script src="/js/background-animation.js"></script>
+<!-- CyberBear AI Chatbot -->
+<link rel="stylesheet" href="/css/chatbot.css">
+<script src="/js/chatbot.js"></script>
 </body>
 </html>

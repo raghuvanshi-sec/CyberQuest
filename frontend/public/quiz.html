@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz - CyberQuest</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>CyberQuest - Quizzes</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/css/profile-dropdown.css">
+    <link rel="stylesheet" href="/css/chatbot.css">
     <style>
         * {
             margin: 0;
@@ -36,6 +38,8 @@
             backdrop-filter: blur(10px);
             border-radius: 16px;
             border: 1px solid rgba(0, 255, 136, 0.2);
+            position: relative;
+            z-index: 100;
         }
 
         .logo h1 {
@@ -73,6 +77,8 @@
             transform: translateY(-2px);
         }
 
+        /* Profile Dropdown styles moved to /css/profile-dropdown.css */
+        
         /* Quiz Selection */
         #quiz-selection {
             display: grid;
@@ -427,7 +433,42 @@
             </div>
             <div class="user-info">
                 <span id="user-name">Welcome!</span>
-                <button class="btn-logout" onclick="logout()">Logout</button>
+                
+                <!-- Profile Dropdown -->
+                <div class="profile-dropdown">
+                    <button class="profile-button" style="padding: 6px 12px; font-size: 13px;">
+                        <span class="profile-icon" style="font-size: 16px;">👤</span>
+                        <span>Profile</span>
+                    </button>
+                    <div class="profile-menu">
+                        <div class="profile-menu-header">
+                            <h4 id="dropdown-username">User</h4>
+                            <p id="dropdown-email">user@email.com</p>
+                        </div>
+                        
+                        <div class="profile-stats">
+                            <div class="profile-stat">
+                                <div class="profile-stat-value xp">0</div>
+                                <div class="profile-stat-label">XP</div>
+                            </div>
+                            <div class="profile-stat">
+                                <div class="profile-stat-value badges">0</div>
+                                <div class="profile-stat-label">Badges</div>
+                            </div>
+                        </div>
+                        
+                        <div class="profile-menu-items">
+                            <a href="profile.html" class="profile-menu-item"><i>👤</i><span>My Profile</span></a>
+                            <a href="badges.html" class="profile-menu-item"><i>🏆</i><span>My Badges</span></a>
+                            <a href="profile.html#appearance" class="profile-menu-item"><i>⚙️</i><span>Settings</span></a>
+                            <div class="profile-menu-divider"></div>
+                            <a href="#" class="profile-menu-item" onclick="logout(); return false;" style="color: #ff00aa;"><i>🚪</i><span>Logout</span></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn-logout" onclick="window.location.href='dashboard.html'" style="background: rgba(0, 255, 136, 0.2); border-color: #00ff88; color: #00ff88; margin-right: 8px;">📊 Dashboard</button>
+                <button class="btn-logout" onclick="quizLogout()">Logout</button>
             </div>
         </div>
 
@@ -491,6 +532,7 @@
         let userAnswers = [];
         let startTime = null;
         let timerInterval = null;
+        let currentAttemptId = null;
 
         // Check authentication
         function checkAuth() {
@@ -508,7 +550,7 @@
         }
 
         // Logout
-        function logout() {
+        function quizLogout() {
             localStorage.removeItem('authToken');
             localStorage.removeItem('user');
             sessionStorage.removeItem('authToken');
@@ -528,10 +570,16 @@
                     }
                 });
 
+                if (response.status === 401) {
+                    alert('Session expired. Please log in again.');
+                    logout();
+                    return;
+                }
+
                 const data = await response.json();
 
                 if (response.ok && data.success) {
-                    quizzes = data.quizzes;
+                    quizzes = data.data.quizzes || [];
                     displayQuizzes();
                 } else {
                     document.getElementById('quiz-selection').innerHTML = 
@@ -549,20 +597,35 @@
             const container = document.getElementById('quiz-selection');
             container.innerHTML = '';
 
+            if (!quizzes || quizzes.length === 0) {
+                container.innerHTML = '<div class="loading">No quizzes available.</div>';
+                return;
+            }
+
             quizzes.forEach(quiz => {
                 const card = document.createElement('div');
                 card.className = 'quiz-card';
                 card.onclick = () => startQuiz(quiz);
 
-                const difficultyClass = `difficulty-${quiz.difficulty}`;
+                // Map level to difficulty for display
+                const levelMap = {
+                    'rookie': 'easy',
+                    'veteran': 'easy',
+                    'elite': 'medium',
+                    'pro': 'medium',
+                    'master': 'hard',
+                    'legendary': 'hard'
+                };
+                const difficulty = quiz.difficulty || levelMap[quiz.level] || 'medium';
+                const difficultyClass = `difficulty-${difficulty}`;
                 
                 card.innerHTML = `
-                    <span class="quiz-difficulty ${difficultyClass}">${quiz.difficulty.toUpperCase()}</span>
+                    <span class="quiz-difficulty ${difficultyClass}">${(quiz.level || difficulty).toUpperCase()}</span>
                     <h3>${quiz.title}</h3>
                     <p>${quiz.description || 'Test your cybersecurity knowledge!'}</p>
                     <div class="quiz-meta">
                         <span>📝 ${quiz.totalQuestions || quiz.questions?.length || 0} Questions</span>
-                        <span>⏱️ ${quiz.estimatedTime || 5} min</span>
+                        <span>⏱️ ${Math.round((quiz.timeLimit || 300) / 60)} min</span>
                     </div>
                 `;
 
@@ -571,22 +634,55 @@
         }
 
         // Start quiz
-        function startQuiz(quiz) {
-            currentQuiz = quiz;
-            currentQuestionIndex = 0;
-            userAnswers = [];
-            startTime = Date.now();
+        // Start quiz
+        async function startQuiz(quiz) {
+            try {
+                // Call API to start quiz attempt
+                const response = await fetch(`/api/quizzes/${quiz._id || quiz.id}/start`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+                    }
+                });
 
-            document.getElementById('quiz-selection').style.display = 'none';
-            document.getElementById('quiz-container').style.display = 'block';
-            document.getElementById('current-quiz-title').textContent = quiz.title;
+                if (response.status === 401) {
+                    alert('Session expired. Please log in again.');
+                    logout();
+                    return;
+                }
 
-            // Start timer
-            if (quiz.isTimed && quiz.estimatedTime) {
-                startTimer(quiz.estimatedTime * 60);
+                const data = await response.json();
+
+                if (!data.success) {
+                    alert(data.error || 'Failed to start quiz');
+                    return;
+                }
+
+                currentAttemptId = data.data.attempt_id;
+                currentQuiz = quiz;
+                // Use questions from server (sanitized)
+                currentQuiz.questions = data.data.questions;
+                
+                currentQuestionIndex = 0;
+                userAnswers = [];
+                startTime = Date.now();
+
+                document.getElementById('quiz-selection').style.display = 'none';
+                document.getElementById('quiz-container').style.display = 'block';
+                document.getElementById('current-quiz-title').textContent = quiz.title;
+
+                // Start timer
+                if (quiz.isTimed && quiz.estimatedTime) {
+                    startTimer(quiz.estimatedTime * 60);
+                }
+
+                showQuestion();
+
+            } catch (error) {
+                console.error('Error starting quiz:', error);
+                alert('Connection error. Please check your internet connection.');
             }
-
-            showQuestion();
         }
 
         // Start timer
@@ -617,7 +713,7 @@
             
             document.getElementById('question-number').textContent = 
                 `Question ${currentQuestionIndex + 1} of ${currentQuiz.questions.length}`;
-            document.getElementById('question-text').textContent = question.questionText;
+            document.getElementById('question-text').innerHTML = question.question || question.questionText;
 
             // Update progress
             const progress = ((currentQuestionIndex + 1) / currentQuiz.questions.length) * 100;
@@ -627,15 +723,19 @@
             const optionsContainer = document.getElementById('options');
             optionsContainer.innerHTML = '';
 
-            const options = ['A', 'B', 'C', 'D'];
-            options.forEach(letter => {
-                const optionKey = `option${letter}`;
+            const questionOptions = question.options || [];
+            const labels = ['A', 'B', 'C', 'D', 'E', 'F'];
+            
+            questionOptions.forEach((optionText, index) => {
+                if (!optionText) return; // Skip empty options
+                
+                const letter = labels[index];
                 const option = document.createElement('div');
                 option.className = 'option';
-                option.onclick = () => selectOption(letter.toLowerCase());
+                option.onclick = () => selectOption(index);
                 option.innerHTML = `
                     <span class="option-label">${letter}.</span>
-                    ${question[optionKey]}
+                    ${optionText}
                 `;
                 optionsContainer.appendChild(option);
             });
@@ -673,39 +773,73 @@
         }
 
         // Finish quiz
-        function finishQuiz() {
+        // Finish quiz
+        async function finishQuiz() {
             if (timerInterval) {
                 clearInterval(timerInterval);
             }
 
-            // Calculate score
-            let correct = 0;
-            currentQuiz.questions.forEach((q, index) => {
-                if (userAnswers[index] === q.correctAnswer) {
-                    correct++;
-                }
-            });
-
-            const score = Math.round((correct / currentQuiz.questions.length) * 100);
             const timeTaken = Math.round((Date.now() - startTime) / 1000);
 
-            // Show results
-            document.getElementById('quiz-container').style.display = 'none';
-            document.getElementById('results-container').style.display = 'block';
-            document.getElementById('final-score').textContent = score + '%';
-            document.getElementById('correct-count').textContent = correct;
-            document.getElementById('incorrect-count').textContent = currentQuiz.questions.length - correct;
-            document.getElementById('time-taken').textContent = Math.floor(timeTaken / 60) + ':' + 
-                (timeTaken % 60).toString().padStart(2, '0');
+            try {
+                // Submit answers to backend
+                const quizId = currentQuiz._id || currentQuiz.id;
+                const response = await fetch(`/api/quizzes/${quizId}/submit`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+                    },
+                    body: JSON.stringify({
+                        attempt_id: currentAttemptId,
+                        answers: userAnswers,
+                        completion_time: timeTaken
+                    })
+                });
 
-            // Set message based on score
-            let message = '';
-            if (score >= 90) message = '🎉 Outstanding! You\'re a Cybersecurity Expert!';
-            else if (score >= 70) message = '✨ Great Job! Keep up the good work!';
-            else if (score >= 50) message = '👍 Good Effort! Room for improvement.';
-            else message = '📚 Keep Learning! Practice makes perfect.';
-            
-            document.getElementById('results-message').textContent = message;
+                if (response.status === 401) {
+                    alert('Session expired. Please log in again.');
+                    logout();
+                    return;
+                }
+
+                const data = await response.json();
+
+                if (!data.success) {
+                    alert(data.error || 'Failed to submit quiz');
+                    return;
+                }
+
+                // Show results using server data
+                const resultData = data.data || {};
+                const score = resultData.score || 0;
+                const correct = resultData.correct_answers || 0;
+
+                document.getElementById('quiz-container').style.display = 'none';
+                document.getElementById('results-container').style.display = 'block';
+                document.getElementById('final-score').textContent = score + '%';
+                document.getElementById('correct-count').textContent = correct;
+                document.getElementById('incorrect-count').textContent = (currentQuiz.questions.length - correct);
+                document.getElementById('time-taken').textContent = Math.floor(timeTaken / 60) + ':' + 
+                    (timeTaken % 60).toString().padStart(2, '0');
+
+                // Set message from server or falback
+                let message = data.message || 'Quiz Complete!';
+                if (resultData.xp_earned > 0) {
+                    message += ` You earned ${resultData.xp_earned} XP!`;
+                }
+                if (resultData.badges_earned && resultData.badges_earned.length > 0) {
+                    message += ` 🏆 Unlocked: ${resultData.badges_earned.map(b => b.name).join(', ')}`;
+                }
+                document.getElementById('results-message').textContent = message;
+
+                // Refresh user profile in header to show new XP
+                checkAuth();
+
+            } catch (error) {
+                console.error('Error submitting quiz:', error);
+                alert('Error submitting results. Your progress may not be saved.');
+            }
         }
 
         // Restart quiz
@@ -718,5 +852,14 @@
         // Initialize
         window.addEventListener('DOMContentLoaded', loadQuizzes);
     </script>
+
+
+
+    <!-- Theme & Dropdown Scripts -->
+    <script src="/js/theme.js"></script>
+    <script src="/js/profile-dropdown.js"></script>
+
+    <!-- CyberBear AI Chatbot -->
+    <script src="/js/chatbot.js"></script>
 </body>
 </html>

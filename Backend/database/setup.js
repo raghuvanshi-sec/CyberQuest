@@ -363,259 +363,21 @@ const seedData = {
         }
     ],
 
-    quizzes: [
-        {
-            title: 'Phishing Awareness Fundamentals',
-            description: 'Test your ability to identify phishing emails, suspicious links, and social engineering tactics',
-            difficulty: 'easy',
-            estimatedTime: 5,
-            category: 'Security Fundamentals',
-            tags: ['phishing', 'email', 'social-engineering'],
-            learningObjectives: [
-                'Identify phishing email characteristics',
-                'Recognize social engineering tactics',
-                'Learn email security best practices'
-            ],
-            questions: [
-                {
-                    questionText: 'What is a common sign that an email might be phishing?',
-                    optionA: 'Urgent language requesting immediate action',
-                    optionB: 'Personal greeting with your name',
-                    optionC: 'Professional email signature',
-                    optionD: 'Detailed company information',
-                    correctAnswer: 'a',
-                    explanation: 'Phishing emails often create false urgency to pressure victims into acting quickly without thinking',
-                    difficulty: 'easy'
-                },
-                {
-                    questionText: 'Which of the following is NOT a reliable way to verify an email\'s authenticity?',
-                    optionA: 'Checking the sender\'s email address',
-                    optionB: 'Looking for spelling and grammar errors',
-                    optionC: 'Hovering over links to see the actual URL',
-                    optionD: 'Trusting the email\'s content at face value',
-                    correctAnswer: 'd',
-                    explanation: 'Always verify email legitimacy through independent means, not just by examining the email content',
-                    difficulty: 'easy'
-                },
-                {
-                    questionText: 'What should you do if you receive a suspicious email claiming to be from your bank?',
-                    optionA: 'Click the link to verify your account',
-                    optionB: 'Reply to the email asking for confirmation',
-                    optionC: 'Delete the email and contact your bank directly',
-                    optionD: 'Forward it to all your contacts',
-                    correctAnswer: 'c',
-                    explanation: 'Never click links in suspicious emails. Always contact organizations through their official websites or phone numbers',
-                    difficulty: 'easy'
-                },
-                {
-                    questionText: 'What is "spear phishing"?',
-                    optionA: 'A random attack sent to many people',
-                    optionB: 'A targeted attack aimed at specific individuals or organizations',
-                    optionC: 'A fishing-related scam',
-                    optionD: 'A type of computer virus',
-                    correctAnswer: 'b',
-                    explanation: 'Spear phishing is highly targeted and uses personal information to appear more convincing',
-                    difficulty: 'medium'
-                },
-                {
-                    questionText: 'Which of these email subject lines is most likely to be suspicious?',
-                    optionA: 'Monthly Account Statement - ACME Bank',
-                    optionB: 'Password Reset Request - Click Immediately',
-                    optionC: 'Your Order #12345 Has Shipped',
-                    optionD: 'Meeting Reminder: Tomorrow at 2 PM',
-                    correctAnswer: 'b',
-                    explanation: 'Urgent action requests combined with password/account themes are classic phishing indicators',
-                    difficulty: 'easy'
-                },
-                {
-                    questionText: 'What HTTPS security indicator should you look for?',
-                    optionA: 'A green padlock icon in the address bar',
-                    optionB: 'The word "Secure" in the page title',
-                    optionC: 'A company logo in the corner',
-                    optionD: 'Random pop-up windows',
-                    correctAnswer: 'a',
-                    explanation: 'The padlock icon (and often green color) indicates a secure HTTPS connection',
-                    difficulty: 'medium'
-                },
-                {
-                    questionText: 'What should you do before clicking on a shortened link (like bit.ly)?',
-                    optionA: 'Nothing, shortened links are always safe',
-                    optionB: 'Click immediately to see where it goes',
-                    optionC: 'Use a URL expansion service to preview the destination',
-                    optionD: 'Forward it to friends first',
-                    correctAnswer: 'c',
-                    explanation: 'Always expand shortened URLs to verify they go to legitimate websites',
-                    difficulty: 'medium'
-                },
-                {
-                    questionText: 'Which personal information should you NEVER provide in an email?',
-                    optionA: 'Your first name',
-                    optionB: 'Your email address',
-                    optionC: 'Your social security number',
-                    optionD: 'Your city of residence',
-                    correctAnswer: 'c',
-                    explanation: 'Never share sensitive personal identifiers like SSN via email',
-                    difficulty: 'easy'
-                },
-                {
-                    questionText: 'What is "vishing"?',
-                    optionA: 'Video phishing',
-                    optionB: 'Voice phishing (phone scams)',
-                    optionC: 'Virtual phishing in games',
-                    optionD: 'Very serious phishing',
-                    correctAnswer: 'b',
-                    explanation: 'Vishing uses phone calls or voice messages to trick victims',
-                    difficulty: 'easy'
-                },
-                {
-                    questionText: 'If you accidentally clicked on a phishing link, what\'s your first step?',
-                    optionA: 'Ignore it and hope nothing happens',
-                    optionB: 'Immediately change passwords for potentially affected accounts',
-                    optionC: 'Delete the email and move on',
-                    optionD: 'Send an angry reply to the sender',
-                    correctAnswer: 'b',
-                    explanation: 'Quick password changes can prevent attackers from accessing your accounts',
-                    difficulty: 'medium'
-                }
-            ]
-        },
-        {
-            title: 'Password Security Best Practices',
-            description: 'Learn about creating strong passwords, password management, and protecting your credentials',
-            difficulty: 'medium',
-            estimatedTime: 8,
-            category: 'Authentication & Credentials',
-            tags: ['password', 'security', 'authentication'],
-            learningObjectives: [
-                'Create strong, secure passwords',
-                'Understand password management best practices',
-                'Learn about multi-factor authentication'
-            ],
-            questions: [
-                {
-                    questionText: 'What is the minimum recommended length for a strong password?',
-                    optionA: '8 characters',
-                    optionB: '12 characters',
-                    optionC: '16 characters',
-                    optionD: '20 characters',
-                    correctAnswer: 'b',
-                    explanation: 'While 12+ is recommended, most security experts suggest 12-16 characters as a good balance',
-                    difficulty: 'easy'
-                },
-                {
-                    questionText: 'Which of the following makes a password STRONGER?',
-                    optionA: 'Using only lowercase letters',
-                    optionB: 'Including personal information',
-                    optionC: 'Using a mix of character types (letters, numbers, symbols)',
-                    optionD: 'Using dictionary words',
-                    correctAnswer: 'c',
-                    explanation: 'Character variety and complexity make passwords much harder to crack',
-                    difficulty: 'easy'
-                },
-                {
-                    questionText: 'What is password "salting"?',
-                    optionA: 'Adding spice to make passwords tastier',
-                    optionB: 'Adding random data before hashing passwords',
-                    optionC: 'Removing characters from passwords',
-                    optionD: 'Changing passwords regularly',
-                    correctAnswer: 'b',
-                    explanation: 'Salting adds random data to passwords before hashing, making rainbow table attacks ineffective',
-                    difficulty: 'medium'
-                },
-                {
-                    questionText: 'Why is it dangerous to reuse passwords across multiple sites?',
-                    optionA: 'It makes passwords harder to remember',
-                    optionB: 'It\'s against most websites\' terms of service',
-                    optionC: 'If one site is breached, all your accounts are compromised',
-                    optionD: 'It slows down login times',
-                    correctAnswer: 'c',
-                    explanation: 'Password reuse creates a single point of failure across your entire digital life',
-                    difficulty: 'medium'
-                },
-                {
-                    questionText: 'What is two-factor authentication (2FA)?',
-                    optionA: 'Two separate passwords',
-                    optionB: 'A backup email address',
-                    optionC: 'A second layer of security beyond just a password',
-                    optionD: 'Password complexity requirements',
-                    correctAnswer: 'c',
-                    explanation: '2FA requires something you know (password) plus something you have (phone, app)',
-                    difficulty: 'easy'
-                },
-                {
-                    questionText: 'Which of these is a good password practice?',
-                    optionA: 'Writing passwords on sticky notes',
-                    optionB: 'Sharing passwords with trusted friends',
-                    optionC: 'Using a password manager',
-                    optionD: 'Using the same password everywhere',
-                    correctAnswer: 'c',
-                    explanation: 'Password managers securely store unique passwords for all your accounts',
-                    difficulty: 'easy'
-                },
-                {
-                    questionText: 'What makes a password vulnerable to "brute force" attacks?',
-                    optionA: 'Being too long',
-                    optionB: 'Being too complex',
-                    optionC: 'Being too short or simple',
-                    optionD: 'Having special characters',
-                    correctAnswer: 'c',
-                    explanation: 'Short, simple passwords can be guessed quickly by trying all possible combinations',
-                    difficulty: 'medium'
-                },
-                {
-                    questionText: 'What is "password spraying"?',
-                    optionA: 'Changing passwords frequently',
-                    optionB: 'Trying common passwords against many accounts',
-                    optionC: 'Cleaning passwords with special software',
-                    optionD: 'Sharing passwords via spray bottles',
-                    correctAnswer: 'b',
-                    explanation: 'Password spraying uses common passwords against many usernames rather than many passwords against one username',
-                    difficulty: 'hard'
-                },
-                {
-                    questionText: 'How often should you typically change important passwords?',
-                    optionA: 'Daily',
-                    optionB: 'Weekly',
-                    optionC: 'Monthly',
-                    optionD: 'Only when compromised or suspicious',
-                    correctAnswer: 'd',
-                    explanation: 'Frequent unnecessary changes can lead to weaker password choices',
-                    difficulty: 'medium'
-                },
-                {
-                    questionText: 'What information should you NEVER include in a password?',
-                    optionA: 'Numbers and symbols',
-                    optionB: 'Your birthdate or anniversary',
-                    optionC: 'Random keyboard patterns',
-                    optionD: 'Mixed uppercase and lowercase',
-                    correctAnswer: 'b',
-                    explanation: 'Personal information makes passwords vulnerable to social engineering',
-                    difficulty: 'easy'
-                },
-                {
-                    questionText: 'What is a "passphrase" and why is it recommended?',
-                    optionA: 'A phrase that rhymes',
-                    optionB: 'A secret handshake',
-                    optionC: 'A sequence of random words that forms a strong password',
-                    optionD: 'A password that expires after one use',
-                    correctAnswer: 'c',
-                    explanation: 'Passphrases are long yet memorable, and very hard to crack',
-                    difficulty: 'medium'
-                },
-                {
-                    questionText: 'Which of these password storage methods is MOST secure?',
-                    optionA: 'Browser password manager',
-                    optionB: 'Writing passwords in a notebook',
-                    optionC: 'Encrypted password manager application',
-                    optionD: 'Storing passwords in a phone note',
-                    correctAnswer: 'c',
-                    explanation: 'Dedicated encrypted password managers offer the best security and features',
-                    difficulty: 'medium'
-                }
-            ]
-        }
-    ]
+    quizzes: []
 };
+
+// Helper to map difficulty levels
+function mapDifficulty(level) {
+    const map = {
+        'rookie': 'easy',
+        'veteran': 'easy',
+        'elite': 'medium',
+        'pro': 'medium',
+        'master': 'hard',
+        'legendary': 'hard'
+    };
+    return map[level] || 'medium';
+}
 
 async function setupDatabase() {
     try {
@@ -657,7 +419,30 @@ async function setupDatabase() {
         console.log(`✅ Inserted ${badges.length} badges`);
 
         // Insert quizzes
+        // Insert quizzes
         console.log('📝 Inserting quizzes...');
+        
+        // Load quizzes from JSON file
+        const quizzesRaw = require('../data/quizzes.json');
+        
+        if (quizzesRaw && quizzesRaw.quizzes) {
+            seedData.quizzes = quizzesRaw.quizzes.map(q => ({
+                title: q.title,
+                description: q.description,
+                difficulty: mapDifficulty(q.level),
+                estimatedTime: Math.ceil(q.timeLimit / 60), // Convert seconds to minutes
+                category: q.categoryId,
+                tags: [q.categoryId], // Add category as tag
+                questions: q.questions.map(qt => ({
+                    questionText: qt.question,
+                    options: qt.options,
+                    correctAnswer: qt.correctAnswer,
+                    explanation: qt.explanation,
+                    difficulty: mapDifficulty(q.level) // Inherit difficulty
+                }))
+            }));
+        }
+
         const quizzes = await Quiz.insertMany(seedData.quizzes);
         console.log(`✅ Inserted ${quizzes.length} quizzes`);
 

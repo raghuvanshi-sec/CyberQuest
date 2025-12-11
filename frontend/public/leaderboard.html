@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Leaderboard - CyberQuest</title>
+    <link rel="icon" href="/images/logo.jpg">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -33,6 +34,7 @@
         .logo h1 {
             font-size: 24px;
             background: linear-gradient(135deg, #00ff88 0%, #00aaff 100%);
+            background-clip: text;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -51,14 +53,15 @@
         }
 
         .nav-links a:hover { color: #00ff88; }
-
         .page-title {
             font-size: 36px;
             margin-bottom: 8px;
             background: linear-gradient(135deg, #00ff88 0%, #00aaff 100%);
+            background-clip: text;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
+        
 
         .page-subtitle {
             color: #8b92b8;
@@ -197,71 +200,104 @@
         </div>
     </div>
 
+    <script src="/socket.io/socket.io.js"></script>
     <script>
+        // Connect to Socket.io
+        const socket = io();
+
         function checkAuth() {
             const token = localStorage.getItem('authToken') || sessionStorage.getItem('authToken');
             const user = localStorage.getItem('user') || sessionStorage.getItem('user');
-            if (!token || !user) {
+            // Allow public view? No, let's keep it consistent.
+            // Actually, leaderboard can be public.
+            if (!token && window.location.pathname.includes('dashboard')) {
                 window.location.href = 'login.html';
                 return null;
             }
-            return { token, user: JSON.parse(user) };
+            return { token, user: user ? JSON.parse(user) : null };
         }
 
-        const leaderboardData = [
-            { name: 'CyberNinja', level: 25, xp: 12500, badges: 18, score: 9500 },
-            { name: 'SecureWizard', level: 23, xp: 11200, badges: 16, score: 8900 },
-            { name: 'HackMaster', level: 22, xp: 10800, badges: 15, score: 8600 },
-            { name: 'CodeBreaker', level: 20, xp: 9200, badges: 14, score: 7800 },
-            { name: 'demo', level: 5, xp: 500, badges: 3, score: 350 },
-            { name: 'ByteWarrior', level: 18, xp: 8500, badges: 12, score: 7200 },
-            { name: 'CryptoKing', level: 17, xp: 7900, badges: 11, score: 6800 },
-            { name: 'FirewallPro', level: 16, xp: 7200, badges: 10, score: 6200 },
-            { name: 'PhishSlayer', level: 15, xp: 6500, badges: 9, score: 5600 },
-            { name: 'NetDefender', level: 14, xp: 5800, badges: 8, score: 5000 }
-        ];
+        async function loadLeaderboard() {
+            try {
+                const response = await fetch('/api/leaderboard/global?limit=10');
+                const result = await response.json();
 
-        function loadLeaderboard() {
-            const auth = checkAuth();
-            if (!auth) return;
+                if (!result.success) {
+                    console.error('Failed to load leaderboard:', result.error);
+                    return;
+                }
 
-            const currentUser = auth.user.username;
-            const list = document.getElementById('leaderboard-list');
+                const leaderboardData = result.data.leaderboard;
+                const currentUser = checkAuth()?.user?.username;
+                const list = document.getElementById('leaderboard-list');
 
-            // Sort by XP
-            leaderboardData.sort((a, b) => b.xp - a.xp);
+                if (leaderboardData.length === 0) {
+                     list.innerHTML = '<div style="text-align:center; padding:20px; color:#8b92b8;">No active players yet. Be the first!</div>';
+                     return;
+                }
 
-            list.innerHTML = leaderboardData.map((user, index) => {
-                const isCurrentUser = user.name === currentUser;
-                const isTop3 = index < 3;
-                const medals = ['🥇', '🥈', '🥉'];
+                list.innerHTML = leaderboardData.map((item, index) => {
+                    const user = item.user;
+                    const stats = item.user.stats || {}; // Handle missing stats safely
+                    const isCurrentUser = user.username === currentUser;
+                    const isTop3 = index < 3;
+                    const medals = ['🥇', '🥈', '🥉'];
+                    const avatarLetter = user.username ? user.username[0].toUpperCase() : '?';
 
-                return `
-                    <div class="leaderboard-item ${isTop3 ? 'top-3' : ''} ${isCurrentUser ? 'your-rank' : ''}">
-                        <div class="rank rank-${index + 1}">
-                            ${isTop3 ? `<div class="medal">${medals[index]}</div>` : `#${index + 1}`}
-                        </div>
-                        <div class="user-avatar">${user.name[0].toUpperCase()}</div>
-                        <div class="user-info">
-                            <div class="user-name">${user.name}${isCurrentUser ? ' (You)' : ''}</div>
-                            <div class="user-level">Level ${user.level} • ${user.xp.toLocaleString()} XP</div>
-                        </div>
-                        <div class="user-stats">
-                            <div class="stat-item">
-                                <div class="stat-value">${user.score.toLocaleString()}</div>
-                                <div class="stat-label">Score</div>
+                    return `
+                        <div class="leaderboard-item ${isTop3 ? 'top-3' : ''} ${isCurrentUser ? 'your-rank' : ''}">
+                            <div class="rank rank-${index + 1}">
+                                ${isTop3 ? `<div class="medal">${medals[index]}</div>` : `#${index + 1}`}
                             </div>
-                            <div class="stat-item">
-                                <div class="stat-value">${user.badges}</div>
-                                <div class="stat-label">Badges</div>
+                            <div class="user-avatar">
+                                ${user.avatar_url ? `<img src="${user.avatar_url}" alt="${user.username}" style="width:100%;height:100%;border-radius:50%;">` : avatarLetter}
+                            </div>
+                            <div class="user-info">
+                                <div class="user-name">${user.username}${isCurrentUser ? ' (You)' : ''}</div>
+                                <div class="user-level">Level ${user.level} • ${user.xp.toLocaleString()} XP</div>
+                            </div>
+                            <div class="user-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">${user.level}</div> <!-- Using Level as 'Score' proxy if total_score missing -->
+                                    <div class="stat-label">Level</div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                `;
-            }).join('');
+                    `;
+                }).join('');
+
+            } catch (error) {
+                console.error('Error loading leaderboard:', error);
+            }
         }
+
+        // Listen for real-time updates
+        socket.on('leaderboardUpdate', (data) => {
+            console.log('⚡ Leaderboard update received:', data);
+            loadLeaderboard();
+            
+            // Optional: Show a toast notification
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed; bottom: 20px; right: 20px;
+                background: rgba(0, 255, 136, 0.9); color: #0a0e27;
+                padding: 12px 24px; border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+                z-index: 1000; animation: slideIn 0.3s ease-out;
+            `;
+            toast.textContent = `🚀 ${data.username} just earned ${data.xpGained} XP!`;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        });
 
         window.addEventListener('DOMContentLoaded', loadLeaderboard);
     </script>
+
+<!-- CyberBear AI Chatbot -->
+<link rel="stylesheet" href="/css/chatbot.css">
+<script src="/js/chatbot.js"></script>
+
+<!-- Theme Script -->
+<script src="/js/theme.js"></script>
 </body>
 </html>

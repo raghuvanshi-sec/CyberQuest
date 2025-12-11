@@ -51,13 +51,11 @@ const userSchema = new mongoose.Schema({
     },
     googleId: {
         type: String,
-        default: null,
         sparse: true,
         unique: true
     },
     microsoftId: {
         type: String,
-        default: null,
         sparse: true,
         unique: true
     },
@@ -175,7 +173,7 @@ userSchema.methods.updateLogin = function() {
     return this.save();
 };
 
-userSchema.methods.addXP = function(amount) {
+userSchema.methods.addXP = async function(amount) {
     this.xp += amount;
 
     // Calculate level based on XP
@@ -183,17 +181,22 @@ userSchema.methods.addXP = function(amount) {
     let newLevel = 1;
     let xpForNextLevel = 100;
 
+    // More efficient level calculation or just robust limit check
     while (this.xp >= xpForNextLevel && newLevel < 100) {
         newLevel++;
         xpForNextLevel = Math.floor(100 * newLevel * Math.pow(1.1, newLevel - 1));
     }
 
+    let result = { levelUp: false };
+
     if (newLevel > this.level) {
+        const previousLevel = this.level;
         this.level = newLevel;
-        return { levelUp: true, newLevel, previousLevel: this.level };
+        result = { levelUp: true, newLevel, previousLevel };
     }
 
-    return { levelUp: false };
+    await this.save();
+    return result;
 };
 
 // Static methods

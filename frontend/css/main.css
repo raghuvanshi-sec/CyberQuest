@@ -26,6 +26,100 @@ body {
   color: var(--text);
   line-height: 1.6;
   overflow-x: hidden;
+  overflow-x: hidden;
+}
+
+/* Navbar Styles */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 1rem 2rem;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+}
+
+.nav-link {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--primary);
+}
+
+/* Hamburger Menu */
+.hamburger {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 1001;
+}
+
+.hamburger-line {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: var(--text);
+    transition: all 0.3s ease;
+}
+
+/* Mobile Menu */
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%; /* Full width */
+        height: 100vh;
+        background: rgba(10, 14, 39, 0.98);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: right 0.3s ease;
+        backdrop-filter: blur(10px);
+    }
+
+    .nav-menu.active {
+        right: 0;
+    }
 }
 
 .container {
@@ -96,18 +190,36 @@ h6 {
 }
 
 .hero-content {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  text-align: center;
   position: relative;
   z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
 }
 
 .hero-title {
   font-size: 56px;
   margin-bottom: 24px;
   line-height: 1.1;
+}
+
+.nav-logo {
+  height: 40px;
+  width: auto;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 255, 136, 0.3);
+}
+
+.hero-logo {
+  width: 100px;
+  height: auto;
+  margin-bottom: 24px;
+  border-radius: 16px;
+  box-shadow: 0 0 30px rgba(0, 255, 136, 0.2);
+  border: 2px solid rgba(0, 255, 136, 0.1);
 }
 
 .hero-subtitle {
@@ -120,6 +232,7 @@ h6 {
 .hero-buttons {
   display: flex;
   gap: 20px;
+  justify-content: center;
   flex-wrap: wrap;
 }
 
@@ -373,10 +486,20 @@ h6 {
 }
 
 /* Floating Icons Animation */
+.hero-visual {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
 .floating-icons {
   position: relative;
   width: 100%;
-  height: 400px;
+  height: 100%;
 }
 
 .floating-icon {
@@ -384,32 +507,32 @@ h6 {
   font-size: 48px;
   animation: float var(--duration, 5s) ease-in-out infinite;
   animation-delay: var(--delay, 0s);
-  opacity: 0.7;
+  opacity: 0.1;
 }
 
 .floating-icon:nth-child(1) {
   top: 10%;
-  left: 20%;
+  left: 10%;
 }
 
 .floating-icon:nth-child(2) {
-  top: 30%;
-  right: 15%;
+  top: 15%;
+  right: 10%;
 }
 
 .floating-icon:nth-child(3) {
-  top: 60%;
-  left: 30%;
+  top: 70%;
+  left: 10%;
 }
 
 .floating-icon:nth-child(4) {
   top: 75%;
-  right: 25%;
+  right: 15%;
 }
 
 .floating-icon:nth-child(5) {
   top: 45%;
-  right: 40%;
+  left: 5%;
 }
 
 @keyframes float {

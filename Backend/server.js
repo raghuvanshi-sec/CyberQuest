@@ -5,10 +5,16 @@ const rateLimit = require('express-rate-limit');
 const compression = require('compression');
 const morgan = require('morgan');
 const path = require('path');
-require('dotenv').config();
+const passport = require('passport');
+require('dotenv').config({ path: path.join(__dirname, '../.env') });
+const http = require('http');
+const { Server } = require('socket.io');
 
 // Import MongoDB connection
 const { connect, healthCheck } = require('./utils/database');
+
+// Register all Mongoose models
+require('./model/index');
 
 const authRoutes = require('./routes/auth');
 const userRoutes = require('./routes/users');
@@ -17,8 +23,32 @@ const quizzesRoutes = require('./routes/quizzes');
 const toolsRoutes = require('./routes/tools');
 const badgesRoutes = require('./routes/badges');
 const leaderboardRoutes = require('./routes/leaderboard');
+const chatRoutes = require('./routes/chat');
+
+// Initialize Passport
+require('./config/passport');
 
 const app = express();
+const server = http.createServer(app);
+const io = new Server(server, {
+    cors: {
+        origin: process.env.FRONTEND_URL || "http://localhost:3000",
+        methods: ["GET", "POST"]
+    }
+});
+
+// Make io accessible to our router
+app.set('io', io);
+
+// Socket.io connection handler
+io.on('connection', (socket) => {
+    // console.log('User connected:', socket.id);
+    
+    socket.on('disconnect', () => {
+        // console.log('User disconnected:', socket.id);
+    });
+});
+
 const PORT = process.env.PORT || 3000;
 
 // Security middleware
@@ -28,8 +58,10 @@ app.use(helmet({
             defaultSrc: ["'self'"],
             styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
             fontSrc: ["'self'", "https://fonts.gstatic.com"],
-            scriptSrc: ["'self'"],
+            scriptSrc: ["'self'", "'unsafe-inline'"],
+            scriptSrcAttr: ["'unsafe-inline'"],
             imgSrc: ["'self'", "data:", "https:"],
+            connectSrc: ["'self'", "http://localhost:3000", "ws://localhost:3000"] // Allow WS
         },
     },
 }));
@@ -50,7 +82,7 @@ app.use('/api/', limiter);
 // More restrictive rate limiting for auth routes
 const authLimiter = rateLimit({
     windowMs: 15 * 60 * 1000, // 15 minutes
-    max: 5, // limit each IP to 5 auth requests per windowMs
+    max: 50, // limit each IP to 50 auth requests per windowMs
     message: {
         error: 'Too many authentication attempts, please try again later.'
     },
@@ -72,8 +104,23 @@ app.use(morgan('combined'));
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
+// Initialize Passport Middleware
+app.use(passport.initialize());
+
 // Serve static files from frontend
-app.use(express.static(path.join(__dirname, '../frontend/public')));
+app.use(express.static(path.join(__dirname, '../frontend/public'), {
+    setHeaders: (res, filePath) => {
+        if (filePath.endsWith('.html')) {
+            res.setHeader('Content-Type', 'text/html');
+        }
+        if (filePath.endsWith('.css')) {
+            res.setHeader('Content-Type', 'text/css');
+        }
+        if (filePath.endsWith('.js')) {
+            res.setHeader('Content-Type', 'application/javascript');
+        }
+    }
+}));
 app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
 
 // Serve CSS files with correct MIME type
@@ -102,6 +149,7 @@ app.use('/api/quizzes', quizzesRoutes);
 app.use('/api/tools', toolsRoutes);
 app.use('/api/badges', badgesRoutes);
 app.use('/api/leaderboard', leaderboardRoutes);
+app.use('/api/chat', chatRoutes);
 
 // Health check endpoint
 app.get('/api/health', async (req, res) => {
@@ -124,10 +172,16 @@ app.get('/api/health', async (req, res) => {
 });
 
 // Serve frontend routes - serve index.html for all non-API routes
-// Express 5 doesn't support wildcard routes, use middleware instead
 app.use((req, res, next) => {
     // Only serve index.html for non-API routes
     if (!req.path.startsWith('/api/')) {
+        // Check if the path has a file extension (e.g., .html, .js, .css)
+        if (path.extname(req.path)) {
+            // Let express.static handle files with extensions
+            return next();
+        }
+        // Route without extension - serve index.html for SPA routing
+        res.setHeader('Content-Type', 'text/html');
         res.sendFile(path.join(__dirname, '../frontend/public/index.html'));
     } else {
         // API route that doesn't exist - return 404
@@ -178,11 +232,12 @@ const startServer = async () => {
         await connect();
         console.log('✅ Database connected successfully');
 
-        const server = app.listen(PORT, () => {
+        server.listen(PORT, () => {
             console.log(`🚀 CyberQuest server running on port ${PORT}`);
             console.log(`📡 API available at http://localhost:${PORT}/api`);
             console.log(`🌐 Frontend available at http://localhost:${PORT}`);
             console.log(`💾 Database: MongoDB`);
+            console.log(`⚡ Socket.io initialized`);
         });
 
         // Graceful shutdown

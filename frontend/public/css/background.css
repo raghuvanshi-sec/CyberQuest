@@ -1,0 +1,29 @@
+/* CyberQuest Background Animation CSS */
+#bg-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Behind everything */
+    background: linear-gradient(135deg, #0a0e27 0%, #1a1f3c 100%); /* Deep Navy fallback/base */
+    pointer-events: none; /* Let clicks pass through */
+}
+
+/* Ensure content sits above */
+body {
+    background-color: transparent !important; /* Let canvas show through */
+    min-height: 100vh;
+}
+
+/* Optional: Add a subtle vignette overlay for depth */
+.bg-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: radial-gradient(circle at center, transparent 0%, rgba(10, 14, 39, 0.8) 100%);
+    pointer-events: none;
+}
