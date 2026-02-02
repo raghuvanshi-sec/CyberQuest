@@ -6,7 +6,11 @@
 [![MongoDB](https://img.shields.io/badge/MongoDB-7+-green.svg)](https://www.mongodb.com/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-## 🚀 Features
+## � About
+
+CyberQuest is a comprehensive, gamified cybersecurity learning platform designed to make digital security education engaging and effective. It combines interactive quizzes, real-world scenario-based games, and practical security tools into a cohesive experience. Users can track their progress through a dashboard, earn badges for achievements, and compete on leaderboards, making the journey of mastering cybersecurity skills fun and rewarding.
+
+## �🚀 Features
 
 - **User Authentication**: Secure login with MongoDB and JWT
 - **Email Registration**: Sign up with email verification
@@ -45,16 +49,8 @@
 - MongoDB (local or Atlas)
 - npm or yarn
 
-## ⚡ Quick Start
-
-### 1. Clone Repository
-
-```bash
-git clone https://github.com/your-username/cyberquest.git
+git clone <https://github.com/raghuvanshi-sec/cyberquest.git>
 cd cyberquest
-```
-
-### 2. Install Dependencies
 
 ```bash
 npm install
@@ -64,42 +60,11 @@ npm install
 
 ```bash
 cp .env.example .env
-```
 
-Edit `.env` with your settings:
-
-```env
 DATABASE_URL=mongodb://localhost:27017/cyberquest
 JWT_SECRET=your-secret-key-here
 PORT=3000
-```
 
-### 4. Setup Database
-
-```bash
-npm run setup
-```
-
-### 5. Start Server
-
-```bash
-npm run dev
-```
-
-### 6. Access Application
-
-Open browser: <http://localhost:3000>
-
-## 🎮 Demo Credentials
-
-```text
-Email: demo@cyberquest.com
-Password: demo123
-```
-
-## 📁 Project Structure
-
-```text
 CyberQuest/
 ├── Backend/
 │   ├── config/          # Configuration files
@@ -228,11 +193,11 @@ MIT License - see LICENSE file
 
 ## 👨‍💻 Author
 
-Your Name
+Satyam Raghuvanshi
 
-- GitHub: [@yourusername](https://github.com/yourusername)
--
-- Email: <your.email@example.com>
+- GitHub: [@raghuvanshi-sec](https://github.com/raghuvanshi-sec)
+- LinkedIn: [@satyam-0x](https://www.linkedin.com/in/satyam-0x/)
+- Email: <satyamraghuvanshi220ct@gmail.com>
 
 ## 🙏 Acknowledgments
 
