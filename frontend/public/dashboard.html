@@ -52,7 +52,7 @@
 
         .nav-links {
             display: flex;
-            gap: 24px;
+            gap: 16px;
             align-items: center;
         }
 
@@ -342,11 +342,14 @@
     <div class="container">
         <div class="header">
             <div class="logo">
-                <h1>🛡️ CyberQuest</h1>
+                <a href="index.html" style="text-decoration: none;">
+                    <h1>🛡️ CyberQuest</h1>
+                </a>
             </div>
             <div class="nav-links">
                 <a href="index.html">Home</a>
                 <a href="dashboard.html">Dashboard</a>
+                <a href="ranks.html">Progress</a>
                 <a href="quiz.html">Quizzes</a>
                 <a href="games.html">Games</a>
                 <a href="badges.html">Badges</a>
@@ -434,6 +437,23 @@
                     <div class="xp-text">
                         <span id="current-xp">0</span> / <span id="required-xp">100</span> XP
                     </div>
+                    
+                    <!-- Streak Section -->
+                    <div class="streak-container" style="margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.1);">
+                        <div class="level-header">
+                            <span class="level-current" style="color: #ff9900; display: flex; align-items: center; gap: 6px;">
+                                <span>🔥</span> Daily Login Streak
+                            </span>
+                            <span class="level-next"><span id="streak-days" style="color: #fff; font-weight: bold;">0</span> / 7 Days</span>
+                        </div>
+                        <div class="progress-bar" style="background: rgba(255, 153, 0, 0.1);">
+                            <div class="progress-fill" id="streak-progress" style="width: 0%; background: linear-gradient(90deg, #ff9900, #ff5500);"></div>
+                        </div>
+                        <div style="font-size: 12px; color: #8b92b8; margin-top: 4px; display: flex; justify-content: space-between;">
+                            <span>Keep it up for bonuses!</span>
+                            <span>Longest: <span id="streak-longest" style="color: #fff;">0</span> days</span>
+                        </div>
+                    </div>
                 </div>
 
                 <h3 class="card-title">Quick Actions</h3>
@@ -492,6 +512,8 @@
         </div>
     </div>
 
+    <!-- Socket.IO -->
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
@@ -548,18 +570,69 @@
                 document.getElementById('games-played').textContent = user.progress?.gamesCompleted || 0;
                 document.getElementById('badges-earned').textContent = badges.count || 0;
 
-                // Update Level Progress
-                const currentLevel = user.level || 1;
-                const nextLevel = currentLevel + 1;
-                const currentXp = user.xp || 0;
-                const requiredXp = currentLevel * 100; // Formula from backend
-                const progressPercent = Math.min((currentXp / requiredXp) * 100, 100);
+                // Update Rank/Level Display
+                // Update Rank/Level Display
+                if (user.rank) {
+                    const rank = user.rank;
+                    // Update header with Rank Title and Icon
+                    const levelCurrentEl = document.querySelector('.level-current');
+                    if (levelCurrentEl) {
+                        levelCurrentEl.innerHTML = `<span style="margin-right: 8px;">${rank.icon || ''}</span>${rank.title} <span style="font-size: 0.8em; opacity: 0.7;">(Lvl ${user.level})</span>`;
+                    }
+                    
+                    const levelNextEl = document.querySelector('.level-next');
+                    if (levelNextEl) {
+                        levelNextEl.textContent = rank.nextRankLevel ? `Next Milestone: Lvl ${rank.nextRankLevel}` : 'Max Rank Reached';
+                    }
 
-                document.getElementById('current-level').textContent = currentLevel;
-                document.getElementById('next-level').textContent = nextLevel;
-                document.getElementById('current-xp').textContent = currentXp;
-                document.getElementById('required-xp').textContent = requiredXp;
-                document.getElementById('level-progress').style.width = `${progressPercent}%`;
+                    // Update Progress Bar
+                    const progressBar = document.getElementById('level-progress');
+                    if (progressBar) progressBar.style.width = `${rank.progress}%`;
+
+                    // Update XP Text
+                    const xpTextEl = document.querySelector('.xp-text');
+                    if (xpTextEl) {
+                        xpTextEl.innerHTML = `
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span>Total XP: ${user.xp.toLocaleString()}</span>
+                                <span style="color: #00ff88;">${rank.progress}% to next Division</span>
+                            </div>
+                        `;
+                    }
+
+                } else {
+                    // Fallback for old data structure or specific rank info missing
+                    const currentLevel = user.level || 1;
+                    const nextLevel = currentLevel + 1;
+                    const currentXp = user.xp || 0;
+                    const requiredXp = currentLevel * 100;
+                    const progressPercent = Math.min((currentXp / requiredXp) * 100, 100);
+
+                    const currentLevelEl = document.getElementById('current-level');
+                    const nextLevelEl = document.getElementById('next-level');
+                    const currentXpEl = document.getElementById('current-xp');
+                    const requiredXpEl = document.getElementById('required-xp');
+                    const levelProgressEl = document.getElementById('level-progress');
+
+                    if(currentLevelEl) currentLevelEl.textContent = currentLevel;
+                    if(nextLevelEl) nextLevelEl.textContent = nextLevel;
+                    if(currentXpEl) currentXpEl.textContent = currentXp;
+                    if(requiredXpEl) requiredXpEl.textContent = requiredXp;
+                    if(levelProgressEl) levelProgressEl.style.width = `${progressPercent}%`;
+                }
+
+                // Update Streak (Run independently of rank)
+                const currentStreak = user.progress?.currentStreak || 0;
+                const longestStreak = user.progress?.longestStreak || 0;
+                const streakPercent = Math.min((currentStreak / 7) * 100, 100);
+                
+                const streakDaysEl = document.getElementById('streak-days');
+                const streakProgressEl = document.getElementById('streak-progress');
+                const streakLongestEl = document.getElementById('streak-longest');
+                
+                if(streakDaysEl) streakDaysEl.textContent = currentStreak;
+                if(streakProgressEl) streakProgressEl.style.width = `${streakPercent}%`;
+                if(streakLongestEl) streakLongestEl.textContent = longestStreak;
 
                 // Update Recent Activity (Mock for now, or fetch if available)
                 // Leaving static for now as per plan, but could verify if backend provides it?
@@ -605,6 +678,10 @@
             const mediumCount = stats?.medium?.quizzesCompleted || 0;
             const hardCount = stats?.hard?.quizzesCompleted || 0;
 
+            const easyXP = stats?.easy?.totalXP || 0;
+            const mediumXP = stats?.medium?.totalXP || 0;
+            const hardXP = stats?.hard?.totalXP || 0;
+
             new Chart(ctx, {
                 type: 'bar',
                 data: {
@@ -625,6 +702,14 @@
                             borderColor: '#00aaff',
                             borderWidth: 1,
                             yAxisID: 'y1'
+                        },
+                        {
+                            label: 'XP Earned',
+                            data: [easyXP, mediumXP, hardXP],
+                            backgroundColor: 'rgba(255, 0, 170, 0.5)',
+                            borderColor: '#ff00aa',
+                            borderWidth: 1,
+                            yAxisID: 'y2'
                         }
                     ]
                 },
@@ -652,13 +737,50 @@
                             grid: { drawOnChartArea: false },
                             ticks: { color: '#b4bae0' }
                         },
+                        y2: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            title: { display: true, text: 'XP', color: '#ff00aa' },
+                            grid: { drawOnChartArea: false },
+                            ticks: { color: '#ff00aa' }
+                        },
                         x: {
-                            ticks: { color: '#b4bae0' },
-                            grid: { display: false }
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#e0e6ff' }
                         }
                     }
                 }
             });
+        }
+
+        // Real-time Updates
+        try {
+            const socket = io();
+            const localAuth = checkAuth();
+            if (localAuth && localAuth.user) {
+                const currentUserId = localAuth.user.id;
+
+                socket.on('connect', () => {
+                    console.log('Connected to real-time updates');
+                });
+
+                socket.on('userProgressUpdate', (data) => {
+                    if (data.userId === currentUserId) {
+                        console.log('Real-time: User progress updated', data);
+                        loadDashboard();
+                    }
+                });
+
+                socket.on('badgesEarned', (data) => {
+                    if (data.userId === currentUserId) {
+                        console.log('Real-time: New badges earned');
+                        loadDashboard();
+                    }
+                });
+            }
+        } catch (e) {
+            console.warn('Socket.IO not initialized:', e);
         }
 
         window.addEventListener('DOMContentLoaded', loadDashboard);
@@ -667,7 +789,7 @@
     <!-- Profile Dropdown -->
     <link rel="stylesheet" href="/css/profile-dropdown.css?v=2">
     <script src="/js/theme.js"></script>
-    <script src="/js/profile-dropdown.js?v=2"></script>
+    <script src="/js/profile-dropdown.js?v=3"></script>
 
     <!-- CyberBear AI Chatbot -->
     <link rel="stylesheet" href="/css/chatbot.css">

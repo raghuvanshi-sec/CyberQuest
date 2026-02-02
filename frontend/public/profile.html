@@ -32,7 +32,7 @@
             background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        .nav-links { display: flex; gap: 24px; align-items: center; }
+        .nav-links { display: flex; gap: 16px; align-items: center; }
         .nav-links a { color: #b4bae0; text-decoration: none; font-size: 14px; transition: color 0.3s; }
         .nav-links a:hover { color: #00ff88; }
         .nav-links a.active { color: #00ff88; font-weight: 600; }
@@ -174,9 +174,15 @@
 <body>
     <div class="container">
         <div class="header">
-            <div class="logo"><h1>🛡️ CyberQuest</h1></div>
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none;">
+                    <h1>🛡️ CyberQuest</h1>
+                </a>
+            </div>
             <div class="nav-links">
+                <a href="index.html">Home</a>
                 <a href="dashboard.html">Dashboard</a>
+                <a href="ranks.html">Progress</a>
                 <a href="quiz.html">Quizzes</a>
                 <a href="games.html">Games</a>
                 <a href="badges.html">Badges</a>
@@ -477,8 +483,8 @@
                     const statsHtml = `
                         <div class="header-stats">
                             <div class="stat-card">
-                                <div class="stat-val">${user.level || 1}</div>
-                                <div class="stat-lbl">Level</div>
+                                <div class="stat-val" style="font-size: 20px;">${user.rank ? user.rank.title : (user.level || 1)}</div>
+                                <div class="stat-lbl">Rank</div>
                             </div>
                             <div class="stat-card">
                                 <div class="stat-val">${user.xp || 0}</div>

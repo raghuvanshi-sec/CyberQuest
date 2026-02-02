@@ -72,18 +72,21 @@ const userProgressSchema = new mongoose.Schema({
         easy: {
             quizzesCompleted: { type: Number, default: 0 },
             averageScore: { type: Number, default: 0 },
+            totalXP: { type: Number, default: 0 },
             gamesCompleted: { type: Number, default: 0 },
             averageGameScore: { type: Number, default: 0 }
         },
         medium: {
             quizzesCompleted: { type: Number, default: 0 },
             averageScore: { type: Number, default: 0 },
+            totalXP: { type: Number, default: 0 },
             gamesCompleted: { type: Number, default: 0 },
             averageGameScore: { type: Number, default: 0 }
         },
         hard: {
             quizzesCompleted: { type: Number, default: 0 },
             averageScore: { type: Number, default: 0 },
+            totalXP: { type: Number, default: 0 },
             gamesCompleted: { type: Number, default: 0 },
             averageGameScore: { type: Number, default: 0 }
         }
@@ -154,7 +157,7 @@ userProgressSchema.virtual('progressToNextLevel').get(function() {
 });
 
 // Instance methods
-userProgressSchema.methods.updateQuizCompletion = function(score, totalQuestions, difficulty = 'medium') {
+userProgressSchema.methods.updateQuizCompletion = function(score, totalQuestions, difficulty = 'medium', xpEarned = 0) {
     this.quizzesCompleted++;
     this.totalQuizzesTaken++;
     this.totalScore += score;
@@ -168,6 +171,9 @@ userProgressSchema.methods.updateQuizCompletion = function(score, totalQuestions
         this.categoryStats[difficulty].quizzesCompleted++;
         this.categoryStats[difficulty].averageScore =
             Math.round(((prevAverage * prevCount) + score) / (prevCount + 1));
+        
+        // Update XP stats
+        this.categoryStats[difficulty].totalXP = (this.categoryStats[difficulty].totalXP || 0) + xpEarned;
     }
 
     // Update overall averages

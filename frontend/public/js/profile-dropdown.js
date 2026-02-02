@@ -53,8 +53,13 @@ async function loadProfileHeaderData() {
             const xpEl = document.querySelector('.profile-stat-value.xp');
             const badgeEl = document.querySelector('.profile-stat-value.badges');
 
-            if (usernameEl) usernameEl.textContent = user.username;
-            if (emailEl) emailEl.textContent = user.email;
+            if (usernameEl) usernameEl.textContent = user.username + (user.rank ? ` ${user.rank.icon || ''}` : '');
+            if (emailEl) {
+                emailEl.innerHTML = `
+                    <div style="margin-bottom: 4px;">${user.email}</div>
+                    ${user.rank ? `<div style="color: #00ff88; font-size: 12px; font-weight: 600;">${user.rank.title}</div>` : ''}
+                `;
+            }
             
             // user.xp is the source of truth
             if (xpEl) xpEl.textContent = user.xp || 0;

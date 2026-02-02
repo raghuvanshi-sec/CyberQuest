@@ -41,7 +41,7 @@
 
         .nav-links {
             display: flex;
-            gap: 24px;
+            gap: 16px;
             align-items: center;
         }
 
@@ -181,9 +181,15 @@
 <body>
     <div class="container">
         <div class="header">
-            <div class="logo"><h1>🛡️ CyberQuest</h1></div>
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none;">
+                    <h1>🛡️ CyberQuest</h1>
+                </a>
+            </div>
             <div class="nav-links">
+                <a href="index.html">Home</a>
                 <a href="dashboard.html">Dashboard</a>
+                <a href="ranks.html">Progress</a>
                 <a href="quiz.html">Quizzes</a>
                 <a href="games.html">Games</a>
                 <a href="badges.html">Badges</a>
@@ -254,7 +260,12 @@
                             </div>
                             <div class="user-info">
                                 <div class="user-name">${user.username}${isCurrentUser ? ' (You)' : ''}</div>
-                                <div class="user-level">Level ${user.level} • ${user.xp.toLocaleString()} XP</div>
+                                <div class="user-level">
+                                    <span style="color: #00ff88; margin-right: 4px;">${user.rank_info ? user.rank_info.icon : ''}</span>
+                                    <span style="color: #fff; font-weight: 500;">${user.rank_info ? user.rank_info.title : ('Level ' + user.level)}</span> 
+                                    <span style="opacity: 0.6; margin: 0 4px;">•</span> 
+                                    ${user.xp.toLocaleString()} XP
+                                </div>
                             </div>
                             <div class="user-stats">
                                 <div class="stat-item">

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rank System - CyberQuest</title>
+    <link rel="icon" href="/images/logo.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            color: #e0e6ff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: rgba(26, 31, 58, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            background: linear-gradient(135deg, #00ff88 0%, #00aaff 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #b4bae0;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active { color: #00ff88; }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .page-title h1 {
+            font-size: 48px;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #fff 0%, #00aaff 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .page-title p { color: #8b92b8; font-size: 18px; }
+
+        .ranks-container {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .rank-tier {
+            background: rgba(26, 31, 58, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 32px;
+            display: grid;
+            grid-template-columns: 100px 1fr auto;
+            align-items: center;
+            gap: 32px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rank-tier:hover {
+            transform: translateY(-5px);
+            background: rgba(26, 31, 58, 0.8);
+            border-color: rgba(0, 255, 136, 0.3);
+        }
+
+        .rank-icon {
+            font-size: 64px;
+            text-align: center;
+            filter: drop-shadow(0 0 20px rgba(0,255,136,0.2));
+        }
+
+        .rank-info h2 {
+            font-size: 28px;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .rank-desc {
+            color: #b4bae0;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .rank-meta {
+            text-align: right;
+            min-width: 150px;
+        }
+
+        .level-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: #00ff88;
+            font-family: monospace;
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        
+        .div-info {
+            font-size: 13px;
+            color: #8b92b8;
+        }
+
+        /* Tier Specific Colors */
+        .tier-rookie { border-left: 4px solid #cd7f32; }
+        .tier-elite { border-left: 4px solid #c0c0c0; }
+        .tier-pro { border-left: 4px solid crimson; } /* fallback */
+        .tier-veteran { border-left: 4px solid #ffd700; }
+        .tier-master { border-left: 4px solid #00ff88; }
+        .tier-grandmaster { border-left: 4px solid #00aaff; }
+        .tier-legendary { 
+            border: 2px solid #ff00aa; 
+            background: linear-gradient(135deg, rgba(255,0,170,0.1) 0%, rgba(10,14,39,0.8) 100%);
+        }
+
+        /* Divisions Grid */
+        .divisions-grid {
+            display: flex;
+            gap: 4px;
+            margin-top: 12px;
+        }
+        .div-dot {
+            height: 4px; flex: 1; background: rgba(255,255,255,0.1); border-radius: 2px;
+        }
+        .div-dot.active { background: #00ff88; }
+        
+        /* Your Rank Highlight */
+        .current-rank-indicator {
+            position: absolute; top: 10px; right: 10px;
+            background: #00ff88; color: #000;
+            padding: 4px 12px; border-radius: 20px;
+            font-size: 12px; font-weight: 800;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .rank-tier { grid-template-columns: 1fr; text-align: center; gap: 16px; }
+            .rank-meta { text-align: center; }
+            .header { flex-direction: column; gap: 16px; }
+            .nav-links { flex-wrap: wrap; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none;">
+                    <h1>🛡️ CyberQuest</h1>
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="ranks.html" class="active">Progress</a>
+                <a href="quiz.html">Quizzes</a>
+                <a href="games.html">Games</a>
+                <a href="badges.html">Badges</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                
+                 <!-- Profile Dropdown -->
+                 <div class="profile-dropdown">
+                    <button class="profile-button">
+                        <span class="profile-icon">👤</span>
+                        <span>Profile</span>
+                    </button>
+                    <div class="profile-menu">
+                        <div class="profile-menu-header">
+                            <h4 id="dropdown-username">Guest</h4>
+                            <p id="dropdown-email">Please login</p>
+                        </div>
+                        <div class="profile-menu-items">
+                            <a href="profile.html" class="profile-menu-item"><i>👤</i><span>My Profile</span></a>
+                            <div class="profile-menu-divider"></div>
+                            <a href="#" class="profile-menu-item" onclick="logout(); return false;" style="color: #ff00aa;"><i>🚪</i><span>Logout</span></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-title">
+            <h1>Rank System</h1>
+            <p>Your journey from Rookie to Legendary</p>
+        </div>
+
+        <div class="ranks-container">
+            <!-- Rookie -->
+            <div class="rank-tier tier-rookie" id="rank-rookie">
+                <div class="rank-icon">🥉</div>
+                <div class="rank-info">
+                    <h2>Rookie</h2>
+                    <p class="rank-desc">The beginning of your cyber journey. Master the basics of security.</p>
+                    <div class="divisions-grid">
+                        <div class="div-dot active"></div><div class="div-dot active"></div><div class="div-dot active"></div><div class="div-dot active"></div><div class="div-dot active"></div>
+                    </div>
+                </div>
+                <div class="rank-meta">
+                    <div class="level-badge">Levels 1 - 25</div>
+                    <div class="div-info">5 Levels per Division</div>
+                </div>
+                <div class="current-rank-indicator">CURRENT RANK</div>
+            </div>
+
+            <!-- Elite -->
+            <div class="rank-tier tier-elite" id="rank-elite">
+                <div class="rank-icon">🥈</div>
+                <div class="rank-info">
+                    <h2>Elite</h2>
+                    <p class="rank-desc">Proving your skills. Challenges get harder, but you are ready.</p>
+                </div>
+                <div class="rank-meta">
+                    <div class="level-badge">Levels 26 - 60</div>
+                    <div class="div-info">7 Levels per Division</div>
+                </div>
+                <div class="current-rank-indicator">CURRENT RANK</div>
+            </div>
+
+            <!-- Pro -->
+            <div class="rank-tier tier-pro" style="border-left: 4px solid #ff4444;" id="rank-pro">
+                <div class="rank-icon">⚔️</div>
+                <div class="rank-info">
+                    <h2>Pro</h2>
+                    <p class="rank-desc">Battle-hardened. You've faced threats and emerged victorious.</p>
+                </div>
+                <div class="rank-meta">
+                    <div class="level-badge">Levels 61 - 105</div>
+                    <div class="div-info">9 Levels per Division</div>
+                </div>
+                <div class="current-rank-indicator">CURRENT RANK</div>
+            </div>
+
+            <!-- Veteran -->
+            <div class="rank-tier tier-veteran" id="rank-veteran">
+                <div class="rank-icon">🎖️</div>
+                <div class="rank-info">
+                    <h2>Veteran</h2>
+                    <p class="rank-desc">A seasoned expert. Your knowledge runs deep.</p>
+                </div>
+                <div class="rank-meta">
+                    <div class="level-badge">Levels 106 - 160</div>
+                    <div class="div-info">11 Levels per Division</div>
+                </div>
+                <div class="current-rank-indicator">CURRENT RANK</div>
+            </div>
+
+            <!-- Master -->
+            <div class="rank-tier tier-master" id="rank-master">
+                <div class="rank-icon">🥇</div>
+                <div class="rank-info">
+                    <h2>Master</h2>
+                    <p class="rank-desc">One of the best. You lead the way in cyber defense.</p>
+                </div>
+                <div class="rank-meta">
+                    <div class="level-badge">Levels 161 - 235</div>
+                    <div class="div-info">15 Levels per Division</div>
+                </div>
+                <div class="current-rank-indicator">CURRENT RANK</div>
+            </div>
+
+            <!-- Grand Master -->
+            <div class="rank-tier tier-grandmaster" id="rank-grandmaster">
+                <div class="rank-icon">💎</div>
+                <div class="rank-info">
+                    <h2>Grand Master</h2>
+                    <p class="rank-desc">The pinnacle of skill. Few reach this height.</p>
+                </div>
+                <div class="rank-meta">
+                    <div class="level-badge">Levels 236 - 360</div>
+                    <div class="div-info">25 Levels per Division</div>
+                </div>
+                <div class="current-rank-indicator">CURRENT RANK</div>
+            </div>
+
+            <!-- Legendary -->
+            <div class="rank-tier tier-legendary" id="rank-legendary">
+                <div class="rank-icon">👑</div>
+                <div class="rank-info">
+                    <h2>Legendary</h2>
+                    <p class="rank-desc">Beyond limits. Compete for global dominance.</p>
+                    <div style="margin-top: 10px; font-size: 13px; color: #ff00aa;">
+                        🔱 Top 1000 &nbsp; • &nbsp; ⚜️ Top 5000
+                    </div>
+                </div>
+                <div class="rank-meta">
+                    <div class="level-badge">Level 361+</div>
+                    <div class="div-info">Global Ranking</div>
+                </div>
+                <div class="current-rank-indicator">CURRENT RANK</div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        const userStr = localStorage.getItem('user');
+        const token = localStorage.getItem('authToken');
+        
+        if(userStr && token) {
+             try {
+                // Fetch fresh data for accurate rank
+                const res = await fetch('/api/auth/me', { headers: { 'Authorization': `Bearer ${token}` }});
+                if(res.ok) {
+                    const data = await res.json();
+                    const user = data.data.user;
+                    
+                    if(user.rank) {
+                        const tierName = user.rank.tier.toLowerCase().replace(' ', '');
+                        const tierId = `rank-${tierName}`;
+                        const el = document.getElementById(tierId);
+                        
+                        // Highlight current tier
+                        if(el) {
+                            el.style.borderColor = '#00ff88';
+                            el.style.background = 'rgba(0, 255, 136, 0.1)';
+                            el.querySelector('.current-rank-indicator').style.display = 'block';
+                            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                    }
+                }
+             } catch(e) { console.error(e); }
+        }
+    });
+
+    function logout() {
+        localStorage.clear();
+        sessionStorage.clear();
+        window.location.href = 'login.html';
+    }
+    </script>
+    
+    <!-- Shared Scripts -->
+    <link rel="stylesheet" href="/css/profile-dropdown.css">
+    <script src="/js/theme.js"></script>
+    <script src="/js/profile-dropdown.js"></script>
+</body>
+</html>

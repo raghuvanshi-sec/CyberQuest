@@ -48,7 +48,7 @@
 
         .nav-links {
             display: flex;
-            gap: 24px;
+            gap: 16px;
             align-items: center;
         }
 
@@ -203,9 +203,15 @@
 <body>
     <div class="container">
         <div class="header">
-            <div class="logo"><h1>🛡️ CyberQuest</h1></div>
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none;">
+                    <h1>🛡️ CyberQuest</h1>
+                </a>
+            </div>
             <div class="nav-links">
+                <a href="index.html">Home</a>
                 <a href="dashboard.html">Dashboard</a>
+                <a href="ranks.html">Progress</a>
                 <a href="quiz.html">Quizzes</a>
                 <a href="games.html">Games</a>
                 <a href="badges.html">Badges</a>
@@ -273,7 +279,11 @@
 
             } catch (error) {
                 console.error('Error loading badges:', error);
-                document.getElementById('badges-grid').innerHTML = '<p style="color:red; text-align:center; grid-column:1/-1;">Failed to load badges. Please try again later.</p>';
+                document.getElementById('badges-grid').innerHTML = `<div style="color:red; text-align:center; grid-column:1/-1;">
+                    <p>Failed to load badges.</p>
+                    <p><small>${error.message}</small></p>
+                    <p><small>${error.stack || ''}</small></p>
+                </div>`;
             }
         }
 

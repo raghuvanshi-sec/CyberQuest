@@ -113,6 +113,18 @@
             if (emailEl && user.email) {
                 emailEl.textContent = user.email;
             }
+
+            // Update Profile Button with Avatar
+            const profileBtn = document.querySelector('.profile-button');
+            if (profileBtn) {
+                // Check local storage first
+                if (user.avatar_url || user.avatarUrl) {
+                    const avatarUrl = user.avatar_url || user.avatarUrl;
+                    profileBtn.innerHTML = `<img src="${avatarUrl}" class="profile-avatar-navbar" alt="Profile" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 2px solid #00ff88;">`;
+                    profileBtn.style.padding = '4px';
+                    profileBtn.style.gap = '0';
+                }
+            }
             
             // Try to get stats
             const stats = await getUserStats();
@@ -122,6 +134,21 @@
                 
                 if (xpEl) xpEl.textContent = stats.data.user.xp || 0;
                 if (badgesEl) badgesEl.textContent = stats.data.badges?.count || 0;
+
+                // Sync avatar from API if changed
+                if (stats.data.user.avatar_url && profileBtn) {
+                    const freshUrl = stats.data.user.avatar_url;
+                    if ((user.avatar_url !== freshUrl) && (user.avatarUrl !== freshUrl)) {
+                         profileBtn.innerHTML = `<img src="${freshUrl}" class="profile-avatar-navbar" alt="Profile" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 2px solid #00ff88;">`;
+                         profileBtn.style.padding = '4px';
+                         
+                         // Update local storage
+                         user.avatar_url = freshUrl;
+                         user.avatarUrl = freshUrl;
+                         if (localStorage.getItem('user')) localStorage.setItem('user', JSON.stringify(user));
+                         if (sessionStorage.getItem('user')) sessionStorage.setItem('user', JSON.stringify(user));
+                    }
+                }
             }
         } catch (error) {
             console.error('Error loading user data:', error);

@@ -141,7 +141,7 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) for detailed deployment guides.
 ## 🔐 Environment Variables
 
 | Variable | Description | Required |
-|----------|-------------|----------|
+| -------- | ----------- | -------- |
 | `DATABASE_URL` | MongoDB connection string | Yes |
 | `JWT_SECRET` | Secret for JWT tokens | Yes |
 | `PORT` | Server port (default: 3000) | No |

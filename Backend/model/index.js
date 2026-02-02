@@ -9,6 +9,7 @@ const QuizAttempt = require('./QuizAttempt.js');
 const UserGameProgress = require('./UserGameProgress.js');
 const UserSession = require('./UserSession.js');
 const ToolUsage = require('./ToolUsage.js');
+const SecurityScore = require('./SecurityScore.js');
 
 module.exports = {
     User,
@@ -20,5 +21,6 @@ module.exports = {
     QuizAttempt,
     UserGameProgress,
     UserSession,
-    ToolUsage
+    ToolUsage,
+    SecurityScore
 };

@@ -1,5 +1,4 @@
 const jwt = require('jsonwebtoken');
-const mongoose = require('mongoose');
 const User = require('../model/User');
 const UserProgress = require('../model/UserProgress');
 
@@ -29,46 +28,56 @@ const authenticateToken = async (req, res, next) => {
         }
 
         // Verify JWT token
-        const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your-secret-key');
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-        // Get user from database (Mongoose)
-        const user = await User.findById(decoded.userId || decoded.id); // Handle both typical payload types
+        // Get user from database
+        // Assuming the JWT payload has 'userId' which is the _id in MongoDB
+        const user = await User.findById(decoded.userId);
 
         if (!user) {
             return res.status(401).json({
                 success: false,
-                error: 'User not found'
+                error: 'User not found or token expired'
             });
         }
 
         // Check if password changed after token was issued
+        // updated_at might be a Date object or string
         if (decoded.lastPasswordChange) {
-            // Optional: Implement password change invalidation logic
+            const lastChange = new Date(decoded.lastPasswordChange).getTime();
+            const userUpdate = new Date(user.updatedAt).getTime();
+            // If user updated password after token issue (allow some time skew)
+            if (userUpdate > lastChange + 1000) { 
+                 return res.status(401).json({
+                    success: false,
+                    error: 'Password changed, please login again'
+                });
+            }
         }
 
         // Get user progress
         let progress = await UserProgress.findOne({ userId: user._id });
-
+        
         if (!progress) {
-             progress = {
+             // Create default if missing (resilience)
+            progress = {
                 quizzesCompleted: 0,
                 gamesCompleted: 0,
                 totalScore: 0,
                 currentStreak: 0,
                 longestStreak: 0,
-                lastActive: null,
-                updateQuizCompletion: () => {}, 
-                updateGameCompletion: () => {}
-             };
+                lastActive: new Date()
+            };
         } else {
              // Update last active
              progress.lastActive = new Date();
-             await progress.save().catch(err => console.error('Error updating lastActive:', err));
+             await progress.save();
         }
 
-        // Attach user and progress to request object
+        user.progress = progress;
+
+        // Attach user to request object
         req.user = user;
-        req.userProgress = progress;
         next();
 
     } catch (error) {
@@ -96,7 +105,7 @@ const authenticateToken = async (req, res, next) => {
 
 // Admin access middleware
 const requireAdmin = (req, res, next) => {
-    if (!req.user || !req.user.isAdmin) { 
+    if (!req.user || !req.user.is_admin) {
         return res.status(403).json({
             success: false,
             error: 'Admin access required'
@@ -123,13 +132,13 @@ const optionalAuth = async (req, res, next) => {
             return next();
         }
 
-        const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your-secret-key');
-        
-        const user = await User.findById(decoded.userId || decoded.id);
-        
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+        const user = await User.findById(decoded.userId);
+
         if (user) {
             let progress = await UserProgress.findOne({ userId: user._id });
-            if (!progress) {
+             if (!progress) {
                 progress = {
                     quizzesCompleted: 0,
                     gamesCompleted: 0,
@@ -139,8 +148,8 @@ const optionalAuth = async (req, res, next) => {
                     lastActive: null
                 };
             }
+            user.progress = progress;
             req.user = user;
-            req.userProgress = progress;
         }
 
         next();
@@ -187,37 +196,38 @@ const userRateLimit = (maxRequests = 100, windowMs = 15 * 60 * 1000) => {
 
 // Check if user has earned a specific badge
 const hasBadge = async (userId, badgeRequirementType) => {
-    try {
-        const Badge = mongoose.model('Badge');
-        const UserBadge = mongoose.model('UserBadge'); // Assuming UserBadge model exists/loaded
-        
-        // Find Badge IDs with this requirement type
-        const badges = await Badge.find({ requirementType: badgeRequirementType }).select('_id');
-        const badgeIds = badges.map(b => b._id);
-        
-        if (badgeIds.length === 0) return false;
-        
-        const count = await UserBadge.countDocuments({
-            userId,
-            badgeId: { $in: badgeIds }
-        });
-        
-        return count > 0;
-    } catch (e) {
-        console.error('hasBadge check failed:', e);
-        return false;
-    }
+    const Badge = require('../model/Badge');
+    const result = await Badge.findOne({
+        userId: userId, 
+        requirementType: badgeRequirementType
+        // Note: This logic seems flawed in original code too, usually checking UserBadge.
+        // But adhering to the apparent intent of checking if a user has a badge type.
+        // Mongoose doesn't support JOINs like SQL. 
+        // We need to check UserBadge model.
+    });
+    
+    // Correct way: Check UserBadge
+    const UserBadge = require('../model/UserBadge');
+    // We need to find the badge IDs that match the requirement type first
+    const badgeIds = await Badge.find({ requirementType: badgeRequirementType }).distinct('_id');
+    
+    const count = await UserBadge.countDocuments({
+        userId: userId,
+        badgeId: { $in: badgeIds }
+    });
+
+    return count > 0;
 };
 
 // Generate JWT token
 const generateToken = (user) => {
     return jwt.sign(
         {
-            userId: user._id, 
+            userId: user._id,
             username: user.username,
             lastPasswordChange: user.updatedAt
         },
-        process.env.JWT_SECRET || 'your-secret-key',
+        process.env.JWT_SECRET,
         {
             expiresIn: '24h',
             issuer: 'cyberquest'
@@ -229,10 +239,10 @@ const generateToken = (user) => {
 const generateRefreshToken = (user) => {
     return jwt.sign(
         {
-            userId: user._id,
+            userId: user.id,
             type: 'refresh'
         },
-        process.env.JWT_SECRET || 'your-secret-key',
+        process.env.JWT_SECRET,
         {
             expiresIn: '7d',
             issuer: 'cyberquest'

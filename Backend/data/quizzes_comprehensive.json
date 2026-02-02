@@ -1,0 +1,255 @@
+{
+  "metadata": {
+    "version": "2.0",
+    "totalQuizzes": 30,
+    "totalCategories": 5,
+    "totalLevels": 6,
+    "created": "2025-12-07"
+  },
+  "categories": [
+    {
+      "id": "fundamentals",
+      "name": "Cybersecurity Fundamentals",
+      "description": "Master the basics of cybersecurity from ground up",
+      "icon": "🔰",
+      "color": "#00ff88"
+    },
+    {
+      "id": "network-security",
+      "name": "Network Security",
+      "description": "Protect networks and communications",
+      "icon": "🌐",
+      "color": "#00aaff"
+    },
+    {
+      "id": "web-security",
+      "name": "Web Application Security",
+      "description": "Secure web applications and APIs",
+      "icon": "🔒",
+      "color": "#ff00aa"
+    },
+    {
+      "id": "cryptography",
+      "name": "Cryptography & Encryption",
+      "description": "Master encryption and secure communications",
+      "icon": "🔐",
+      "color": "#ffaa00"
+    },
+    {
+      "id": "incident-response",
+      "name": "Incident Response & Forensics",
+      "description": "Handle security incidents like a pro",
+      "icon": "🚨",
+      "color": "#aa00ff"
+    }
+  ],
+  "levels": [
+    {
+      "id": "rookie",
+      "name": "Rookie",
+      "description": "Just starting your cybersecurity journey",
+      "icon": "🌱",
+      "xpMultiplier": 1.0,
+      "passingScore": 60,
+      "order": 1
+    },
+    {
+      "id": "veteran",
+      "name": "Veteran",
+      "description": "You know the fundamentals well",
+      "icon": "⚔️",
+      "xpMultiplier": 1.5,
+      "passingScore": 65,
+      "order": 2
+    },
+    {
+      "id": "elite",
+      "name": "Elite",
+      "description": "Advanced knowledge and skills",
+      "icon": "🎯",
+      "xpMultiplier": 2.0,
+      "passingScore": 70,
+      "order": 3
+    },
+    {
+      "id": "pro",
+      "name": "Pro",
+      "description": "Professional-level expertise",
+      "icon": "💎",
+      "xpMultiplier": 2.5,
+      "passingScore": 75,
+      "order": 4
+    },
+    {
+      "id": "master",
+      "name": "Master",
+      "description": "True mastery of cybersecurity",
+      "icon": "👑",
+      "xpMultiplier": 3.0,
+      "passingScore": 80,
+      "order": 5
+    },
+    {
+      "id": "legendary",
+      "name": "Legendary",
+      "description": "Elite of the elite - legendary skills",
+      "icon": "🏆",
+      "xpMultiplier": 5.0,
+      "passingScore": 85,
+      "order": 6
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "fundamentals-rookie-1",
+      "categoryId": "fundamentals",
+      "level": "rookie",
+      "title": "Cybersecurity Basics - Rookie Level",
+      "description": "Start your journey with essential security concepts",
+      "timeLimit": 300,
+      "passingScore": 60,
+      "xpReward": 50,
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which of these is the strongest password?",
+          "options": ["123456", "Password123", "Myp@ssW0rd#2025"],
+          "correctAnswer": 2,
+          "explanation": "Strong passwords use uppercase + lowercase + numbers + special symbols."
+        },
+        {
+          "id": "q2",
+          "question": "Phishing emails often try to make you feel?",
+          "options": ["Relaxed and calm", "Urgent or panicked", "Curious about offers"],
+          "correctAnswer": 1,
+          "explanation": "Phishing attackers create urgency to trick users into acting quickly."
+        },
+        {
+          "id": "q3",
+          "question": "True or False: You should use the same password for all accounts.",
+          "options": ["True", "False"],
+          "correctAnswer": 1,
+          "explanation": "If one password is leaked, all your accounts are at risk."
+        },
+        {
+          "id": "q4",
+          "question": "Which Wi-Fi network is safer to use?",
+          "options": ["Open public Wi-Fi", "Wi-Fi secured with WPA2", "Any Wi-Fi with free access"],
+          "correctAnswer": 1,
+          "explanation": "Open Wi-Fi can be intercepted; WPA2 provides encryption."
+        },
+        {
+          "id": "q5",
+          "question": "Installing antivirus software helps to?",
+          "options": ["Make internet faster", "Protect from malware", "Improve screen resolution"],
+          "correctAnswer": 1,
+          "explanation": "Antivirus detects and blocks malicious software."
+        },
+        {
+          "id": "q6",
+          "question": "What should you check before clicking a link in an email?",
+          "options": ["If it is short", "Hover to check URL", "If email says urgent"],
+          "correctAnswer": 1,
+          "explanation": "Hovering shows the true destination before you click."
+        },
+        {
+          "id": "q7",
+          "question": "True or False: Public USB charging stations are always safe.",
+          "options": ["True", "False"],
+          "correctAnswer": 1,
+          "explanation": "Hackers can install malware via USB ports (juice jacking)."
+        },
+        {
+          "id": "q8",
+          "question": "Which of these is an example of personal information?",
+          "options": ["Favorite color", "Date of birth", "Gaming nickname"],
+          "correctAnswer": 1,
+          "explanation": "DOB is sensitive data used in identity theft."
+        }
+      ]
+    },
+    {
+      "id": "fundamentals-veteran-1",
+      "categoryId": "fundamentals",
+      "level": "veteran",
+      "title": "Cybersecurity Fundamentals - Veteran Level",
+      "description": "Deepen your security knowledge",
+      "timeLimit": 420,
+      "passingScore": 65,
+      "xpReward": 75,
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What does the CIA triad stand for in cybersecurity?",
+          "options": [
+            "Confidentiality, Integrity, Availability",
+            "Computer, Internet, Authentication",
+            "Cybersecurity, Information, Analysis",
+            "Central Intelligence Agency"
+          ],
+          "correctAnswer": 0,
+          "explanation": "The CIA triad represents the three pillars of information security."
+        },
+        {
+          "id": "q2",
+          "question": "What is malware?",
+          "options": [
+            "Hardware that is broken",
+            "Software designed to damage or exploit systems",
+            "A type of antivirus",
+            "A programming language"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Malware refers to any software intentionally designed to cause damage."
+        },
+        {
+          "id": "q3",
+          "question": "What is two-factor authentication (2FA)?",
+          "options": [
+            "Using two different passwords",
+            "Logging in twice",
+            "Using two methods to verify identity",
+            "Having two user accounts"
+          ],
+          "correctAnswer": 2,
+          "explanation": "2FA requires two different authentication factors to verify identity."
+        },
+        {
+          "id": "q4",
+          "question": "What is the safest way to create a password?",
+          "options": ["Use personal info", "Use dictionary words", "Use random mix of characters"],
+          "correctAnswer": 2,
+          "explanation": "Random mixes are harder to guess or crack."
+        },
+        {
+          "id": "q5",
+          "question": "Which is an example of a phishing message?",
+          "options": ["Bank asks to click a suspicious link", "Friend greeting you", "Official app update"],
+          "correctAnswer": 0,
+          "explanation": "Phishing emails often impersonate banks or services."
+        },
+        {
+          "id": "q6",
+          "question": "True or False: Turning off Bluetooth when not needed improves security.",
+          "options": ["True", "False"],
+          "correctAnswer": 0,
+          "explanation": "Hackers can exploit open Bluetooth connections."
+        },
+        {
+          "id": "q7",
+          "question": "Which of these is an example of malware?",
+          "options": ["Trojan horse", "Web browser", "Calculator app"],
+          "correctAnswer": 0,
+          "explanation": "A Trojan disguises as a normal app but is harmful."
+        },
+        {
+          "id": "q8",
+          "question": "What does 'two-factor authentication' add to your login process?",
+          "options": ["A second layer of security", "Faster login speed", "Free internet access"],
+          "correctAnswer": 0,
+          "explanation": "2FA requires password + a second factor like OTP or fingerprint."
+        }
+      ]
+    }
+  ]
+}

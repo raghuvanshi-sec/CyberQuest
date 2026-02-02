@@ -1,16 +1,29 @@
 const express = require('express');
 const { body, validationResult } = require('express-validator');
-const { query, transaction } = require('../utils/database');
 const { authenticateToken, userRateLimit } = require('../middleware/auth');
 const multer = require('multer');
 const path = require('path');
+const fs = require('fs');
+
+// Import Mongoose Models
+const User = require('../model/User');
+const UserProgress = require('../model/UserProgress');
+const UserBadge = require('../model/UserBadge');
+const Game = require('../model/Game');
+const Quiz = require('../model/Quiz');
+const QuizAttempt = require('../model/QuizAttempt');
+const UserGameProgress = require('../model/UserGameProgress');
+const UserSession = require('../model/UserSession');
 
 const router = express.Router();
 
 // Configure multer for file uploads
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
-        cb(null, path.join(__dirname, '../uploads/avatars/'));
+        const uploadPath = path.join(__dirname, '../../uploads/avatars/');
+        // Ensure directory exists
+        fs.mkdirSync(uploadPath, { recursive: true });
+        cb(null, uploadPath);
     },
     filename: (req, file, cb) => {
         const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
@@ -57,93 +70,80 @@ router.get('/profile', authenticateToken, async (req, res) => {
     try {
         const userId = req.user.id;
 
-        // Get user stats with progress
-        const statsQuery = await query(
-            `SELECT
-                u.id, u.username, u.email, u.level, u.xp, u.avatar_url, u.created_at,
-                up.quizzes_completed, up.games_completed, up.total_score,
-                up.current_streak, up.longest_streak, up.last_active,
-                (SELECT COUNT(*) FROM user_badges WHERE user_id = u.id) as badges_count
-             FROM users u
-             LEFT JOIN user_progress up ON u.id = up.user_id
-             WHERE u.id = $1`,
-            [userId]
-        );
+        // Fetch User and relevant data in parallel
+        const [user, userProgress, badgesCount, recentBadges, gameProgressDocs, quizAttempts] = await Promise.all([
+            User.findById(userId),
+            UserProgress.findOne({ userId }),
+            UserBadge.countDocuments({ userId }),
+            UserBadge.find({ userId }).sort({ earnedDate: -1 }).limit(5).populate('badgeId'),
+            UserGameProgress.find({ userId }).populate('gameId').sort('gameId'),
+            QuizAttempt.find({ userId }).sort({ completedAt: -1 }).limit(10).populate('quizId')
+        ]);
 
-        if (statsQuery.rows.length === 0) {
+        if (!user) {
             return res.status(404).json({
                 success: false,
                 error: 'User not found'
             });
         }
 
-        const userStats = statsQuery.rows[0];
+        // Format Game Progress
+        const gameProgress = gameProgressDocs.map(progress => ({
+            id: progress.gameId ? progress.gameId._id : null,
+            name: progress.gameId ? progress.gameId.name : 'Unknown Game',
+            difficulty: progress.gameId ? progress.gameId.difficulty : 'unknown',
+            high_score: progress.highScore,
+            times_played: progress.level
+        }));
 
-        // Get recent badges
-        const badgesQuery = await query(
-            `SELECT b.id, b.name, b.description, b.icon_name, b.category, ub.earned_date
-             FROM badges b
-             JOIN user_badges ub ON b.id = ub.badge_id
-             WHERE ub.user_id = $1
-             ORDER BY ub.earned_date DESC
-             LIMIT 5`,
-            [userId]
-        );
+        // Format Quiz History
+        const quizHistory = quizAttempts.map(attempt => ({
+            title: attempt.quizId ? attempt.quizId.title : 'Unknown Quiz',
+            difficulty: attempt.quizId ? attempt.quizId.difficulty : 'unknown',
+            score: attempt.score,
+            total_questions: attempt.totalQuestions,
+            correct_answers: attempt.correctAnswers,
+            completed_at: attempt.completedAt
+        }));
 
-        const recentBadges = badgesQuery.rows;
+        // Format Recent Badges
+        const formattedBadges = recentBadges.map(ub => ({
+            id: ub.badgeId ? ub.badgeId._id : null,
+            name: ub.badgeId ? ub.badgeId.name : 'Unknown Badge',
+            description: ub.badgeId ? ub.badgeId.description : '',
+            icon_name: ub.badgeId ? ub.badgeId.iconName : '',
+            category: ub.badgeId ? ub.badgeId.category : '',
+            earned_date: ub.earnedDate
+        }));
 
-        // Get game progress
-        const gameProgressQuery = await query(
-            `SELECT g.id, g.name, g.difficulty, ugp.high_score, ugp.times_played
-             FROM games g
-             LEFT JOIN user_game_progress ugp ON g.id = ugp.game_id AND ugp.user_id = $1
-             ORDER BY g.created_at`,
-            [userId]
-        );
-
-        const gameProgress = gameProgressQuery.rows;
-
-        // Get quiz history
-        const quizHistoryQuery = await query(
-            `SELECT q.title, q.difficulty, qa.score, qa.total_questions, qa.correct_answers, qa.completed_at
-             FROM quiz_attempts qa
-             JOIN quizzes q ON qa.quiz_id = q.id
-             WHERE qa.user_id = $1
-             ORDER BY qa.completed_at DESC
-             LIMIT 10`,
-            [userId]
-        );
-
-        const quizHistory = quizHistoryQuery.rows;
-
-        // Calculate level progress
-        const currentLevelXP = userStats.xp;
-        const nextLevelXP = Math.floor((userStats.level + 1) * 100 * Math.pow(1.1, userStats.level));
+        // Calculate Level Progress
+        const currentLevelXP = user.xp;
+        const nextLevelXP = Math.floor(100 * (user.level + 1) * Math.pow(1.1, user.level));
         const levelProgress = Math.min((currentLevelXP / nextLevelXP) * 100, 100);
 
         res.json({
             success: true,
             data: {
                 profile: {
-                    id: userStats.id,
-                    username: userStats.username,
-                    email: userStats.email,
-                    level: userStats.level,
-                    xp: userStats.xp,
-                    avatar_url: userStats.avatar_url,
-                    created_at: userStats.created_at,
-                    last_active: userStats.last_active
+                    id: user._id,
+                    username: user.username,
+                    email: user.email,
+                    level: user.level,
+                    xp: user.xp,
+                    avatar_url: user.avatarUrl,
+                    created_at: user.createdAt,
+                    last_active: user.lastLoginAt
                 },
                 stats: {
-                    quizzes_completed: userStats.quizzes_completed,
-                    games_completed: userStats.games_completed,
-                    total_score: userStats.total_score,
-                    current_streak: userStats.current_streak,
-                    longest_streak: userStats.longest_streak,
-                    badges_count: userStats.badges_count,
+                    quizzes_completed: userProgress ? userProgress.quizzesCompleted : 0,
+                    games_completed: userProgress ? userProgress.gamesCompleted : 0,
+                    total_score: userProgress ? userProgress.totalScore : 0,
+                    current_streak: userProgress ? userProgress.currentStreak : 0,
+                    longest_streak: userProgress ? userProgress.longestStreak : 0,
+                    badges_count: badgesCount,
                     level_progress: Math.round(levelProgress)
                 },
-                recent_badges: recentBadges,
+                recent_badges: formattedBadges,
                 game_progress: gameProgress,
                 quiz_history: quizHistory
             }
@@ -161,7 +161,6 @@ router.get('/profile', authenticateToken, async (req, res) => {
 // PUT /api/users/profile - Update user profile
 router.put('/profile', authenticateToken, updateProfileValidation, userRateLimit(10, 60 * 1000), async (req, res) => {
     try {
-        // Check validation errors
         const errors = validationResult(req);
         if (!errors.isEmpty()) {
             return res.status(400).json({
@@ -176,22 +175,18 @@ router.put('/profile', authenticateToken, updateProfileValidation, userRateLimit
 
         // Check if username or email already exists for other users
         if (username || email) {
-            const conflictQuery = await query(
-                `SELECT id, username, email
-                 FROM users
-                 WHERE id != $1 AND (username = $2 OR email = $3)`,
-                [userId, username, email]
-            );
+            const conflict = await User.findOne({
+                _id: { $ne: userId },
+                $or: [
+                    { username: username },
+                    { email: email }
+                ]
+            });
 
-            if (conflictQuery.rows.length > 0) {
-                const conflict = conflictQuery.rows[0];
+            if (conflict) {
                 let errorField = '';
-
-                if (conflict.username === username) {
-                    errorField = 'Username';
-                } else if (conflict.email === email) {
-                    errorField = 'Email';
-                }
+                if (conflict.username === username) errorField = 'Username';
+                else if (conflict.email === email) errorField = 'Email';
 
                 return res.status(409).json({
                     success: false,
@@ -200,24 +195,27 @@ router.put('/profile', authenticateToken, updateProfileValidation, userRateLimit
             }
         }
 
-        // Update user profile
-        const updateQuery = await query(
-            `UPDATE users
-             SET username = COALESCE($1, username),
-                 email = COALESCE($2, email),
-                 updated_at = CURRENT_TIMESTAMP
-             WHERE id = $3
-             RETURNING id, username, email, updated_at`,
-            [username, email, userId]
-        );
+        // Update user
+        const updateData = {};
+        if (username) updateData.username = username;
+        if (email) updateData.email = email;
 
-        const updatedUser = updateQuery.rows[0];
+        const updatedUser = await User.findByIdAndUpdate(
+            userId,
+            { $set: updateData },
+            { new: true, runValidators: true }
+        );
 
         res.json({
             success: true,
             message: 'Profile updated successfully',
             data: {
-                user: updatedUser
+                user: {
+                    id: updatedUser._id,
+                    username: updatedUser.username,
+                    email: updatedUser.email,
+                    avatar_url: updatedUser.avatarUrl
+                }
             }
         });
 
@@ -243,16 +241,25 @@ router.post('/avatar', authenticateToken, upload.single('avatar'), async (req, r
         const userId = req.user.id;
         const avatarUrl = `/uploads/avatars/${req.file.filename}`;
 
-        // Update user avatar in database
-        const updateQuery = await query(
-            `UPDATE users
-             SET avatar_url = $1, updated_at = CURRENT_TIMESTAMP
-             WHERE id = $2
-             RETURNING id, username, avatar_url, updated_at`,
-            [avatarUrl, userId]
-        );
+        // Get old avatar to delete
+        const oldUser = await User.findById(userId);
+        if (oldUser.avatarUrl && oldUser.avatarUrl.startsWith('/uploads/')) {
+            const oldPath = path.join(__dirname, '../../', oldUser.avatarUrl);
+            try {
+                if (fs.existsSync(oldPath)) {
+                    fs.unlinkSync(oldPath); // Delete old avatar file
+                }
+            } catch (err) {
+                console.warn('Failed to delete old avatar:', err.message);
+            }
+        }
 
-        const updatedUser = updateQuery.rows[0];
+        // Update user avatar in database
+        const updatedUser = await User.findByIdAndUpdate(
+            userId,
+            { avatarUrl: avatarUrl },
+            { new: true }
+        );
 
         res.json({
             success: true,
@@ -292,23 +299,27 @@ router.post('/avatar', authenticateToken, upload.single('avatar'), async (req, r
 router.delete('/avatar', authenticateToken, async (req, res) => {
     try {
         const userId = req.user.id;
+        const user = await User.findById(userId);
 
-        // Set avatar to null (will use default avatar)
-        const updateQuery = await query(
-            `UPDATE users
-             SET avatar_url = NULL, updated_at = CURRENT_TIMESTAMP
-             WHERE id = $1
-             RETURNING id, username, avatar_url, updated_at`,
-            [userId]
-        );
+        if (user.avatarUrl && user.avatarUrl.startsWith('/uploads/')) {
+            const oldPath = path.join(__dirname, '../../', user.avatarUrl);
+            try {
+                if (fs.existsSync(oldPath)) {
+                    fs.unlinkSync(oldPath);
+                }
+            } catch (err) {
+                console.warn('Failed to delete old avatar:', err.message);
+            }
+        }
 
-        const updatedUser = updateQuery.rows[0];
+        user.avatarUrl = null;
+        await user.save();
 
         res.json({
             success: true,
             message: 'Avatar removed successfully',
             data: {
-                user: updatedUser
+                user
             }
         });
 
@@ -326,138 +337,115 @@ router.get('/stats', authenticateToken, async (req, res) => {
     try {
         const userId = req.user.id;
 
-        // Get comprehensive statistics
-        const statsQuery = await query(
-            `WITH user_stats AS (
-                SELECT
-                    u.id,
-                    u.username,
-                    u.level,
-                    u.xp,
-                    up.quizzes_completed,
-                    up.games_completed,
-                    up.total_score,
-                    up.current_streak,
-                    up.longest_streak,
-                    up.last_active,
-                    (SELECT COUNT(*) FROM user_badges WHERE user_id = u.id) as badges_count
-                FROM users u
-                LEFT JOIN user_progress up ON u.id = up.user_id
-                WHERE u.id = $1
-            ),
-            quiz_stats AS (
-                SELECT
-                    COUNT(*) as total_attempts,
-                    AVG(score) as average_score,
-                    MAX(score) as best_score,
-                    AVG(completion_time) as average_completion_time
-                FROM quiz_attempts
-                WHERE user_id = $1
-            ),
-            game_stats AS (
-                SELECT
-                    COUNT(*) as games_played,
-                    SUM(high_score) as total_high_score,
-                    AVG(score) as average_score,
-                    MAX(high_score) as best_game_score
-                FROM user_game_progress
-                WHERE user_id = $1
-            ),
-            streak_stats AS (
-                SELECT
-                    COUNT(*) as total_sessions,
-                    MAX(login_date) as last_login_date,
-                    COUNT(DISTINCT login_date) as days_active
-                FROM user_sessions
-                WHERE user_id = $1
-            )
-            SELECT
-                us.*,
-                qs.*,
-                gs.*,
-                ss.*
-            FROM user_stats us
-            LEFT JOIN quiz_stats qs ON true
-            LEFT JOIN game_stats gs ON true
-            LEFT JOIN streak_stats ss ON true`,
-            [userId]
-        );
+        // Basic User Info
+        const user = await User.findById(userId);
+        const userProgress = await UserProgress.findOne({ userId });
 
-        if (statsQuery.rows.length === 0) {
-            return res.status(404).json({
-                success: false,
-                error: 'User not found'
-            });
-        }
+        // Badge Count
+        const badgesCount = await UserBadge.countDocuments({ userId });
 
-        const stats = statsQuery.rows[0];
+        // Quiz Stats via Aggregation
+        const quizStats = await QuizAttempt.aggregate([
+            { $match: { userId: user._id } },
+            {
+                $group: {
+                    _id: null,
+                    total_attempts: { $sum: 1 },
+                    average_score: { $avg: '$score' },
+                    best_score: { $max: '$score' }
+                }
+            }
+        ]);
+        const qStats = quizStats[0] || {};
 
-        // Get progress by category
-        const categoryStatsQuery = await query(
-            `SELECT
-                'easy' as difficulty,
-                COUNT(CASE WHEN q.difficulty = 'easy' THEN 1 END) as quizzes_taken,
-                AVG(CASE WHEN q.difficulty = 'easy' THEN qa.score END) as average_score
-            FROM quiz_attempts qa
-            JOIN quizzes q ON qa.quiz_id = q.id
-            WHERE qa.user_id = $1
-            GROUP BY 'easy'
-            UNION ALL
-            SELECT
-                'medium' as difficulty,
-                COUNT(CASE WHEN q.difficulty = 'medium' THEN 1 END) as quizzes_taken,
-                AVG(CASE WHEN q.difficulty = 'medium' THEN qa.score END) as average_score
-            FROM quiz_attempts qa
-            JOIN quizzes q ON qa.quiz_id = q.id
-            WHERE qa.user_id = $1
-            GROUP BY 'medium'
-            UNION ALL
-            SELECT
-                'hard' as difficulty,
-                COUNT(CASE WHEN q.difficulty = 'hard' THEN 1 END) as quizzes_taken,
-                AVG(CASE WHEN q.difficulty = 'hard' THEN qa.score END) as average_score
-            FROM quiz_attempts qa
-            JOIN quizzes q ON qa.quiz_id = q.id
-            WHERE qa.user_id = $1
-            GROUP BY 'hard'`,
-            [userId]
-        );
+        // Game Stats via Aggregation
+        const gameStats = await UserGameProgress.aggregate([
+            { $match: { userId: user._id } },
+            {
+                $group: {
+                    _id: null,
+                    games_played: { $sum: 1 },
+                    total_high_score: { $sum: '$highScore' },
+                    average_score: { $avg: '$highScore' },
+                    best_game_score: { $max: '$highScore' }
+                }
+            }
+        ]);
+        const gStats = gameStats[0] || {};
 
-        const categoryStats = categoryStatsQuery.rows;
+        // Session Stats
+        const sessionStats = await UserSession.aggregate([
+            { $match: { userId: user._id } },
+            {
+                $group: {
+                    _id: null,
+                    total_sessions: { $sum: 1 },
+                    last_login_date: { $max: '$loginDate' }
+                }
+            }
+        ]);
+        const sStats = sessionStats[0] || {};
+
+        // Category Breakdown
+        const categoryBreakdown = await QuizAttempt.aggregate([
+            { $match: { userId: user._id } },
+            {
+                $lookup: {
+                    from: 'quizzes',
+                    localField: 'quizId',
+                    foreignField: '_id',
+                    as: 'quiz'
+                }
+            },
+            { $unwind: '$quiz' },
+            {
+                $group: {
+                    _id: '$quiz.difficulty',
+                    quizzes_taken: { $sum: 1 },
+                    average_score: { $avg: '$score' }
+                }
+            }
+        ]);
+
+        const formattedCategories = categoryBreakdown.map(cat => ({
+            difficulty: cat._id,
+            quizzes_taken: cat.quizzes_taken,
+            average_score: Math.round(cat.average_score)
+        }));
 
         res.json({
             success: true,
             data: {
                 user_stats: {
-                    username: stats.username,
-                    level: stats.level,
-                    xp: stats.xp,
-                    total_score: stats.total_score,
-                    quizzes_completed: stats.quizzes_completed,
-                    games_completed: stats.games_completed,
-                    badges_count: stats.badges_count,
-                    current_streak: stats.current_streak,
-                    longest_streak: stats.longest_streak,
-                    last_active: stats.last_active
+                    username: user.username,
+                    level: user.level,
+                    xp: user.xp,
+                    total_score: userProgress ? userProgress.totalScore : 0,
+                    quizzes_completed: userProgress ? userProgress.quizzesCompleted : 0,
+                    games_completed: userProgress ? userProgress.gamesCompleted : 0,
+                    badges_count: badgesCount,
+                    current_streak: userProgress ? userProgress.currentStreak : 0,
+                    longest_streak: userProgress ? userProgress.longestStreak : 0,
+                    last_active: user.lastLoginAt
                 },
                 quiz_performance: {
-                    total_attempts: parseInt(stats.total_attempts) || 0,
-                    average_score: parseFloat(stats.average_score) || 0,
-                    best_score: parseInt(stats.best_score) || 0,
-                    average_completion_time: parseFloat(stats.average_completion_time) || 0
+                    total_attempts: qStats.total_attempts || 0,
+                    average_score: Math.round(qStats.average_score || 0),
+                    best_score: qStats.best_score || 0,
+                    average_completion_time: 0
                 },
                 game_performance: {
-                    games_played: parseInt(stats.games_played) || 0,
-                    total_high_score: parseInt(stats.total_high_score) || 0,
-                    average_score: parseFloat(stats.average_score) || 0,
-                    best_game_score: parseInt(stats.best_game_score) || 0
+                    games_played: gStats.games_played || 0,
+                    total_high_score: gStats.total_high_score || 0,
+                    average_score: Math.round(gStats.average_score || 0),
+                    best_game_score: gStats.best_game_score || 0
                 },
                 engagement: {
-                    total_sessions: parseInt(stats.total_sessions) || 0,
-                    days_active: parseInt(stats.days_active) || 0,
-                    last_login_date: stats.last_login_date
+                    total_sessions: sStats.total_sessions || 0,
+                    days_active: 0,
+                    last_login_date: sStats.last_login_date
                 },
-                category_breakdown: categoryStats
+                category_breakdown: formattedCategories
             }
         });
 

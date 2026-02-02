@@ -1,0 +1,272 @@
+[
+    {
+        "title": "Cybersecurity Essentials",
+        "description": "Test your knowledge on the fundamental concepts of digital security, including password hygiene, phishing, and basic malware types.",
+        "difficulty": "easy",
+        "estimatedTime": 10,
+        "category": "General",
+        "tags": ["basics", "security", "awareness"],
+        "questions": [
+            {
+                "questionText": "What does a firewall do?",
+                "options": ["Burns physical files", "Monitors and controls network traffic", "Increases internet speed", "Cools down the server"],
+                "correctAnswer": 1,
+                "explanation": "A firewall acts as a barrier between a trusted internal network and untrusted external networks, monitoring traffic based on security rules.",
+                "difficulty": "easy",
+                "category": "Network Security"
+            },
+            {
+                "questionText": "Which of the following is a strong password?",
+                "options": ["password123", "admin", "P@ssw0rd!", "Tr0ub4dor&3"],
+                "correctAnswer": 3,
+                "explanation": "A strong password (like Tr0ub4dor&3) is long, random, and includes specific characters, numbers, and mixed case letters. 'P@ssw0rd!' is a common pattern and not secure.",
+                "difficulty": "easy",
+                "category": "General"
+            },
+            {
+                "questionText": "What is Phishing?",
+                "options": ["Catching fish online", "A fraudulent attempt to obtain sensitive information", "Updating software", "Testing network speed"],
+                "correctAnswer": 1,
+                "explanation": "Phishing is a social engineering attack often used to steal user data, including login credentials and credit card numbers.",
+                "difficulty": "easy",
+                "category": "Social Engineering"
+            },
+            {
+                "questionText": "What does 'https' indicate in a URL?",
+                "options": ["Hyper Text Transfer Protocol Secure", "High Transfer Speed", "Hyper Text Transfer Protocol Standard", "Home Tool Page System"],
+                "correctAnswer": 0,
+                "explanation": "HTTPS stands for 'Hyper Text Transfer Protocol Secure', indicating that communication between your browser and the website is encrypted.",
+                "difficulty": "easy",
+                "category": "Encryption"
+            },
+            {
+                "questionText": "Which is NOT a type of malware?",
+                "options": ["Virus", "Trojan", "Python", "Ransomware"],
+                "correctAnswer": 2,
+                "explanation": "Python is a programming language. Viruses, Trojans, and Ransomware are malicious software types.",
+                "difficulty": "easy",
+                "category": "Malware"
+            },
+            {
+                "questionText": "What is the primary function of an Antivirus?",
+                "options": ["To speed up the computer", "To detect and remove malicious software", "To encrypt files", "To browse the web anonymously"],
+                "correctAnswer": 1,
+                "explanation": "Antivirus software is designed to detect, prevent, and remove malware from your computer.",
+                "difficulty": "easy",
+                "category": "Endpoint Security"
+            },
+            {
+                "questionText": "What is 2FA?",
+                "options": ["2 Fast Authentications", "Two-Factor Authentication", "To Find Access", "Double Firewall Access"],
+                "correctAnswer": 1,
+                "explanation": "Two-Factor Authentication (2FA) adds a second layer of security to your account alongside your password.",
+                "difficulty": "easy",
+                "category": "IAM"
+            },
+             {
+                "questionText": "Social Engineering relies primarily on:",
+                "options": ["Technical vulnerabilities", "Human psychology and manipulation", "Brute force attacks", "Network sniffing"],
+                "correctAnswer": 1,
+                "explanation": "Social engineering manipulates people into performing actions or divulging confidential information.",
+                "difficulty": "easy",
+                "category": "Social Engineering"
+            },
+            {
+                "questionText": "What should you do if you find a USB drive in the parking lot?",
+                "options": ["Plug it in to see who owns it", "Format it and keep it", "Turn it in to IT security", "Throw it in the trash"],
+                "correctAnswer": 2,
+                "explanation": "Pluging in unknown USB drives is a common way to infect networks. Always hand them to security personnel.",
+                "difficulty": "easy",
+                "category": "General"
+            },
+            {
+                "questionText": "Ransomware typically does what?",
+                "options": ["Steals passwords", "Encrypts files and demands payment", "Mines cryptocurrency", "Deletes the OS"],
+                "correctAnswer": 1,
+                "explanation": "Ransomware encrypts a victim's files, rendering them inaccessible, and demands a ransom payment to restore access.",
+                "difficulty": "easy",
+                "category": "Malware"
+            }
+        ]
+    },
+    {
+        "title": "Network Defense Challenge",
+        "description": "Evaluate your understanding of network protocols, defense mechanisms, and common attack vectors.",
+        "difficulty": "medium",
+        "estimatedTime": 15,
+        "category": "Network Security",
+        "tags": ["network", "protocols", "intermediate"],
+        "questions": [
+            {
+                "questionText": "What port does HTTPS use by default?",
+                "options": ["80", "21", "443", "8080"],
+                "correctAnswer": 2,
+                "explanation": "HTTPS traffic uses TCP port 443 by default.",
+                "difficulty": "medium",
+                "category": "Network Security"
+            },
+            {
+                "questionText": "Which attack involves overwhelming a target with traffic?",
+                "options": ["SQL Injection", "DDoS", "XSS", "MITM"],
+                "correctAnswer": 1,
+                "explanation": "A Distributed Denial-of-Service (DDoS) attack disrupts normal traffic of a targeted server by overwhelming it with a flood of Internet traffic.",
+                "difficulty": "medium",
+                "category": "Network Security"
+            },
+            {
+                "questionText": "What does a VPN provide?",
+                "options": ["Faster internet", "An encrypted tunnel for data", "Malware protection", "Automatic updates"],
+                "correctAnswer": 1,
+                "explanation": "A Virtual Private Network (VPN) creates an encrypted tunnel for your data, protecting your online identity by hiding your IP address.",
+                "difficulty": "medium",
+                "category": "Network Security"
+            },
+            {
+                "questionText": "What is 'Salt' in cryptography?",
+                "options": ["A random data added to a password before hashing", "A key used for decryption", "A type of firewall", "A secure seasoning"],
+                "correctAnswer": 0,
+                "explanation": "Salting involves adding random data to a password before hashing it to protect against dictionary and rainbow table attacks.",
+                "difficulty": "medium",
+                "category": "Cryptography"
+            },
+            {
+                "questionText": "Which is a 'Layer 7' attack?",
+                "options": ["SYN Flood", "HTTP Flood", "Ping of Death", "Smurf Attack"],
+                "correctAnswer": 1,
+                "explanation": "An HTTP Flood targets the Application Layer (Layer 7) of the OSI model, mimicking human interaction to exhaust server resources.",
+                "difficulty": "medium",
+                "category": "Network Security"
+            },
+            {
+                "questionText": "What is a 'Zero-Day' vulnerability?",
+                "options": ["A virus that deletes itself in 0 days", "A flaw known to vendors but not fixed", "A vulnerability unknown to the software vendor", "A bug in version 0.0"],
+                "correctAnswer": 2,
+                "explanation": "A Zero-Day vulnerability is a software security flaw that is known to the software vendor but doesn't have a patch in place to fix the flaw.",
+                "difficulty": "medium",
+                "category": "General"
+            },
+            {
+                 "questionText": "What does SQL Injection target?",
+                 "options": ["The Network Layer", "The Database", "The Browser", "The Operating System"],
+                 "correctAnswer": 1,
+                 "explanation": "SQL Injection (SQLi) is a code injection technique that attacks data-driven applications to interfere with database queries.",
+                 "difficulty": "medium",
+                 "category": "Web Security"
+            },
+            {
+                "questionText": "What is the purpose of a DMZ in a network?",
+                "options": ["To store sensitive data", "To expose public services while verifying internal LAN", "To block all traffic", "To speed up routing"],
+                "correctAnswer": 1,
+                "explanation": "A DMZ (Demilitarized Zone) is a physical or logical subnetwork that contains and exposes an organization's external-facing services to an untrusted network.",
+                "difficulty": "medium",
+                "category": "Network Security"
+            },
+            {
+                "questionText": "Which protocol is essentially insecure Telnet?",
+                "options": ["SSH", "FTP", "RDP", "Telnet ITSELF"],
+                "correctAnswer": 3,
+                "explanation": "Telnet communicates in plain text, making it vulnerable to interception. SSH is the secure alternative.",
+                "difficulty": "medium",
+                "category": "Network Security"
+            },
+            {
+                "questionText": "What is a 'Honey Pot'?",
+                "options": ["A sweet reward for hackers", "A decoy system to detect external attacks", "A password manager", "An encryption algorithm"],
+                "correctAnswer": 1,
+                "explanation": "A Honeypot is a decoy system or network set up to attract potential attackers and study their methods.",
+                "difficulty": "medium",
+                "category": "Security Operations"
+            }
+        ]
+    },
+    {
+        "title": "Advanced Threat Analysis",
+        "description": "Deep dive into encryption standards, advanced exploits, and security architecture.",
+        "difficulty": "hard",
+        "estimatedTime": 20,
+        "category": "Advanced Security",
+        "tags": ["advanced", "crypto", "exploits"],
+        "questions": [
+            {
+                "questionText": "Which algorithm is a symmetric cipher?",
+                "options": ["RSA", "ECC", "AES", "Diffie-Hellman"],
+                "correctAnswer": 2,
+                "explanation": "AES (Advanced Encryption Standard) is a symmetric encryption algorithm, meaning the same key is used for encryption and decryption.",
+                "difficulty": "hard",
+                "category": "Cryptography"
+            },
+            {
+                "questionText": "What is Cross-Site Request Forgery (CSRF)?",
+                "options": ["Injecting scripts into trusted websites", "Tricking a user into executing unwanted actions", "Stealing database credentials", "Overloading a server"],
+                "correctAnswer": 1,
+                "explanation": "CSRF forces an end user to execute unwanted actions on a web application in which they're currently authenticated.",
+                "difficulty": "hard",
+                "category": "Web Security"
+            },
+            {
+                "questionText": "To ensure Non-Repudiation, which key is used to sign a message?",
+                "options": ["Sender's Private Key", "Sender's Public Key", "Receiver's Private Key", "Receiver's Public Key"],
+                "correctAnswer": 0,
+                "explanation": "Signing with the Sender's Private Key proves the origin of the message because only the sender possesses that key.",
+                "difficulty": "hard",
+                "category": "Cryptography"
+            },
+            {
+                "questionText": "What is a 'Rootkit'?",
+                "options": ["A kit for rooting Android phones", "Malware that hides its presence and maintains privileged access", "A tool for fixing root directories", "A certificate authority"],
+                "correctAnswer": 1,
+                "explanation": "A Rootkit is a collection of computer software, typically malicious, designed to enable access to a computer or an area of its software that is not otherwise allowed and often masks its existence.",
+                "difficulty": "hard",
+                "category": "Malware"
+            },
+            {
+                "questionText": "Which type of buffer overflow attack overwrites the return address?",
+                "options": ["Heap Overflow", "Stack Overflow", "Integer Overflow", "Format String Bug"],
+                "correctAnswer": 1,
+                "explanation": "A Stack Overflow can occur when a program writes more data to the stack than is allocated, potentially overwriting the return pointer to execute arbitrary code.",
+                "difficulty": "hard",
+                "category": "Software Security"
+            },
+            {
+                 "questionText": "What does the 'A' in the CIA Triad stand for?",
+                 "options": ["Authorization", "Authentication", "Availability", "Accounting"],
+                 "correctAnswer": 2,
+                 "explanation": "The CIA Triad stands for Confidentiality, Integrity, and Availability.",
+                 "difficulty": "hard",
+                 "category": "Security Fundamentals"
+            },
+            {
+                "questionText": "What is the main defense against ARP Spoofing?",
+                "options": ["Dynamic ARP Inspection (DAI)", "Turning off ARP", "Using a Firewall", "Using HTTPS"],
+                "correctAnswer": 0,
+                "explanation": "Dynamic ARP Inspection (DAI) is a security feature that validates ARP packets in a network.",
+                "difficulty": "hard",
+                "category": "Network Security"
+            },
+            {
+                "questionText": "In a Kerberos authentication, what is the TGT?",
+                "options": ["The Game Theory", "Ticket Granting Ticket", "Time Granting Token", "Trusted Group Ticket"],
+                "correctAnswer": 1,
+                "explanation": "TGT stands for Ticket Granting Ticket, used by the Key Distribution Center (KDC) to authenticate users.",
+                "difficulty": "hard",
+                "category": "IAM"
+            },
+            {
+                "questionText": "Which attack exploits the 'renegotiation' feature in SSL/TLS?",
+                "options": ["POODLE", "Heartbleed", "THC-SSL-DOS", "BEAST"],
+                "correctAnswer": 2,
+                "explanation": "THC-SSL-DOS exploits the SSL/TLS/handshake renegotiation procedure to overload the server.",
+                "difficulty": "hard",
+                "category": "Network Security"
+            },
+             {
+                "questionText": "What is the length of an SHA-256 hash?",
+                "options": ["128 bits", "256 bits", "512 bits", "1024 bits"],
+                "correctAnswer": 1,
+                "explanation": "SHA-256 produces a 256-bit (32-byte) hash value.",
+                "difficulty": "hard",
+                "category": "Cryptography"
+            }
+        ]
+    }
+]

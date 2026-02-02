@@ -249,39 +249,37 @@ router.post('/:id/submit', authenticateToken, async (req, res) => {
 
         const score = Math.round((correctAnswers / quiz.questions.length) * 100);
 
-        // Update Attempt
-        attempt.score = score;
-        attempt.completedAt = new Date();
-        attempt.totalQuestions = quiz.questions.length;
-        attempt.correctAnswers = correctAnswers;
-        attempt.status = 'completed'; // Explicitly set status to trigger hooks properly
-        
-        // Save (triggers hooks for Badge/UserProgress updates!)
-        await attempt.save();
-
-        // Check stats manually or trust hooks?
-        // Hooks in QuizAttempt.js do NOT update User.xp, only UserProgress.
-        // So we MUST update User XP here.
-
-        const User = mongoose.model('User');
-        const user = await User.findById(userId);
-        
         // XP Calculation
         // 1. Difficulty Multiplier
         let difficultyMultiplier = 1;
         if (quiz.difficulty === 'medium') difficultyMultiplier = 1.5;
         if (quiz.difficulty === 'hard') difficultyMultiplier = 2;
 
-        // 2. Time Bonus (if finished in < 50% of estimated time)
-        // quiz.estimatedTime is in minutes. completion_time is in seconds.
+        // 2. Time Bonus
         const timeLimitSeconds = quiz.estimatedTime * 60;
         let timeBonus = 1;
         if (completion_time > 0 && completion_time < (timeLimitSeconds / 2)) {
-            timeBonus = 1.2; // 20% bonus
+            timeBonus = 1.2;
         }
 
         // Formula: Score * Difficulty * TimeBonus
         const xpGained = Math.round(score * difficultyMultiplier * timeBonus);
+
+        // Update Attempt
+        attempt.score = score;
+        attempt.completedAt = new Date();
+        attempt.totalQuestions = quiz.questions.length;
+        attempt.correctAnswers = correctAnswers;
+        attempt.status = 'completed'; 
+        attempt.xpEarned = xpGained;
+        
+        // Save (triggers hooks for Badge/UserProgress updates!)
+        await attempt.save();
+
+        // Update User
+        const User = mongoose.model('User');
+        const user = await User.findById(userId);
+        
         const { levelUp, newLevel } = await user.addXP(xpGained);
 
 

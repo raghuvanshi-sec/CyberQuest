@@ -50,6 +50,23 @@
             background-clip: text;
         }
 
+        .nav-links {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #b4bae0;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #00ff88;
+        }
+
         .user-info {
             display: flex;
             align-items: center;
@@ -77,10 +94,34 @@
             transform: translateY(-2px);
         }
 
-        /* Profile Dropdown styles moved to /css/profile-dropdown.css */
-        
         /* Quiz Selection */
         #quiz-selection {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .quiz-section {
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .quiz-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: 20px;
@@ -408,6 +449,10 @@
             }
 
             #quiz-selection {
+                gap: 20px;
+            }
+
+            .quiz-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -429,8 +474,20 @@
     <div class="container">
         <div class="header">
             <div class="logo">
-                <h1>🛡️ CyberQuest</h1>
+                <a href="index.html" style="text-decoration: none;">
+                    <h1>🛡️ CyberQuest</h1>
+                </a>
             </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="ranks.html">Progress</a>
+                <a href="quiz.html" class="active">Quizzes</a>
+                <a href="games.html">Games</a>
+                <a href="badges.html">Badges</a>
+                <a href="leaderboard.html">Leaderboard</a>
+            </div>
+
             <div class="user-info">
                 <span id="user-name">Welcome!</span>
                 
@@ -467,8 +524,7 @@
                     </div>
                 </div>
                 
-                <button class="btn-logout" onclick="window.location.href='dashboard.html'" style="background: rgba(0, 255, 136, 0.2); border-color: #00ff88; color: #00ff88; margin-right: 8px;">📊 Dashboard</button>
-                <button class="btn-logout" onclick="quizLogout()">Logout</button>
+
             </div>
         </div>
 
@@ -602,38 +658,72 @@
                 return;
             }
 
+            // Categorize quizzes
+            const tiers = {
+                easy: { title: "🌱 Rookie Challenges (Beginner)", class: "difficulty-easy", items: [] },
+                medium: { title: "🛡️ Elite Operations (Intermediate)", class: "difficulty-medium", items: [] },
+                hard: { title: "💀 Legend Trials (Advanced)", class: "difficulty-hard", items: [] }
+            };
+
+             // Map old level names to difficulty if needed
+             const levelMap = {
+                'rookie': 'easy', 'veteran': 'easy',
+                'elite': 'medium', 'pro': 'medium',
+                'master': 'hard', 'legendary': 'hard'
+            };
+
             quizzes.forEach(quiz => {
-                const card = document.createElement('div');
-                card.className = 'quiz-card';
-                card.onclick = () => startQuiz(quiz);
+                let diff = quiz.difficulty || levelMap[quiz.level] || 'medium';
+                if (!tiers[diff]) diff = 'medium';
+                tiers[diff].items.push(quiz);
+            });
 
-                // Map level to difficulty for display
-                const levelMap = {
-                    'rookie': 'easy',
-                    'veteran': 'easy',
-                    'elite': 'medium',
-                    'pro': 'medium',
-                    'master': 'hard',
-                    'legendary': 'hard'
-                };
-                const difficulty = quiz.difficulty || levelMap[quiz.level] || 'medium';
-                const difficultyClass = `difficulty-${difficulty}`;
-                
-                card.innerHTML = `
-                    <span class="quiz-difficulty ${difficultyClass}">${(quiz.level || difficulty).toUpperCase()}</span>
-                    <h3>${quiz.title}</h3>
-                    <p>${quiz.description || 'Test your cybersecurity knowledge!'}</p>
-                    <div class="quiz-meta">
-                        <span>📝 ${quiz.totalQuestions || quiz.questions?.length || 0} Questions</span>
-                        <span>⏱️ ${Math.round((quiz.timeLimit || 300) / 60)} min</span>
-                    </div>
-                `;
+            // Render Sections
+            Object.keys(tiers).forEach(key => {
+                const tier = tiers[key];
+                if (tier.items.length === 0) return;
 
-                container.appendChild(card);
+                // Section Container
+                const section = document.createElement('div');
+                section.className = 'quiz-section';
+
+                // Title
+                const title = document.createElement('h3');
+                title.className = 'section-title';
+                title.textContent = tier.title;
+                if (key === 'easy') title.style.color = '#00ff88';
+                if (key === 'medium') title.style.color = '#ffaa00';
+                if (key === 'hard') title.style.color = '#ff00aa';
+                section.appendChild(title);
+
+                // Grid
+                const grid = document.createElement('div');
+                grid.className = 'quiz-grid';
+
+                tier.items.forEach(quiz => {
+                    const card = document.createElement('div');
+                    card.className = 'quiz-card';
+                    card.onclick = () => startQuiz(quiz);
+
+                    const difficultyClass = `difficulty-${key}`;
+                    
+                    card.innerHTML = `
+                        <span class="quiz-difficulty ${difficultyClass}">${key.toUpperCase()}</span>
+                        <h3>${quiz.title}</h3>
+                        <p>${quiz.description || 'Test your cybersecurity knowledge!'}</p>
+                        <div class="quiz-meta">
+                            <span>📝 ${quiz.totalQuestions || quiz.questions?.length || 0} Questions</span>
+                            <span>⏱️ ${Math.round((quiz.timeLimit || (quiz.estimatedTime * 60) || 300) / 60)} min</span>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+
+                section.appendChild(grid);
+                container.appendChild(section);
             });
         }
 
-        // Start quiz
         // Start quiz
         async function startQuiz(quiz) {
             try {
@@ -773,7 +863,6 @@
         }
 
         // Finish quiz
-        // Finish quiz
         async function finishQuiz() {
             if (timerInterval) {
                 clearInterval(timerInterval);
@@ -845,15 +934,13 @@
         // Restart quiz
         function restartQuiz() {
             document.getElementById('results-container').style.display = 'none';
-            document.getElementById('quiz-selection').style.display = 'grid';
+            document.getElementById('quiz-selection').style.display = 'flex'; // Changed from grid to flex
             currentQuiz = null;
         }
 
         // Initialize
         window.addEventListener('DOMContentLoaded', loadQuizzes);
     </script>
-
-
 
     <!-- Theme & Dropdown Scripts -->
     <script src="/js/theme.js"></script>

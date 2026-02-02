@@ -22,6 +22,10 @@ const quizAttemptSchema = new mongoose.Schema({
         min: [0, 'Score cannot be negative'],
         max: [100, 'Score cannot exceed 100']
     },
+    xpEarned: {
+        type: Number,
+        default: 0
+    },
     totalQuestions: {
         type: Number,
         required: [true, 'Total questions is required'],
@@ -412,6 +416,10 @@ quizAttemptSchema.post('save', async function(doc) {
             const UserProgress = mongoose.model('UserProgress');
             const Badge = mongoose.model('Badge');
 
+            // Fetch quiz to get difficulty
+            const quiz = await Quiz.findById(doc.quizId);
+            if (!quiz) return;
+
             // Update quiz stats
             await Quiz.findByIdAndUpdate(
                 doc.quizId,
@@ -436,14 +444,15 @@ quizAttemptSchema.post('save', async function(doc) {
                 },
                 { upsert: true, new: true }
             ).then(progress => {
-                progress.updateQuizCompletion(doc.score, doc.totalQuestions);
+                progress.updateQuizCompletion(doc.score, doc.totalQuestions, quiz.difficulty || 'medium', doc.xpEarned || 0);
             });
 
             // Check for badge awards
             await Badge.checkAndAwardBadges(doc.userId, 'quiz_complete', {
                 score: doc.score,
                 totalQuestions: doc.totalQuestions,
-                completionTime: doc.completionTime
+                completionTime: doc.completionTime,
+                difficulty: quiz.difficulty
             });
         } catch (error) {
             // Don't throw error in post-save middleware

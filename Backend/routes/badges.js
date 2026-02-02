@@ -11,8 +11,10 @@ const router = express.Router();
 router.get('/', authenticateToken, async (req, res) => {
     try {
         const userId = req.user.id;
+        console.log('Fetching badges for user:', userId);
 
         // Get all badges
+
         const allBadges = await Badge.find({ isActive: true }).sort({ category: 1, requirementValue: 1 });
 
         // Get user's earned badges

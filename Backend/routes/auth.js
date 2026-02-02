@@ -436,6 +436,16 @@ router.get('/me', authenticateToken, async (req, res) => {
         // Get recent badges
         const recentBadges = await UserBadge.findRecentByUser(req.user.id, 30, 5);
 
+        // Calculate global rank
+        const higherRankedUsers = await User.countDocuments({
+            $or: [
+                { level: { $gt: req.user.level } },
+                { level: req.user.level, xp: { $gt: req.user.xp } }
+            ]
+        });
+        const globalRank = higherRankedUsers + 1;
+        const rankInfo = req.user.getRankInfo(globalRank);
+
         res.json({
             success: true,
             data: {
@@ -448,6 +458,7 @@ router.get('/me', authenticateToken, async (req, res) => {
                     avatar_url: req.user.avatarUrl,
                     is_admin: req.user.isAdmin,
                     created_at: req.user.createdAt,
+                    rank: rankInfo,
                     progress: req.userProgress
                 },
                 badges: {

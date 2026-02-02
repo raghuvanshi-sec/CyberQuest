@@ -22,18 +22,22 @@ router.get('/global', optionalAuth, async (req, res) => {
             .select('username level xp avatarUrl createdAt');
 
         // Format response
-        const leaderboard = users.map((user, index) => ({
-            rank: offset + index + 1,
-            user: {
-                id: user._id,
-                username: user.username,
-                level: user.level,
-                xp: user.xp,
-                avatar_url: user.avatarUrl,
-                created_at: user.createdAt
-            },
-            is_current_user: userId ? user._id.toString() === userId.toString() : false
-        }));
+        const leaderboard = users.map((user, index) => {
+            const currentGlobalRank = offset + index + 1;
+            return {
+                rank: currentGlobalRank,
+                user: {
+                    id: user._id,
+                    username: user.username,
+                    level: user.level,
+                    xp: user.xp,
+                    avatar_url: user.avatarUrl,
+                    created_at: user.createdAt,
+                    rank_info: user.getRankInfo(currentGlobalRank) // Pass global rank for Legendary sub-tiers
+                },
+                is_current_user: userId ? user._id.toString() === userId.toString() : false
+            };
+        });
 
         let userRank = null;
         if (userId) {

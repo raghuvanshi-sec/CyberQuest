@@ -1,0 +1,3083 @@
+[
+  {
+    "title": "Port Mastery (Easy)",
+    "description": "Easy level questions about Port Mastery.",
+    "difficulty": "easy",
+    "estimatedTime": 5,
+    "category": "General",
+    "tags": [
+      "network",
+      "easy"
+    ],
+    "questions": [
+      {
+        "questionText": "What is the default port for FTP Data?",
+        "options": [
+          "636",
+          "22",
+          "20",
+          "3306"
+        ],
+        "correctAnswer": 2,
+        "explanation": "FTP Data typically operates on port 20. File Transfer Protocol (Data Transfer)",
+        "difficulty": "easy",
+        "category": "Network Ports"
+      },
+      {
+        "questionText": "What is the default port for FTP Control?",
+        "options": [
+          "21",
+          "27015",
+          "445",
+          "88"
+        ],
+        "correctAnswer": 0,
+        "explanation": "FTP Control typically operates on port 21. File Transfer Protocol (Command Control)",
+        "difficulty": "easy",
+        "category": "Network Ports"
+      },
+      {
+        "questionText": "What is the default port for SSH?",
+        "options": [
+          "22",
+          "20",
+          "995",
+          "514"
+        ],
+        "correctAnswer": 0,
+        "explanation": "SSH typically operates on port 22. Secure Shell (Remote Login)",
+        "difficulty": "easy",
+        "category": "Network Ports"
+      },
+      {
+        "questionText": "What is the default port for Telnet?",
+        "options": [
+          "123",
+          "1433",
+          "23",
+          "5900"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Telnet typically operates on port 23. Unencrypted text communications",
+        "difficulty": "easy",
+        "category": "Network Ports"
+      },
+      {
+        "questionText": "What is the default port for SMTP?",
+        "options": [
+          "3389",
+          "5060",
+          "110",
+          "25"
+        ],
+        "correctAnswer": 3,
+        "explanation": "SMTP typically operates on port 25. Simple Mail Transfer Protocol (Email Routing)",
+        "difficulty": "easy",
+        "category": "Network Ports"
+      },
+      {
+        "questionText": "What is the default port for DNS?",
+        "options": [
+          "53",
+          "5900",
+          "514",
+          "5432"
+        ],
+        "correctAnswer": 0,
+        "explanation": "DNS typically operates on port 53. Domain Name System",
+        "difficulty": "easy",
+        "category": "Network Ports"
+      },
+      {
+        "questionText": "What is the default port for HTTP?",
+        "options": [
+          "27015",
+          "80",
+          "88",
+          "5432"
+        ],
+        "correctAnswer": 1,
+        "explanation": "HTTP typically operates on port 80. Hypertext Transfer Protocol (Web)",
+        "difficulty": "easy",
+        "category": "Network Ports"
+      },
+      {
+        "questionText": "What is the default port for POP3?",
+        "options": [
+          "20",
+          "443",
+          "110",
+          "69"
+        ],
+        "correctAnswer": 2,
+        "explanation": "POP3 typically operates on port 110. Post Office Protocol v3 (Email Retrieval)",
+        "difficulty": "easy",
+        "category": "Network Ports"
+      },
+      {
+        "questionText": "What is the default port for IMAP?",
+        "options": [
+          "143",
+          "443",
+          "5060",
+          "25565"
+        ],
+        "correctAnswer": 0,
+        "explanation": "IMAP typically operates on port 143. Internet Message Access Protocol",
+        "difficulty": "easy",
+        "category": "Network Ports"
+      },
+      {
+        "questionText": "What is the default port for HTTPS?",
+        "options": [
+          "995",
+          "23",
+          "2049",
+          "443"
+        ],
+        "correctAnswer": 3,
+        "explanation": "HTTPS typically operates on port 443. HTTP Secure (Encrypted Web)",
+        "difficulty": "easy",
+        "category": "Network Ports"
+      }
+    ]
+  },
+  {
+    "title": "Port Mastery (Medium)",
+    "description": "Medium level questions about Port Mastery.",
+    "difficulty": "medium",
+    "estimatedTime": 5,
+    "category": "General",
+    "tags": [
+      "network",
+      "medium"
+    ],
+    "questions": [
+      {
+        "questionText": "What is the default port for SMB?",
+        "options": [
+          "993",
+          "1521",
+          "445",
+          "5432"
+        ],
+        "correctAnswer": 2,
+        "explanation": "SMB typically operates on port 445. Server Message Block",
+        "difficulty": "medium",
+        "category": "Network Ports"
+      },
+      {
+        "questionText": "What is the default port for NTP?",
+        "options": [
+          "161",
+          "23",
+          "123",
+          "5060"
+        ],
+        "correctAnswer": 2,
+        "explanation": "NTP typically operates on port 123. Network Time Protocol",
+        "difficulty": "medium",
+        "category": "Network Ports"
+      },
+      {
+        "questionText": "What is the default port for SNMP?",
+        "options": [
+          "23",
+          "110",
+          "143",
+          "161"
+        ],
+        "correctAnswer": 3,
+        "explanation": "SNMP typically operates on port 161. Simple Network Management Protocol",
+        "difficulty": "medium",
+        "category": "Network Ports"
+      },
+      {
+        "questionText": "What is the default port for TFTP?",
+        "options": [
+          "25565",
+          "1723",
+          "514",
+          "69"
+        ],
+        "correctAnswer": 3,
+        "explanation": "TFTP typically operates on port 69. Trivial File Transfer Protocol",
+        "difficulty": "medium",
+        "category": "Network Ports"
+      },
+      {
+        "questionText": "What is the default port for Syslog?",
+        "options": [
+          "993",
+          "636",
+          "3389",
+          "514"
+        ],
+        "correctAnswer": 3,
+        "explanation": "Syslog typically operates on port 514. System Logging Protocol",
+        "difficulty": "medium",
+        "category": "Network Ports"
+      },
+      {
+        "questionText": "What is the default port for IMAPS?",
+        "options": [
+          "80",
+          "53",
+          "993",
+          "20"
+        ],
+        "correctAnswer": 2,
+        "explanation": "IMAPS typically operates on port 993. IMAP over SSL/TLS",
+        "difficulty": "medium",
+        "category": "Network Ports"
+      },
+      {
+        "questionText": "What is the default port for POP3S?",
+        "options": [
+          "3389",
+          "995",
+          "5432",
+          "9100"
+        ],
+        "correctAnswer": 1,
+        "explanation": "POP3S typically operates on port 995. POP3 over SSL/TLS",
+        "difficulty": "medium",
+        "category": "Network Ports"
+      },
+      {
+        "questionText": "What is the default port for Kerberos?",
+        "options": [
+          "69",
+          "27017",
+          "88",
+          "445"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Kerberos typically operates on port 88. Kerberos Authentication",
+        "difficulty": "medium",
+        "category": "Network Ports"
+      },
+      {
+        "questionText": "What is the default port for LDAP?",
+        "options": [
+          "636",
+          "123",
+          "389",
+          "9100"
+        ],
+        "correctAnswer": 2,
+        "explanation": "LDAP typically operates on port 389. Lightweight Directory Access Protocol",
+        "difficulty": "medium",
+        "category": "Network Ports"
+      },
+      {
+        "questionText": "What is the default port for LDAPS?",
+        "options": [
+          "636",
+          "25565",
+          "993",
+          "20"
+        ],
+        "correctAnswer": 0,
+        "explanation": "LDAPS typically operates on port 636. LDAP over SSL",
+        "difficulty": "medium",
+        "category": "Network Ports"
+      }
+    ]
+  },
+  {
+    "title": "Port Mastery (Hard)",
+    "description": "Hard level questions about Port Mastery.",
+    "difficulty": "hard",
+    "estimatedTime": 5,
+    "category": "General",
+    "tags": [
+      "network",
+      "hard"
+    ],
+    "questions": [
+      {
+        "questionText": "What is the default port for RDP?",
+        "options": [
+          "25",
+          "23",
+          "514",
+          "3389"
+        ],
+        "correctAnswer": 3,
+        "explanation": "RDP typically operates on port 3389. Remote Desktop Protocol",
+        "difficulty": "hard",
+        "category": "Network Ports"
+      },
+      {
+        "questionText": "What is the default port for MySQL?",
+        "options": [
+          "3306",
+          "5060",
+          "143",
+          "88"
+        ],
+        "correctAnswer": 0,
+        "explanation": "MySQL typically operates on port 3306. MySQL Database",
+        "difficulty": "hard",
+        "category": "Network Ports"
+      },
+      {
+        "questionText": "What is the default port for PostgreSQL?",
+        "options": [
+          "1433",
+          "143",
+          "21",
+          "5432"
+        ],
+        "correctAnswer": 3,
+        "explanation": "PostgreSQL typically operates on port 5432. PostgreSQL Database",
+        "difficulty": "hard",
+        "category": "Network Ports"
+      },
+      {
+        "questionText": "What is the default port for MongoDB?",
+        "options": [
+          "21",
+          "443",
+          "80",
+          "27017"
+        ],
+        "correctAnswer": 3,
+        "explanation": "MongoDB typically operates on port 27017. MongoDB Database",
+        "difficulty": "hard",
+        "category": "Network Ports"
+      },
+      {
+        "questionText": "What is the default port for Redis?",
+        "options": [
+          "53",
+          "123",
+          "80",
+          "6379"
+        ],
+        "correctAnswer": 3,
+        "explanation": "Redis typically operates on port 6379. Redis Data Store",
+        "difficulty": "hard",
+        "category": "Network Ports"
+      },
+      {
+        "questionText": "What is the default port for HTTP Alt?",
+        "options": [
+          "8080",
+          "636",
+          "1521",
+          "1194"
+        ],
+        "correctAnswer": 0,
+        "explanation": "HTTP Alt typically operates on port 8080. Common alternative for HTTP",
+        "difficulty": "hard",
+        "category": "Network Ports"
+      },
+      {
+        "questionText": "What is the default port for OpenVPN?",
+        "options": [
+          "123",
+          "1194",
+          "21",
+          "3389"
+        ],
+        "correctAnswer": 1,
+        "explanation": "OpenVPN typically operates on port 1194. OpenVPN Tunneling",
+        "difficulty": "hard",
+        "category": "Network Ports"
+      },
+      {
+        "questionText": "What is the default port for SQL Server?",
+        "options": [
+          "1433",
+          "123",
+          "110",
+          "514"
+        ],
+        "correctAnswer": 0,
+        "explanation": "SQL Server typically operates on port 1433. Microsoft SQL Server",
+        "difficulty": "hard",
+        "category": "Network Ports"
+      },
+      {
+        "questionText": "What is the default port for Oracle?",
+        "options": [
+          "995",
+          "53",
+          "1521",
+          "27017"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Oracle typically operates on port 1521. Oracle Database",
+        "difficulty": "hard",
+        "category": "Network Ports"
+      },
+      {
+        "questionText": "What is the default port for VNC?",
+        "options": [
+          "5900",
+          "110",
+          "5060",
+          "443"
+        ],
+        "correctAnswer": 0,
+        "explanation": "VNC typically operates on port 5900. Virtual Network Computing",
+        "difficulty": "hard",
+        "category": "Network Ports"
+      }
+    ]
+  },
+  {
+    "title": "Port Mastery (Hard)",
+    "description": "Hard level questions about Port Mastery.",
+    "difficulty": "hard",
+    "estimatedTime": 5,
+    "category": "General",
+    "tags": [
+      "network",
+      "hard"
+    ],
+    "questions": [
+      {
+        "questionText": "What is the default port for PPTP?",
+        "options": [
+          "5900",
+          "1723",
+          "8080",
+          "23"
+        ],
+        "correctAnswer": 1,
+        "explanation": "PPTP typically operates on port 1723. Point-to-Point Tunneling Protocol",
+        "difficulty": "hard",
+        "category": "Network Ports"
+      },
+      {
+        "questionText": "What is the default port for SIP?",
+        "options": [
+          "993",
+          "161",
+          "5060",
+          "514"
+        ],
+        "correctAnswer": 2,
+        "explanation": "SIP typically operates on port 5060. Session Initiation Protocol (VoIP)",
+        "difficulty": "hard",
+        "category": "Network Ports"
+      },
+      {
+        "questionText": "What is the default port for NFS?",
+        "options": [
+          "2049",
+          "22",
+          "1194",
+          "110"
+        ],
+        "correctAnswer": 0,
+        "explanation": "NFS typically operates on port 2049. Network File System",
+        "difficulty": "hard",
+        "category": "Network Ports"
+      },
+      {
+        "questionText": "What is the default port for JetDirect?",
+        "options": [
+          "25",
+          "9100",
+          "1433",
+          "3306"
+        ],
+        "correctAnswer": 1,
+        "explanation": "JetDirect typically operates on port 9100. HP JetDirect Printing",
+        "difficulty": "hard",
+        "category": "Network Ports"
+      },
+      {
+        "questionText": "What is the default port for Minecraft?",
+        "options": [
+          "9100",
+          "993",
+          "23",
+          "25565"
+        ],
+        "correctAnswer": 3,
+        "explanation": "Minecraft typically operates on port 25565. Minecraft Server",
+        "difficulty": "hard",
+        "category": "Network Ports"
+      },
+      {
+        "questionText": "What is the default port for Steam?",
+        "options": [
+          "27015",
+          "514",
+          "445",
+          "995"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Steam typically operates on port 27015. Steam Game Server",
+        "difficulty": "hard",
+        "category": "Network Ports"
+      }
+    ]
+  },
+  {
+    "title": "Cyber Lingo (Easy)",
+    "description": "Easy level questions about Cyber Lingo.",
+    "difficulty": "easy",
+    "estimatedTime": 5,
+    "category": "General",
+    "tags": [
+      "acronyms",
+      "easy"
+    ],
+    "questions": [
+      {
+        "questionText": "What does \"CIA\" stand for?",
+        "options": [
+          "Transmission Control Protocol",
+          "Wireless Fidelity",
+          "Confidentiality, Integrity, Availability",
+          "User Datagram Protocol"
+        ],
+        "correctAnswer": 2,
+        "explanation": "CIA: Confidentiality, Integrity, Availability. The core triad of information security",
+        "difficulty": "easy",
+        "category": "Terminology"
+      },
+      {
+        "questionText": "What does \"VPN\" stand for?",
+        "options": [
+          "Health Insurance Portability and Accountability Act",
+          "Uniform Resource Locator",
+          "General Data Protection Regulation",
+          "Virtual Private Network"
+        ],
+        "correctAnswer": 3,
+        "explanation": "VPN: Virtual Private Network. Encrypted tunnel for secure remote access",
+        "difficulty": "easy",
+        "category": "Terminology"
+      },
+      {
+        "questionText": "What does \"IoT\" stand for?",
+        "options": [
+          "World Wide Web",
+          "Internet of Things",
+          "Intrusion Detection System",
+          "Cross-Site Scripting"
+        ],
+        "correctAnswer": 1,
+        "explanation": "IoT: Internet of Things. Interconnected smart devices",
+        "difficulty": "easy",
+        "category": "Terminology"
+      },
+      {
+        "questionText": "What does \"IP\" stand for?",
+        "options": [
+          "Infrastructure as a Service",
+          "Software as a Service",
+          "Local Area Network",
+          "Internet Protocol"
+        ],
+        "correctAnswer": 3,
+        "explanation": "IP: Internet Protocol. Set of rules governing format of data sent via internet",
+        "difficulty": "easy",
+        "category": "Terminology"
+      },
+      {
+        "questionText": "What does \"WWW\" stand for?",
+        "options": [
+          "Intrusion Detection System",
+          "World Wide Web",
+          "Software as a Service",
+          "Health Insurance Portability and Accountability Act"
+        ],
+        "correctAnswer": 1,
+        "explanation": "WWW: World Wide Web. Information system of documents",
+        "difficulty": "easy",
+        "category": "Terminology"
+      },
+      {
+        "questionText": "What does \"URL\" stand for?",
+        "options": [
+          "Distributed Denial of Service",
+          "Universal Serial Bus",
+          "Uniform Resource Locator",
+          "Software as a Service"
+        ],
+        "correctAnswer": 2,
+        "explanation": "URL: Uniform Resource Locator. Address of a given unique resource on the Web",
+        "difficulty": "easy",
+        "category": "Terminology"
+      },
+      {
+        "questionText": "What does \"USB\" stand for?",
+        "options": [
+          "User Datagram Protocol",
+          "General Data Protection Regulation",
+          "Infrastructure as a Service",
+          "Universal Serial Bus"
+        ],
+        "correctAnswer": 3,
+        "explanation": "USB: Universal Serial Bus. Standard type of connection for many kinds of devices",
+        "difficulty": "easy",
+        "category": "Terminology"
+      },
+      {
+        "questionText": "What does \"OS\" stand for?",
+        "options": [
+          "Dynamic Host Configuration Protocol",
+          "Health Insurance Portability and Accountability Act",
+          "Cross-Site Scripting",
+          "Operating System"
+        ],
+        "correctAnswer": 3,
+        "explanation": "OS: Operating System. System software that manages computer hardware and software",
+        "difficulty": "easy",
+        "category": "Terminology"
+      },
+      {
+        "questionText": "What does \"RAM\" stand for?",
+        "options": [
+          "Random Access Memory",
+          "Intrusion Prevention System",
+          "Wireless Fidelity",
+          "Common Vulnerabilities and Exposures"
+        ],
+        "correctAnswer": 0,
+        "explanation": "RAM: Random Access Memory. Computer's short-term memory",
+        "difficulty": "easy",
+        "category": "Terminology"
+      },
+      {
+        "questionText": "What does \"ROM\" stand for?",
+        "options": [
+          "Cross-Site Scripting",
+          "Network Address Translation",
+          "Read-Only Memory",
+          "Wide Area Network"
+        ],
+        "correctAnswer": 2,
+        "explanation": "ROM: Read-Only Memory. Non-volatile memory used in computers",
+        "difficulty": "easy",
+        "category": "Terminology"
+      }
+    ]
+  },
+  {
+    "title": "Cyber Lingo (Easy)",
+    "description": "Easy level questions about Cyber Lingo.",
+    "difficulty": "easy",
+    "estimatedTime": 5,
+    "category": "General",
+    "tags": [
+      "acronyms",
+      "easy"
+    ],
+    "questions": [
+      {
+        "questionText": "What does \"WiFi\" stand for?",
+        "options": [
+          "Software as a Service",
+          "Confidentiality, Integrity, Availability",
+          "Wireless Fidelity",
+          "Security Information and Event Management"
+        ],
+        "correctAnswer": 2,
+        "explanation": "WiFi: Wireless Fidelity. Wireless networking technology",
+        "difficulty": "easy",
+        "category": "Terminology"
+      },
+      {
+        "questionText": "What does \"LAN\" stand for?",
+        "options": [
+          "Operating System",
+          "Confidentiality, Integrity, Availability",
+          "Security Operations Center",
+          "Local Area Network"
+        ],
+        "correctAnswer": 3,
+        "explanation": "LAN: Local Area Network. Network that connects computers within a limited area",
+        "difficulty": "easy",
+        "category": "Terminology"
+      },
+      {
+        "questionText": "What does \"WAN\" stand for?",
+        "options": [
+          "Common Vulnerabilities and Exposures",
+          "Operating System",
+          "User Datagram Protocol",
+          "Wide Area Network"
+        ],
+        "correctAnswer": 3,
+        "explanation": "WAN: Wide Area Network. Telecommunications network that extends over a large geographical area",
+        "difficulty": "easy",
+        "category": "Terminology"
+      }
+    ]
+  },
+  {
+    "title": "Cyber Lingo (Medium)",
+    "description": "Medium level questions about Cyber Lingo.",
+    "difficulty": "medium",
+    "estimatedTime": 5,
+    "category": "General",
+    "tags": [
+      "acronyms",
+      "medium"
+    ],
+    "questions": [
+      {
+        "questionText": "What does \"DDoS\" stand for?",
+        "options": [
+          "Dynamic Host Configuration Protocol",
+          "Distributed Denial of Service",
+          "Security Operations Center",
+          "Wide Area Network"
+        ],
+        "correctAnswer": 1,
+        "explanation": "DDoS: Distributed Denial of Service. Malicious attempt to disrupt normal traffic",
+        "difficulty": "medium",
+        "category": "Terminology"
+      },
+      {
+        "questionText": "What does \"XSS\" stand for?",
+        "options": [
+          "Infrastructure as a Service",
+          "User Datagram Protocol",
+          "Advanced Persistent Threat",
+          "Cross-Site Scripting"
+        ],
+        "correctAnswer": 3,
+        "explanation": "XSS: Cross-Site Scripting. Injection of malicious scripts into web pages",
+        "difficulty": "medium",
+        "category": "Terminology"
+      },
+      {
+        "questionText": "What does \"SQLi\" stand for?",
+        "options": [
+          "SQL Injection",
+          "General Data Protection Regulation",
+          "Security Information and Event Management",
+          "World Wide Web"
+        ],
+        "correctAnswer": 0,
+        "explanation": "SQLi: SQL Injection. Code injection technique used to attack data-driven applications",
+        "difficulty": "medium",
+        "category": "Terminology"
+      },
+      {
+        "questionText": "What does \"DNS\" stand for?",
+        "options": [
+          "SQL Injection",
+          "Health Insurance Portability and Accountability Act",
+          "Domain Name System",
+          "Infrastructure as a Service"
+        ],
+        "correctAnswer": 2,
+        "explanation": "DNS: Domain Name System. Naming system for computers, services, or other resources",
+        "difficulty": "medium",
+        "category": "Terminology"
+      },
+      {
+        "questionText": "What does \"DHCP\" stand for?",
+        "options": [
+          "Security Information and Event Management",
+          "Network Address Translation",
+          "Dynamic Host Configuration Protocol",
+          "Common Vulnerabilities and Exposures"
+        ],
+        "correctAnswer": 2,
+        "explanation": "DHCP: Dynamic Host Configuration Protocol. Network management protocol used on UDP/IP networks",
+        "difficulty": "medium",
+        "category": "Terminology"
+      },
+      {
+        "questionText": "What does \"TCP\" stand for?",
+        "options": [
+          "Domain Name System",
+          "Transmission Control Protocol",
+          "User Datagram Protocol",
+          "Wide Area Network"
+        ],
+        "correctAnswer": 1,
+        "explanation": "TCP: Transmission Control Protocol. One of the main protocols of the Internet protocol suite",
+        "difficulty": "medium",
+        "category": "Terminology"
+      },
+      {
+        "questionText": "What does \"UDP\" stand for?",
+        "options": [
+          "Wide Area Network",
+          "User Datagram Protocol",
+          "Dynamic Host Configuration Protocol",
+          "World Wide Web"
+        ],
+        "correctAnswer": 1,
+        "explanation": "UDP: User Datagram Protocol. Communications protocol that is primarily used for establishing low-latency and loss-tolerating connections",
+        "difficulty": "medium",
+        "category": "Terminology"
+      },
+      {
+        "questionText": "What does \"IDS\" stand for?",
+        "options": [
+          "Network Address Translation",
+          "Universal Serial Bus",
+          "Intrusion Detection System",
+          "Internet of Things"
+        ],
+        "correctAnswer": 2,
+        "explanation": "IDS: Intrusion Detection System. Device or software application that monitors a network or systems for malicious activity",
+        "difficulty": "medium",
+        "category": "Terminology"
+      },
+      {
+        "questionText": "What does \"IPS\" stand for?",
+        "options": [
+          "Intrusion Prevention System",
+          "Wireless Fidelity",
+          "Intrusion Detection System",
+          "Common Vulnerabilities and Exposures"
+        ],
+        "correctAnswer": 0,
+        "explanation": "IPS: Intrusion Prevention System. Network security/threat prevention technology that examines network traffic flows",
+        "difficulty": "medium",
+        "category": "Terminology"
+      }
+    ]
+  },
+  {
+    "title": "Cyber Lingo (Hard)",
+    "description": "Hard level questions about Cyber Lingo.",
+    "difficulty": "hard",
+    "estimatedTime": 5,
+    "category": "General",
+    "tags": [
+      "acronyms",
+      "hard"
+    ],
+    "questions": [
+      {
+        "questionText": "What does \"SIEM\" stand for?",
+        "options": [
+          "Read-Only Memory",
+          "Advanced Persistent Threat",
+          "Local Area Network",
+          "Security Information and Event Management"
+        ],
+        "correctAnswer": 3,
+        "explanation": "SIEM: Security Information and Event Management. Real-time analysis of security alerts",
+        "difficulty": "hard",
+        "category": "Terminology"
+      },
+      {
+        "questionText": "What does \"SOC\" stand for?",
+        "options": [
+          "Security Operations Center",
+          "Intrusion Prevention System",
+          "Internet Protocol",
+          "Operating System"
+        ],
+        "correctAnswer": 0,
+        "explanation": "SOC: Security Operations Center. Facility giving centralized situational awareness",
+        "difficulty": "hard",
+        "category": "Terminology"
+      },
+      {
+        "questionText": "What does \"APT\" stand for?",
+        "options": [
+          "Virtual Private Network",
+          "Local Area Network",
+          "Advanced Persistent Threat",
+          "Intrusion Detection System"
+        ],
+        "correctAnswer": 2,
+        "explanation": "APT: Advanced Persistent Threat. Prolonged and targeted cyberattack",
+        "difficulty": "hard",
+        "category": "Terminology"
+      },
+      {
+        "questionText": "What does \"GDPR\" stand for?",
+        "options": [
+          "Security Operations Center",
+          "World Wide Web",
+          "General Data Protection Regulation",
+          "Cross-Site Scripting"
+        ],
+        "correctAnswer": 2,
+        "explanation": "GDPR: General Data Protection Regulation. Data protection and privacy regulation in EU",
+        "difficulty": "hard",
+        "category": "Terminology"
+      },
+      {
+        "questionText": "What does \"HIPAA\" stand for?",
+        "options": [
+          "Health Insurance Portability and Accountability Act",
+          "Universal Serial Bus",
+          "Media Access Control",
+          "Transmission Control Protocol"
+        ],
+        "correctAnswer": 0,
+        "explanation": "HIPAA: Health Insurance Portability and Accountability Act. US law for medical data privacy",
+        "difficulty": "hard",
+        "category": "Terminology"
+      },
+      {
+        "questionText": "What does \"CVE\" stand for?",
+        "options": [
+          "Security Operations Center",
+          "Common Vulnerabilities and Exposures",
+          "Universal Serial Bus",
+          "Platform as a Service"
+        ],
+        "correctAnswer": 1,
+        "explanation": "CVE: Common Vulnerabilities and Exposures. List of publicly disclosed cybersecurity vulnerabilities",
+        "difficulty": "hard",
+        "category": "Terminology"
+      },
+      {
+        "questionText": "What does \"MAC\" stand for?",
+        "options": [
+          "Random Access Memory",
+          "Media Access Control",
+          "Security Operations Center",
+          "Advanced Persistent Threat"
+        ],
+        "correctAnswer": 1,
+        "explanation": "MAC: Media Access Control. Unique identifier assigned to a network interface controller",
+        "difficulty": "hard",
+        "category": "Terminology"
+      },
+      {
+        "questionText": "What does \"NAT\" stand for?",
+        "options": [
+          "Health Insurance Portability and Accountability Act",
+          "Network Address Translation",
+          "Virtual Private Network",
+          "Random Access Memory"
+        ],
+        "correctAnswer": 1,
+        "explanation": "NAT: Network Address Translation. Method of mapping an IP address space into another",
+        "difficulty": "hard",
+        "category": "Terminology"
+      },
+      {
+        "questionText": "What does \"SaaS\" stand for?",
+        "options": [
+          "Health Insurance Portability and Accountability Act",
+          "Software as a Service",
+          "Read-Only Memory",
+          "Dynamic Host Configuration Protocol"
+        ],
+        "correctAnswer": 1,
+        "explanation": "SaaS: Software as a Service. Software licensing and delivery model",
+        "difficulty": "hard",
+        "category": "Terminology"
+      },
+      {
+        "questionText": "What does \"PaaS\" stand for?",
+        "options": [
+          "Security Information and Event Management",
+          "Platform as a Service",
+          "Security Operations Center",
+          "Universal Serial Bus"
+        ],
+        "correctAnswer": 1,
+        "explanation": "PaaS: Platform as a Service. Cloud computing services that provide a platform",
+        "difficulty": "hard",
+        "category": "Terminology"
+      }
+    ]
+  },
+  {
+    "title": "Cyber Lingo (Hard)",
+    "description": "Hard level questions about Cyber Lingo.",
+    "difficulty": "hard",
+    "estimatedTime": 5,
+    "category": "General",
+    "tags": [
+      "acronyms",
+      "hard"
+    ],
+    "questions": [
+      {
+        "questionText": "What does \"IaaS\" stand for?",
+        "options": [
+          "Security Information and Event Management",
+          "Distributed Denial of Service",
+          "Infrastructure as a Service",
+          "SQL Injection"
+        ],
+        "correctAnswer": 2,
+        "explanation": "IaaS: Infrastructure as a Service. Online services that provide high-level APIs used to dereference various low-level details",
+        "difficulty": "hard",
+        "category": "Terminology"
+      }
+    ]
+  },
+  {
+    "title": "Terminal Warrior (Easy)",
+    "description": "Easy level questions about Terminal Warrior.",
+    "difficulty": "easy",
+    "estimatedTime": 5,
+    "category": "General",
+    "tags": [
+      "linux",
+      "easy"
+    ],
+    "questions": [
+      {
+        "questionText": "Which command is used to: \"List directory contents\"?",
+        "options": [
+          "Change file modes/permissions",
+          "List directory contents",
+          "Convert and copy a file",
+          "Displays detailed configuration information about a computer and its operating system"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The 'ls' command is used to List directory contents.",
+        "difficulty": "easy",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Change current directory\"?",
+        "options": [
+          "Open SSH client",
+          "Search text using patterns",
+          "Change current directory",
+          "Concatenate and display files"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The 'cd' command is used to Change current directory.",
+        "difficulty": "easy",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Make directories\"?",
+        "options": [
+          "Make directories",
+          "Search text using patterns",
+          "Change file owner and group",
+          "Convert and copy a file"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The 'mkdir' command is used to Make directories.",
+        "difficulty": "easy",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Copy files and directories\"?",
+        "options": [
+          "Copy files and directories",
+          "Execute a command as another user",
+          "Formats a disk for use with Windows",
+          "Pattern scanning and processing language"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The 'cp' command is used to Copy files and directories.",
+        "difficulty": "easy",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Move (rename) files\"?",
+        "options": [
+          "An archiving utility",
+          "Display manual pages",
+          "Move (rename) files",
+          "Open SSH client"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The 'mv' command is used to Move (rename) files.",
+        "difficulty": "easy",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Concatenate and display files\"?",
+        "options": [
+          "Report file system disk space usage",
+          "Concatenate and display files",
+          "Dump traffic on a network",
+          "Task automation and configuration management framework"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The 'cat' command is used to Concatenate and display files.",
+        "difficulty": "easy",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Print name of current/working directory\"?",
+        "options": [
+          "Updates Group Policy settings",
+          "Terminate a process",
+          "Print name of current/working directory",
+          "Display Linux processes"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The 'pwd' command is used to Print name of current/working directory.",
+        "difficulty": "easy",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Display a line of text\"?",
+        "options": [
+          "Display manual pages",
+          "Display a line of text",
+          "Print name of current/working directory",
+          "Find files by name"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The 'echo' command is used to Display a line of text.",
+        "difficulty": "easy",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Clear the terminal screen\"?",
+        "options": [
+          "Display Windows IP configuration",
+          "List directory contents",
+          "Clear the terminal screen",
+          "Pattern scanning and processing language"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The 'clear' command is used to Clear the terminal screen.",
+        "difficulty": "easy",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Cause normal process termination\"?",
+        "options": [
+          "Report file system disk space usage",
+          "Output the last part of files",
+          "Trace route to a destination",
+          "Cause normal process termination"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The 'exit' command is used to Cause normal process termination.",
+        "difficulty": "easy",
+        "category": "Command Line"
+      }
+    ]
+  },
+  {
+    "title": "Terminal Warrior (Medium)",
+    "description": "Medium level questions about Terminal Warrior.",
+    "difficulty": "medium",
+    "estimatedTime": 5,
+    "category": "General",
+    "tags": [
+      "linux",
+      "medium"
+    ],
+    "questions": [
+      {
+        "questionText": "Which command is used to: \"Open SSH client\"?",
+        "options": [
+          "Open SSH client",
+          "Execute a command as another user",
+          "Change file modes/permissions",
+          "Displays detailed configuration information about a computer and its operating system"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The 'ssh' command is used to Open SSH client.",
+        "difficulty": "medium",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Display manual pages\"?",
+        "options": [
+          "Change user ID or become superuser",
+          "Clear the terminal screen",
+          "Copy files and directories",
+          "Display manual pages"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The 'man' command is used to Display manual pages.",
+        "difficulty": "medium",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Report a snapshot of current processes\"?",
+        "options": [
+          "Display command history",
+          "List directory in Windows",
+          "Report a snapshot of current processes",
+          "Change current directory"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The 'ps' command is used to Report a snapshot of current processes.",
+        "difficulty": "medium",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Terminate a process\"?",
+        "options": [
+          "Terminate a process",
+          "Find files by name",
+          "Updates Group Policy settings",
+          "Report a snapshot of current processes"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The 'kill' command is used to Terminate a process.",
+        "difficulty": "medium",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Display Linux processes\"?",
+        "options": [
+          "Opposite of more",
+          "Allows you to shut down or restart a local or remote computer",
+          "Display a line of text",
+          "Display Linux processes"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The 'top' command is used to Display Linux processes.",
+        "difficulty": "medium",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Change file timestamps / create empty file\"?",
+        "options": [
+          "Display manual pages",
+          "Displays detailed configuration information about a computer and its operating system",
+          "Change file timestamps / create empty file",
+          "Change file owner and group"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The 'touch' command is used to Change file timestamps / create empty file.",
+        "difficulty": "medium",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Output the first part of files\"?",
+        "options": [
+          "Change user ID or become superuser",
+          "Output the first part of files",
+          "Disk Partition utility",
+          "List directory in Windows"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The 'head' command is used to Output the first part of files.",
+        "difficulty": "medium",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Output the last part of files\"?",
+        "options": [
+          "Dump traffic on a network",
+          "Terminates tasks by process ID or image name",
+          "Output the last part of files",
+          "Open SSH client"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The 'tail' command is used to Output the last part of files.",
+        "difficulty": "medium",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Opposite of more\"?",
+        "options": [
+          "Find files by name",
+          "Display a line of text",
+          "Opposite of more",
+          "Output the first part of files"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The 'less' command is used to Opposite of more.",
+        "difficulty": "medium",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Execute a command as another user\"?",
+        "options": [
+          "Change user ID or become superuser",
+          "Execute a command as another user",
+          "Report file system disk space usage",
+          "Pattern scanning and processing language"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The 'sudo' command is used to Execute a command as another user.",
+        "difficulty": "medium",
+        "category": "Command Line"
+      }
+    ]
+  },
+  {
+    "title": "Terminal Warrior (Medium)",
+    "description": "Medium level questions about Terminal Warrior.",
+    "difficulty": "medium",
+    "estimatedTime": 5,
+    "category": "General",
+    "tags": [
+      "linux",
+      "medium"
+    ],
+    "questions": [
+      {
+        "questionText": "Which command is used to: \"Change user ID or become superuser\"?",
+        "options": [
+          "Terminates tasks by process ID or image name",
+          "Change user ID or become superuser",
+          "Formats a disk for use with Windows",
+          "Updates Group Policy settings"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The 'su' command is used to Change user ID or become superuser.",
+        "difficulty": "medium",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Report file system disk space usage\"?",
+        "options": [
+          "Network exploration tool and security / port scanner",
+          "Dump traffic on a network",
+          "Report file system disk space usage",
+          "Search for files in a directory hierarchy"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The 'df' command is used to Report file system disk space usage.",
+        "difficulty": "medium",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Estimate file space usage\"?",
+        "options": [
+          "Search text using patterns",
+          "Clear screen in Windows",
+          "Estimate file space usage",
+          "List directory in Windows"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The 'du' command is used to Estimate file space usage.",
+        "difficulty": "medium",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Search for files in a directory hierarchy\"?",
+        "options": [
+          "Displays detailed configuration information about a computer and its operating system",
+          "Dump traffic on a network",
+          "Search for files in a directory hierarchy",
+          "Move (rename) files"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The 'find' command is used to Search for files in a directory hierarchy.",
+        "difficulty": "medium",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Find files by name\"?",
+        "options": [
+          "Terminate a process",
+          "Change user ID or become superuser",
+          "Find files by name",
+          "Allows you to shut down or restart a local or remote computer"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The 'locate' command is used to Find files by name.",
+        "difficulty": "medium",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Display command history\"?",
+        "options": [
+          "Display command history",
+          "Open SSH client",
+          "Display a line of text",
+          "Change file owner and group"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The 'history' command is used to Display command history.",
+        "difficulty": "medium",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Display Windows IP configuration\"?",
+        "options": [
+          "Make directories",
+          "Display Windows IP configuration",
+          "Displays all running applications and services",
+          "Display manual pages"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The 'ipconfig' command is used to Display Windows IP configuration.",
+        "difficulty": "medium",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Trace route to a destination\"?",
+        "options": [
+          "Move (rename) files",
+          "Execute a command as another user",
+          "Display manual pages",
+          "Trace route to a destination"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The 'tracert' command is used to Trace route to a destination.",
+        "difficulty": "medium",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Clear screen in Windows\"?",
+        "options": [
+          "Print name of current/working directory",
+          "Change file modes/permissions",
+          "Execute a command as another user",
+          "Clear screen in Windows"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The 'cls' command is used to Clear screen in Windows.",
+        "difficulty": "medium",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"List directory in Windows\"?",
+        "options": [
+          "Network exploration tool and security / port scanner",
+          "List directory in Windows",
+          "Display Linux processes",
+          "Pattern scanning and processing language"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The 'dir' command is used to List directory in Windows.",
+        "difficulty": "medium",
+        "category": "Command Line"
+      }
+    ]
+  },
+  {
+    "title": "Terminal Warrior (Medium)",
+    "description": "Medium level questions about Terminal Warrior.",
+    "difficulty": "medium",
+    "estimatedTime": 5,
+    "category": "General",
+    "tags": [
+      "linux",
+      "medium"
+    ],
+    "questions": [
+      {
+        "questionText": "Which command is used to: \"Displays all running applications and services\"?",
+        "options": [
+          "Displays all running applications and services",
+          "Change file owner and group",
+          "Change file timestamps / create empty file",
+          "Stream editor for filtering and transforming text"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The 'tasklist' command is used to Displays all running applications and services.",
+        "difficulty": "medium",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Terminates tasks by process ID or image name\"?",
+        "options": [
+          "Dump traffic on a network",
+          "An archiving utility",
+          "Copy files and directories",
+          "Terminates tasks by process ID or image name"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The 'taskkill' command is used to Terminates tasks by process ID or image name.",
+        "difficulty": "medium",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Robust File Copy\"?",
+        "options": [
+          "Execute a command as another user",
+          "Opposite of more",
+          "Robust File Copy",
+          "Search for files in a directory hierarchy"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The 'robocopy' command is used to Robust File Copy.",
+        "difficulty": "medium",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Task automation and configuration management framework\"?",
+        "options": [
+          "Task automation and configuration management framework",
+          "Report a snapshot of current processes",
+          "Change user ID or become superuser",
+          "Concatenate and display files"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The 'powershell' command is used to Task automation and configuration management framework.",
+        "difficulty": "medium",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Allows you to shut down or restart a local or remote computer\"?",
+        "options": [
+          "Make directories",
+          "Dump traffic on a network",
+          "Allows you to shut down or restart a local or remote computer",
+          "Network exploration tool and security / port scanner"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The 'shutdown' command is used to Allows you to shut down or restart a local or remote computer.",
+        "difficulty": "medium",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Displays detailed configuration information about a computer and its operating system\"?",
+        "options": [
+          "Make directories",
+          "Displays detailed configuration information about a computer and its operating system",
+          "Estimate file space usage",
+          "Display a line of text"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The 'systeminfo' command is used to Displays detailed configuration information about a computer and its operating system.",
+        "difficulty": "medium",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Updates Group Policy settings\"?",
+        "options": [
+          "Execute a command as another user",
+          "Print network connections, routing tables, interface statistics",
+          "Updates Group Policy settings",
+          "Disk Partition utility"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The 'gpupdate' command is used to Updates Group Policy settings.",
+        "difficulty": "medium",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Formats a disk for use with Windows\"?",
+        "options": [
+          "An archiving utility",
+          "Task automation and configuration management framework",
+          "Formats a disk for use with Windows",
+          "Terminates tasks by process ID or image name"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The 'format' command is used to Formats a disk for use with Windows.",
+        "difficulty": "medium",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Disk Partition utility\"?",
+        "options": [
+          "Disk Partition utility",
+          "Opposite of more",
+          "Allows you to shut down or restart a local or remote computer",
+          "Change file owner and group"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The 'diskpart' command is used to Disk Partition utility.",
+        "difficulty": "medium",
+        "category": "Command Line"
+      }
+    ]
+  },
+  {
+    "title": "Terminal Warrior (Hard)",
+    "description": "Hard level questions about Terminal Warrior.",
+    "difficulty": "hard",
+    "estimatedTime": 5,
+    "category": "General",
+    "tags": [
+      "linux",
+      "hard"
+    ],
+    "questions": [
+      {
+        "questionText": "Which command is used to: \"Search text using patterns\"?",
+        "options": [
+          "Stream editor for filtering and transforming text",
+          "Search text using patterns",
+          "Report a snapshot of current processes",
+          "Network exploration tool and security / port scanner"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The 'grep' command is used to Search text using patterns.",
+        "difficulty": "hard",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Change file modes/permissions\"?",
+        "options": [
+          "Convert and copy a file",
+          "Change file modes/permissions",
+          "Move (rename) files",
+          "Task automation and configuration management framework"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The 'chmod' command is used to Change file modes/permissions.",
+        "difficulty": "hard",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Change file owner and group\"?",
+        "options": [
+          "Allows you to shut down or restart a local or remote computer",
+          "Pattern scanning and processing language",
+          "Change file modes/permissions",
+          "Change file owner and group"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The 'chown' command is used to Change file owner and group.",
+        "difficulty": "hard",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Network exploration tool and security / port scanner\"?",
+        "options": [
+          "Open SSH client",
+          "Network exploration tool and security / port scanner",
+          "Output the last part of files",
+          "List directory in Windows"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The 'nmap' command is used to Network exploration tool and security / port scanner.",
+        "difficulty": "hard",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Dump traffic on a network\"?",
+        "options": [
+          "Estimate file space usage",
+          "Dump traffic on a network",
+          "Terminate a process",
+          "Open SSH client"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The 'tcpdump' command is used to Dump traffic on a network.",
+        "difficulty": "hard",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Print network connections, routing tables, interface statistics\"?",
+        "options": [
+          "List directory in Windows",
+          "Print network connections, routing tables, interface statistics",
+          "Open SSH client",
+          "Updates Group Policy settings"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The 'netstat' command is used to Print network connections, routing tables, interface statistics.",
+        "difficulty": "hard",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Convert and copy a file\"?",
+        "options": [
+          "Convert and copy a file",
+          "Terminates tasks by process ID or image name",
+          "Display Windows IP configuration",
+          "Dump traffic on a network"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The 'dd' command is used to Convert and copy a file.",
+        "difficulty": "hard",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"An archiving utility\"?",
+        "options": [
+          "Disk Partition utility",
+          "Estimate file space usage",
+          "Allows you to shut down or restart a local or remote computer",
+          "An archiving utility"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The 'tar' command is used to An archiving utility.",
+        "difficulty": "hard",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Pattern scanning and processing language\"?",
+        "options": [
+          "Pattern scanning and processing language",
+          "Estimate file space usage",
+          "Terminates tasks by process ID or image name",
+          "Change current directory"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The 'awk' command is used to Pattern scanning and processing language.",
+        "difficulty": "hard",
+        "category": "Command Line"
+      },
+      {
+        "questionText": "Which command is used to: \"Stream editor for filtering and transforming text\"?",
+        "options": [
+          "Stream editor for filtering and transforming text",
+          "Network exploration tool and security / port scanner",
+          "Display Windows IP configuration",
+          "Displays detailed configuration information about a computer and its operating system"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The 'sed' command is used to Stream editor for filtering and transforming text.",
+        "difficulty": "hard",
+        "category": "Command Line"
+      }
+    ]
+  },
+  {
+    "title": "Status Codes (Easy)",
+    "description": "Easy level questions about Status Codes.",
+    "difficulty": "easy",
+    "estimatedTime": 5,
+    "category": "General",
+    "tags": [
+      "web",
+      "easy"
+    ],
+    "questions": [
+      {
+        "questionText": "HTTP 200 indicates:",
+        "options": [
+          "OK",
+          "Unauthorized",
+          "No Content",
+          "Created"
+        ],
+        "correctAnswer": 0,
+        "explanation": "200 is a Success code for \"OK\".",
+        "difficulty": "easy",
+        "category": "Web Security"
+      },
+      {
+        "questionText": "HTTP 401 indicates:",
+        "options": [
+          "I'm a teapot",
+          "Unauthorized",
+          "Found (Temporary Redirect)",
+          "Internal Server Error"
+        ],
+        "correctAnswer": 1,
+        "explanation": "401 is a Client Error code for \"Unauthorized\".",
+        "difficulty": "easy",
+        "category": "Web Security"
+      },
+      {
+        "questionText": "HTTP 403 indicates:",
+        "options": [
+          "Too Many Requests",
+          "Bad Request",
+          "Forbidden",
+          "Bad Gateway"
+        ],
+        "correctAnswer": 2,
+        "explanation": "403 is a Client Error code for \"Forbidden\".",
+        "difficulty": "easy",
+        "category": "Web Security"
+      },
+      {
+        "questionText": "HTTP 404 indicates:",
+        "options": [
+          "Internal Server Error",
+          "Method Not Allowed",
+          "Not Found",
+          "Created"
+        ],
+        "correctAnswer": 2,
+        "explanation": "404 is a Client Error code for \"Not Found\".",
+        "difficulty": "easy",
+        "category": "Web Security"
+      },
+      {
+        "questionText": "HTTP 500 indicates:",
+        "options": [
+          "Accepted",
+          "Gateway Timeout",
+          "Internal Server Error",
+          "Too Many Requests"
+        ],
+        "correctAnswer": 2,
+        "explanation": "500 is a Server Error code for \"Internal Server Error\".",
+        "difficulty": "easy",
+        "category": "Web Security"
+      }
+    ]
+  },
+  {
+    "title": "Status Codes (Medium)",
+    "description": "Medium level questions about Status Codes.",
+    "difficulty": "medium",
+    "estimatedTime": 5,
+    "category": "General",
+    "tags": [
+      "web",
+      "medium"
+    ],
+    "questions": [
+      {
+        "questionText": "HTTP 201 indicates:",
+        "options": [
+          "Too Many Requests",
+          "Method Not Allowed",
+          "OK",
+          "Created"
+        ],
+        "correctAnswer": 3,
+        "explanation": "201 is a Success code for \"Created\".",
+        "difficulty": "medium",
+        "category": "Web Security"
+      },
+      {
+        "questionText": "HTTP 202 indicates:",
+        "options": [
+          "Too Many Requests",
+          "Accepted",
+          "Internal Server Error",
+          "I'm a teapot"
+        ],
+        "correctAnswer": 1,
+        "explanation": "202 is a Success code for \"Accepted\".",
+        "difficulty": "medium",
+        "category": "Web Security"
+      },
+      {
+        "questionText": "HTTP 204 indicates:",
+        "options": [
+          "Too Many Requests",
+          "Not Found",
+          "No Content",
+          "Moved Permanently"
+        ],
+        "correctAnswer": 2,
+        "explanation": "204 is a Success code for \"No Content\".",
+        "difficulty": "medium",
+        "category": "Web Security"
+      },
+      {
+        "questionText": "HTTP 301 indicates:",
+        "options": [
+          "Moved Permanently",
+          "Bad Request",
+          "Accepted",
+          "Forbidden"
+        ],
+        "correctAnswer": 0,
+        "explanation": "301 is a Redirection code for \"Moved Permanently\".",
+        "difficulty": "medium",
+        "category": "Web Security"
+      },
+      {
+        "questionText": "HTTP 302 indicates:",
+        "options": [
+          "Accepted",
+          "Found (Temporary Redirect)",
+          "Too Many Requests",
+          "Moved Permanently"
+        ],
+        "correctAnswer": 1,
+        "explanation": "302 is a Redirection code for \"Found (Temporary Redirect)\".",
+        "difficulty": "medium",
+        "category": "Web Security"
+      },
+      {
+        "questionText": "HTTP 304 indicates:",
+        "options": [
+          "Accepted",
+          "Not Modified",
+          "Method Not Allowed",
+          "No Content"
+        ],
+        "correctAnswer": 1,
+        "explanation": "304 is a Redirection code for \"Not Modified\".",
+        "difficulty": "medium",
+        "category": "Web Security"
+      },
+      {
+        "questionText": "HTTP 400 indicates:",
+        "options": [
+          "Bad Request",
+          "Gateway Timeout",
+          "No Content",
+          "Accepted"
+        ],
+        "correctAnswer": 0,
+        "explanation": "400 is a Client Error code for \"Bad Request\".",
+        "difficulty": "medium",
+        "category": "Web Security"
+      },
+      {
+        "questionText": "HTTP 405 indicates:",
+        "options": [
+          "Moved Permanently",
+          "Found (Temporary Redirect)",
+          "No Content",
+          "Method Not Allowed"
+        ],
+        "correctAnswer": 3,
+        "explanation": "405 is a Client Error code for \"Method Not Allowed\".",
+        "difficulty": "medium",
+        "category": "Web Security"
+      },
+      {
+        "questionText": "HTTP 408 indicates:",
+        "options": [
+          "Not Found",
+          "Bad Gateway",
+          "Request Timeout",
+          "Not Implemented"
+        ],
+        "correctAnswer": 2,
+        "explanation": "408 is a Client Error code for \"Request Timeout\".",
+        "difficulty": "medium",
+        "category": "Web Security"
+      },
+      {
+        "questionText": "HTTP 418 indicates:",
+        "options": [
+          "Internal Server Error",
+          "Created",
+          "OK",
+          "I'm a teapot"
+        ],
+        "correctAnswer": 3,
+        "explanation": "418 is a Client Error code for \"I'm a teapot\".",
+        "difficulty": "medium",
+        "category": "Web Security"
+      }
+    ]
+  },
+  {
+    "title": "Status Codes (Medium)",
+    "description": "Medium level questions about Status Codes.",
+    "difficulty": "medium",
+    "estimatedTime": 5,
+    "category": "General",
+    "tags": [
+      "web",
+      "medium"
+    ],
+    "questions": [
+      {
+        "questionText": "HTTP 429 indicates:",
+        "options": [
+          "Internal Server Error",
+          "Moved Permanently",
+          "Too Many Requests",
+          "OK"
+        ],
+        "correctAnswer": 2,
+        "explanation": "429 is a Client Error code for \"Too Many Requests\".",
+        "difficulty": "medium",
+        "category": "Web Security"
+      }
+    ]
+  },
+  {
+    "title": "Status Codes (Hard)",
+    "description": "Hard level questions about Status Codes.",
+    "difficulty": "hard",
+    "estimatedTime": 5,
+    "category": "General",
+    "tags": [
+      "web",
+      "hard"
+    ],
+    "questions": [
+      {
+        "questionText": "HTTP 501 indicates:",
+        "options": [
+          "No Content",
+          "Not Implemented",
+          "Bad Request",
+          "Bad Gateway"
+        ],
+        "correctAnswer": 1,
+        "explanation": "501 is a Server Error code for \"Not Implemented\".",
+        "difficulty": "hard",
+        "category": "Web Security"
+      },
+      {
+        "questionText": "HTTP 502 indicates:",
+        "options": [
+          "Accepted",
+          "Too Many Requests",
+          "Gateway Timeout",
+          "Bad Gateway"
+        ],
+        "correctAnswer": 3,
+        "explanation": "502 is a Server Error code for \"Bad Gateway\".",
+        "difficulty": "hard",
+        "category": "Web Security"
+      },
+      {
+        "questionText": "HTTP 503 indicates:",
+        "options": [
+          "Service Unavailable",
+          "Gateway Timeout",
+          "Internal Server Error",
+          "Bad Request"
+        ],
+        "correctAnswer": 0,
+        "explanation": "503 is a Server Error code for \"Service Unavailable\".",
+        "difficulty": "hard",
+        "category": "Web Security"
+      },
+      {
+        "questionText": "HTTP 504 indicates:",
+        "options": [
+          "Internal Server Error",
+          "Gateway Timeout",
+          "Moved Permanently",
+          "Not Implemented"
+        ],
+        "correctAnswer": 1,
+        "explanation": "504 is a Server Error code for \"Gateway Timeout\".",
+        "difficulty": "hard",
+        "category": "Web Security"
+      }
+    ]
+  },
+  {
+    "title": "Extension Recon (Easy)",
+    "description": "Easy level questions about Extension Recon.",
+    "difficulty": "easy",
+    "estimatedTime": 5,
+    "category": "General",
+    "tags": [
+      "files",
+      "easy"
+    ],
+    "questions": [
+      {
+        "questionText": "What type of file is \".exe\"?",
+        "options": [
+          "Executable",
+          "Text File",
+          "Excel Spreadsheet",
+          "PowerShell Script"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The extension .exe is associated with Executable files. Risk Level: High.",
+        "difficulty": "easy",
+        "category": "File Security"
+      },
+      {
+        "questionText": "What type of file is \".bat\"?",
+        "options": [
+          "PNG Image",
+          "Batch File",
+          "Tape Archive",
+          "Compressed Archive"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The extension .bat is associated with Batch File files. Risk Level: Medium.",
+        "difficulty": "easy",
+        "category": "File Security"
+      },
+      {
+        "questionText": "What type of file is \".ps1\"?",
+        "options": [
+          "Python Script",
+          "Disc Image",
+          "PowerShell Script",
+          "Portable Document Format"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The extension .ps1 is associated with PowerShell Script files. Risk Level: Medium.",
+        "difficulty": "easy",
+        "category": "File Security"
+      },
+      {
+        "questionText": "What type of file is \".js\"?",
+        "options": [
+          "JavaScript File",
+          "Python Script",
+          "Excel Spreadsheet",
+          "Shell Script"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The extension .js is associated with JavaScript File files. Risk Level: Medium.",
+        "difficulty": "easy",
+        "category": "File Security"
+      },
+      {
+        "questionText": "What type of file is \".vbs\"?",
+        "options": [
+          "VBScript File",
+          "Excel Spreadsheet",
+          "Disc Image",
+          "Executable"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The extension .vbs is associated with VBScript File files. Risk Level: Medium.",
+        "difficulty": "easy",
+        "category": "File Security"
+      },
+      {
+        "questionText": "What type of file is \".cmd\"?",
+        "options": [
+          "Command Script",
+          "Compressed Archive",
+          "Compressed Archive",
+          "Tape Archive"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The extension .cmd is associated with Command Script files. Risk Level: Medium.",
+        "difficulty": "easy",
+        "category": "File Security"
+      },
+      {
+        "questionText": "What type of file is \".msi\"?",
+        "options": [
+          "PowerShell Script",
+          "Java Archive",
+          "Windows Installer",
+          "Disc Image"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The extension .msi is associated with Windows Installer files. Risk Level: High.",
+        "difficulty": "easy",
+        "category": "File Security"
+      },
+      {
+        "questionText": "What type of file is \".jar\"?",
+        "options": [
+          "Executable",
+          "Disc Image",
+          "Text File",
+          "Java Archive"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The extension .jar is associated with Java Archive files. Risk Level: Medium.",
+        "difficulty": "easy",
+        "category": "File Security"
+      },
+      {
+        "questionText": "What type of file is \".sh\"?",
+        "options": [
+          "Word Document",
+          "Shell Script",
+          "PowerShell Script",
+          "Compressed Archive"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The extension .sh is associated with Shell Script files. Risk Level: Medium.",
+        "difficulty": "easy",
+        "category": "File Security"
+      },
+      {
+        "questionText": "What type of file is \".py\"?",
+        "options": [
+          "Python Script",
+          "JavaScript File",
+          "GIF Image",
+          "Compressed Archive"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The extension .py is associated with Python Script files. Risk Level: Medium.",
+        "difficulty": "easy",
+        "category": "File Security"
+      }
+    ]
+  },
+  {
+    "title": "Extension Recon (Easy)",
+    "description": "Easy level questions about Extension Recon.",
+    "difficulty": "easy",
+    "estimatedTime": 5,
+    "category": "General",
+    "tags": [
+      "files",
+      "easy"
+    ],
+    "questions": [
+      {
+        "questionText": "What type of file is \".bin\"?",
+        "options": [
+          "JPEG Image",
+          "Text File",
+          "Binary File",
+          "GIF Image"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The extension .bin is associated with Binary File files. Risk Level: Variable.",
+        "difficulty": "easy",
+        "category": "File Security"
+      },
+      {
+        "questionText": "What type of file is \".dll\"?",
+        "options": [
+          "Dynamic Link Library",
+          "Windows Installer",
+          "Word Document",
+          "HyperText Markup Language"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The extension .dll is associated with Dynamic Link Library files. Risk Level: High.",
+        "difficulty": "easy",
+        "category": "File Security"
+      },
+      {
+        "questionText": "What type of file is \".iso\"?",
+        "options": [
+          "Text File",
+          "HyperText Markup Language",
+          "Portable Document Format",
+          "Disc Image"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The extension .iso is associated with Disc Image files. Risk Level: Variable.",
+        "difficulty": "easy",
+        "category": "File Security"
+      },
+      {
+        "questionText": "What type of file is \".zip\"?",
+        "options": [
+          "HyperText Markup Language",
+          "Executable",
+          "Compressed Archive",
+          "PowerShell Script"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The extension .zip is associated with Compressed Archive files. Risk Level: Low.",
+        "difficulty": "easy",
+        "category": "File Security"
+      },
+      {
+        "questionText": "What type of file is \".rar\"?",
+        "options": [
+          "JavaScript File",
+          "Compressed Archive",
+          "Python Script",
+          "GIF Image"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The extension .rar is associated with Compressed Archive files. Risk Level: Low.",
+        "difficulty": "easy",
+        "category": "File Security"
+      },
+      {
+        "questionText": "What type of file is \".7z\"?",
+        "options": [
+          "Windows Installer",
+          "Compressed Archive",
+          "MP3 Audio",
+          "Shell Script"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The extension .7z is associated with Compressed Archive files. Risk Level: Low.",
+        "difficulty": "easy",
+        "category": "File Security"
+      },
+      {
+        "questionText": "What type of file is \".tar\"?",
+        "options": [
+          "Tape Archive",
+          "MPEG-4 Video",
+          "Executable",
+          "Gzip Archive"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The extension .tar is associated with Tape Archive files. Risk Level: Low.",
+        "difficulty": "easy",
+        "category": "File Security"
+      },
+      {
+        "questionText": "What type of file is \".gz\"?",
+        "options": [
+          "Word Document",
+          "Gzip Archive",
+          "Python Script",
+          "Compressed Archive"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The extension .gz is associated with Gzip Archive files. Risk Level: Low.",
+        "difficulty": "easy",
+        "category": "File Security"
+      },
+      {
+        "questionText": "What type of file is \".txt\"?",
+        "options": [
+          "PowerPoint Presentation",
+          "PowerShell Script",
+          "Text File",
+          "Excel Spreadsheet"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The extension .txt is associated with Text File files. Risk Level: None.",
+        "difficulty": "easy",
+        "category": "File Security"
+      },
+      {
+        "questionText": "What type of file is \".pdf\"?",
+        "options": [
+          "Compressed Archive",
+          "Portable Document Format",
+          "JPEG Image",
+          "Executable"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The extension .pdf is associated with Portable Document Format files. Risk Level: Low.",
+        "difficulty": "easy",
+        "category": "File Security"
+      }
+    ]
+  },
+  {
+    "title": "Extension Recon (Easy)",
+    "description": "Easy level questions about Extension Recon.",
+    "difficulty": "easy",
+    "estimatedTime": 5,
+    "category": "General",
+    "tags": [
+      "files",
+      "easy"
+    ],
+    "questions": [
+      {
+        "questionText": "What type of file is \".docx\"?",
+        "options": [
+          "Executable",
+          "Cascading Style Sheets",
+          "Binary File",
+          "Word Document"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The extension .docx is associated with Word Document files. Risk Level: Low.",
+        "difficulty": "easy",
+        "category": "File Security"
+      },
+      {
+        "questionText": "What type of file is \".xlsx\"?",
+        "options": [
+          "PNG Image",
+          "Binary File",
+          "PowerPoint Presentation",
+          "Excel Spreadsheet"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The extension .xlsx is associated with Excel Spreadsheet files. Risk Level: Low.",
+        "difficulty": "easy",
+        "category": "File Security"
+      },
+      {
+        "questionText": "What type of file is \".pptx\"?",
+        "options": [
+          "PowerPoint Presentation",
+          "Compressed Archive",
+          "Disc Image",
+          "Cascading Style Sheets"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The extension .pptx is associated with PowerPoint Presentation files. Risk Level: Low.",
+        "difficulty": "easy",
+        "category": "File Security"
+      },
+      {
+        "questionText": "What type of file is \".jpg\"?",
+        "options": [
+          "Excel Spreadsheet",
+          "JPEG Image",
+          "Batch File",
+          "Dynamic Link Library"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The extension .jpg is associated with JPEG Image files. Risk Level: None.",
+        "difficulty": "easy",
+        "category": "File Security"
+      },
+      {
+        "questionText": "What type of file is \".png\"?",
+        "options": [
+          "PNG Image",
+          "MP3 Audio",
+          "Batch File",
+          "Compressed Archive"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The extension .png is associated with PNG Image files. Risk Level: None.",
+        "difficulty": "easy",
+        "category": "File Security"
+      },
+      {
+        "questionText": "What type of file is \".gif\"?",
+        "options": [
+          "Word Document",
+          "VBScript File",
+          "JPEG Image",
+          "GIF Image"
+        ],
+        "correctAnswer": 3,
+        "explanation": "The extension .gif is associated with GIF Image files. Risk Level: None.",
+        "difficulty": "easy",
+        "category": "File Security"
+      },
+      {
+        "questionText": "What type of file is \".mp4\"?",
+        "options": [
+          "MPEG-4 Video",
+          "HyperText Markup Language",
+          "Compressed Archive",
+          "Shell Script"
+        ],
+        "correctAnswer": 0,
+        "explanation": "The extension .mp4 is associated with MPEG-4 Video files. Risk Level: None.",
+        "difficulty": "easy",
+        "category": "File Security"
+      },
+      {
+        "questionText": "What type of file is \".mp3\"?",
+        "options": [
+          "GIF Image",
+          "MP3 Audio",
+          "Batch File",
+          "Python Script"
+        ],
+        "correctAnswer": 1,
+        "explanation": "The extension .mp3 is associated with MP3 Audio files. Risk Level: None.",
+        "difficulty": "easy",
+        "category": "File Security"
+      },
+      {
+        "questionText": "What type of file is \".html\"?",
+        "options": [
+          "JavaScript File",
+          "Java Archive",
+          "HyperText Markup Language",
+          "Compressed Archive"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The extension .html is associated with HyperText Markup Language files. Risk Level: Low.",
+        "difficulty": "easy",
+        "category": "File Security"
+      },
+      {
+        "questionText": "What type of file is \".css\"?",
+        "options": [
+          "Shell Script",
+          "PowerPoint Presentation",
+          "Cascading Style Sheets",
+          "MP3 Audio"
+        ],
+        "correctAnswer": 2,
+        "explanation": "The extension .css is associated with Cascading Style Sheets files. Risk Level: None.",
+        "difficulty": "easy",
+        "category": "File Security"
+      }
+    ]
+  },
+  {
+    "title": "Threat Hunter (Easy)",
+    "description": "Easy level questions about Threat Hunter.",
+    "difficulty": "easy",
+    "estimatedTime": 5,
+    "category": "General",
+    "tags": [
+      "attacks",
+      "easy"
+    ],
+    "questions": [
+      {
+        "questionText": "Explain a \"Phishing\" attack:",
+        "options": [
+          "Intercepting communication between two parties",
+          "Malicious code set to execute under specific conditions",
+          "Deceptive emails to steal data",
+          "Forcing a logged-on victim to submit a request"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Phishing is a type of Social Engineering: Deceptive emails to steal data.",
+        "difficulty": "easy",
+        "category": "Threats"
+      },
+      {
+        "questionText": "Explain a \"Ransomware\" attack:",
+        "options": [
+          "Intercepting communication between two parties",
+          "Using a list of common passwords to gain access",
+          "Targeted phishing attack",
+          "Malware that encrypts files for payment"
+        ],
+        "correctAnswer": 3,
+        "explanation": "Ransomware is a type of Malware: Malware that encrypts files for payment.",
+        "difficulty": "easy",
+        "category": "Threats"
+      },
+      {
+        "questionText": "Explain a \"Trojan\" attack:",
+        "options": [
+          "Taking over a user session",
+          "Using a list of common passwords to gain access",
+          "Software automatically displaying advertisements",
+          "Malware disguised as legitimate software"
+        ],
+        "correctAnswer": 3,
+        "explanation": "Trojan is a type of Malware: Malware disguised as legitimate software.",
+        "difficulty": "easy",
+        "category": "Threats"
+      },
+      {
+        "questionText": "Explain a \"Spyware\" attack:",
+        "options": [
+          "Overwriting memory to corrupt data or crash system",
+          "Using precomputed hash chains to crack passwords",
+          "Deceptive emails to steal data",
+          "Software that gathers information without user knowledge"
+        ],
+        "correctAnswer": 3,
+        "explanation": "Spyware is a type of Malware: Software that gathers information without user knowledge.",
+        "difficulty": "easy",
+        "category": "Threats"
+      }
+    ]
+  },
+  {
+    "title": "Threat Hunter (Medium)",
+    "description": "Medium level questions about Threat Hunter.",
+    "difficulty": "medium",
+    "estimatedTime": 5,
+    "category": "General",
+    "tags": [
+      "attacks",
+      "medium"
+    ],
+    "questions": [
+      {
+        "questionText": "Explain a \"Vishing\" attack:",
+        "options": [
+          "Malware designed to provide privileged access",
+          "Voice phishing attacks",
+          "Targeted phishing attack",
+          "Forcing a logged-on victim to submit a request"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Vishing is a type of Social Engineering: Voice phishing attacks.",
+        "difficulty": "medium",
+        "category": "Threats"
+      },
+      {
+        "questionText": "Explain a \"Smishing\" attack:",
+        "options": [
+          "Trial and error method to guess passwords",
+          "SMS phishing attacks",
+          "Self-replicating malware that spreads across networks",
+          "Malware disguised as legitimate software"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Smishing is a type of Social Engineering: SMS phishing attacks.",
+        "difficulty": "medium",
+        "category": "Threats"
+      },
+      {
+        "questionText": "Explain a \"Spear Phishing\" attack:",
+        "options": [
+          "Self-replicating malware that spreads across networks",
+          "Targeted phishing attack",
+          "Forcing a logged-on victim to submit a request",
+          "Phishing targeting executives"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Spear Phishing is a type of Social Engineering: Targeted phishing attack.",
+        "difficulty": "medium",
+        "category": "Threats"
+      },
+      {
+        "questionText": "Explain a \"Whaling\" attack:",
+        "options": [
+          "Overwriting memory to corrupt data or crash system",
+          "Phishing targeting executives",
+          "Malware disguised as legitimate software",
+          "Using precomputed hash chains to crack passwords"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Whaling is a type of Social Engineering: Phishing targeting executives.",
+        "difficulty": "medium",
+        "category": "Threats"
+      },
+      {
+        "questionText": "Explain a \"DDoS\" attack:",
+        "options": [
+          "Flooding a network to cause outage",
+          "Injecting malicious scripts into web pages",
+          "Malicious code set to execute under specific conditions",
+          "Targeted phishing attack"
+        ],
+        "correctAnswer": 0,
+        "explanation": "DDoS is a type of Network Attack: Flooding a network to cause outage.",
+        "difficulty": "medium",
+        "category": "Threats"
+      },
+      {
+        "questionText": "Explain a \"SQL Injection\" attack:",
+        "options": [
+          "Injecting malicious scripts into web pages",
+          "Malware disguised as legitimate software",
+          "Malicious SQL statements inserted into entry fields",
+          "Software that gathers information without user knowledge"
+        ],
+        "correctAnswer": 2,
+        "explanation": "SQL Injection is a type of Web Attack: Malicious SQL statements inserted into entry fields.",
+        "difficulty": "medium",
+        "category": "Threats"
+      },
+      {
+        "questionText": "Explain a \"Cross-Site Scripting\" attack:",
+        "options": [
+          "Malware that encrypts files for payment",
+          "Injecting malicious scripts into web pages",
+          "Flooding a network to cause outage",
+          "Malicious SQL statements inserted into entry fields"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Cross-Site Scripting is a type of Web Attack: Injecting malicious scripts into web pages.",
+        "difficulty": "medium",
+        "category": "Threats"
+      },
+      {
+        "questionText": "Explain a \"Brute Force\" attack:",
+        "options": [
+          "Malware disguised as legitimate software",
+          "Flooding a network to cause outage",
+          "Trial and error method to guess passwords",
+          "Deceptive emails to steal data"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Brute Force is a type of Password Attack: Trial and error method to guess passwords.",
+        "difficulty": "medium",
+        "category": "Threats"
+      },
+      {
+        "questionText": "Explain a \"Dictionary Attack\" attack:",
+        "options": [
+          "Using a list of common passwords to gain access",
+          "Malware designed to provide privileged access",
+          "Trial and error method to guess passwords",
+          "Software automatically displaying advertisements"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Dictionary Attack is a type of Password Attack: Using a list of common passwords to gain access.",
+        "difficulty": "medium",
+        "category": "Threats"
+      },
+      {
+        "questionText": "Explain a \"Rainbow Table\" attack:",
+        "options": [
+          "Using precomputed hash chains to crack passwords",
+          "Malware designed to provide privileged access",
+          "Taking over a user session",
+          "Software recording keystrokes"
+        ],
+        "correctAnswer": 0,
+        "explanation": "Rainbow Table is a type of Password Attack: Using precomputed hash chains to crack passwords.",
+        "difficulty": "medium",
+        "category": "Threats"
+      }
+    ]
+  },
+  {
+    "title": "Threat Hunter (Medium)",
+    "description": "Medium level questions about Threat Hunter.",
+    "difficulty": "medium",
+    "estimatedTime": 5,
+    "category": "General",
+    "tags": [
+      "attacks",
+      "medium"
+    ],
+    "questions": [
+      {
+        "questionText": "Explain a \"Worm\" attack:",
+        "options": [
+          "Software recording keystrokes",
+          "Self-replicating malware that spreads across networks",
+          "Taking over a user session",
+          "Malicious code set to execute under specific conditions"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Worm is a type of Malware: Self-replicating malware that spreads across networks.",
+        "difficulty": "medium",
+        "category": "Threats"
+      },
+      {
+        "questionText": "Explain a \"Adware\" attack:",
+        "options": [
+          "Targeted phishing attack",
+          "Malicious SQL statements inserted into entry fields",
+          "Software automatically displaying advertisements",
+          "Using precomputed hash chains to crack passwords"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Adware is a type of Malware: Software automatically displaying advertisements.",
+        "difficulty": "medium",
+        "category": "Threats"
+      },
+      {
+        "questionText": "Explain a \"Keylogger\" attack:",
+        "options": [
+          "Injecting malicious scripts into web pages",
+          "SMS phishing attacks",
+          "Targeted phishing attack",
+          "Software recording keystrokes"
+        ],
+        "correctAnswer": 3,
+        "explanation": "Keylogger is a type of Malware: Software recording keystrokes.",
+        "difficulty": "medium",
+        "category": "Threats"
+      },
+      {
+        "questionText": "Explain a \"Logic Bomb\" attack:",
+        "options": [
+          "SMS phishing attacks",
+          "Voice phishing attacks",
+          "Malicious code set to execute under specific conditions",
+          "Taking over a user session"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Logic Bomb is a type of Malware: Malicious code set to execute under specific conditions.",
+        "difficulty": "medium",
+        "category": "Threats"
+      },
+      {
+        "questionText": "Explain a \"Session Hijacking\" attack:",
+        "options": [
+          "Malware that encrypts files for payment",
+          "Malware designed to provide privileged access",
+          "Targeted phishing attack",
+          "Taking over a user session"
+        ],
+        "correctAnswer": 3,
+        "explanation": "Session Hijacking is a type of Web Attack: Taking over a user session.",
+        "difficulty": "medium",
+        "category": "Threats"
+      }
+    ]
+  },
+  {
+    "title": "Threat Hunter (Hard)",
+    "description": "Hard level questions about Threat Hunter.",
+    "difficulty": "hard",
+    "estimatedTime": 5,
+    "category": "General",
+    "tags": [
+      "attacks",
+      "hard"
+    ],
+    "questions": [
+      {
+        "questionText": "Explain a \"Man-in-the-Middle\" attack:",
+        "options": [
+          "Trial and error method to guess passwords",
+          "Software that gathers information without user knowledge",
+          "Intercepting communication between two parties",
+          "Overwriting memory to corrupt data or crash system"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Man-in-the-Middle is a type of Network Attack: Intercepting communication between two parties.",
+        "difficulty": "hard",
+        "category": "Threats"
+      },
+      {
+        "questionText": "Explain a \"Rootkit\" attack:",
+        "options": [
+          "Malware that encrypts files for payment",
+          "Flooding a network to cause outage",
+          "Targeted phishing attack",
+          "Malware designed to provide privileged access"
+        ],
+        "correctAnswer": 3,
+        "explanation": "Rootkit is a type of Malware: Malware designed to provide privileged access.",
+        "difficulty": "hard",
+        "category": "Threats"
+      },
+      {
+        "questionText": "Explain a \"Zero-Day\" attack:",
+        "options": [
+          "Self-replicating malware that spreads across networks",
+          "Malware designed to provide privileged access",
+          "Exploiting a vulnerability before it is known/patched",
+          "Software automatically displaying advertisements"
+        ],
+        "correctAnswer": 2,
+        "explanation": "Zero-Day is a type of Exploit: Exploiting a vulnerability before it is known/patched.",
+        "difficulty": "hard",
+        "category": "Threats"
+      },
+      {
+        "questionText": "Explain a \"Buffer Overflow\" attack:",
+        "options": [
+          "Targeted phishing attack",
+          "Overwriting memory to corrupt data or crash system",
+          "Using a list of common passwords to gain access",
+          "Self-replicating malware that spreads across networks"
+        ],
+        "correctAnswer": 1,
+        "explanation": "Buffer Overflow is a type of Exploit: Overwriting memory to corrupt data or crash system.",
+        "difficulty": "hard",
+        "category": "Threats"
+      },
+      {
+        "questionText": "Explain a \"CSRF\" attack:",
+        "options": [
+          "Flooding a network to cause outage",
+          "Self-replicating malware that spreads across networks",
+          "Forcing a logged-on victim to submit a request",
+          "Malware that encrypts files for payment"
+        ],
+        "correctAnswer": 2,
+        "explanation": "CSRF is a type of Web Attack: Forcing a logged-on victim to submit a request.",
+        "difficulty": "hard",
+        "category": "Threats"
+      }
+    ]
+  },
+  {
+    "title": "File System (Medium)",
+    "description": "Medium level questions about File System.",
+    "difficulty": "medium",
+    "estimatedTime": 5,
+    "category": "General",
+    "tags": [
+      "linux",
+      "medium"
+    ],
+    "questions": [
+      {
+        "questionText": "What is the purpose of the \"/bin\" directory in Linux?",
+        "options": [
+          "Device files",
+          "Data relevant to running processes",
+          "Essential command binaries",
+          "Secondary hierarchy for read-only user data"
+        ],
+        "correctAnswer": 2,
+        "explanation": "/bin contains Essential command binaries.",
+        "difficulty": "medium",
+        "category": "Linux Fundamentals"
+      },
+      {
+        "questionText": "What is the purpose of the \"/boot\" directory in Linux?",
+        "options": [
+          "Essential system binaries",
+          "Home directory for the root user",
+          "Data for services provided by this system",
+          "Static files of the boot loader"
+        ],
+        "correctAnswer": 3,
+        "explanation": "/boot contains Static files of the boot loader.",
+        "difficulty": "medium",
+        "category": "Linux Fundamentals"
+      },
+      {
+        "questionText": "What is the purpose of the \"/dev\" directory in Linux?",
+        "options": [
+          "Virtual filesystem providing information about kernel devices",
+          "Essential command binaries",
+          "Essential shared libraries and kernel modules",
+          "Device files"
+        ],
+        "correctAnswer": 3,
+        "explanation": "/dev contains Device files.",
+        "difficulty": "medium",
+        "category": "Linux Fundamentals"
+      },
+      {
+        "questionText": "What is the purpose of the \"/etc\" directory in Linux?",
+        "options": [
+          "Add-on application software packages",
+          "Virtual filesystem providing information about kernel devices",
+          "Essential shared libraries and kernel modules",
+          "Host-specific system configuration"
+        ],
+        "correctAnswer": 3,
+        "explanation": "/etc contains Host-specific system configuration.",
+        "difficulty": "medium",
+        "category": "Linux Fundamentals"
+      },
+      {
+        "questionText": "What is the purpose of the \"/lib\" directory in Linux?",
+        "options": [
+          "Device files",
+          "Static files of the boot loader",
+          "Secondary hierarchy for read-only user data",
+          "Essential shared libraries and kernel modules"
+        ],
+        "correctAnswer": 3,
+        "explanation": "/lib contains Essential shared libraries and kernel modules.",
+        "difficulty": "medium",
+        "category": "Linux Fundamentals"
+      },
+      {
+        "questionText": "What is the purpose of the \"/media\" directory in Linux?",
+        "options": [
+          "Mount point for removable media",
+          "Variable files (logs, spool files, temporary files)",
+          "Data for services provided by this system",
+          "Essential system binaries"
+        ],
+        "correctAnswer": 0,
+        "explanation": "/media contains Mount point for removable media.",
+        "difficulty": "medium",
+        "category": "Linux Fundamentals"
+      },
+      {
+        "questionText": "What is the purpose of the \"/mnt\" directory in Linux?",
+        "options": [
+          "Essential system binaries",
+          "User home directories",
+          "Data relevant to running processes",
+          "Mount point for mounting a filesystem temporarily"
+        ],
+        "correctAnswer": 3,
+        "explanation": "/mnt contains Mount point for mounting a filesystem temporarily.",
+        "difficulty": "medium",
+        "category": "Linux Fundamentals"
+      },
+      {
+        "questionText": "What is the purpose of the \"/opt\" directory in Linux?",
+        "options": [
+          "Temporary files",
+          "Add-on application software packages",
+          "Variable files (logs, spool files, temporary files)",
+          "Home directory for the root user"
+        ],
+        "correctAnswer": 1,
+        "explanation": "/opt contains Add-on application software packages.",
+        "difficulty": "medium",
+        "category": "Linux Fundamentals"
+      },
+      {
+        "questionText": "What is the purpose of the \"/proc\" directory in Linux?",
+        "options": [
+          "Essential shared libraries and kernel modules",
+          "Essential command binaries",
+          "Data for services provided by this system",
+          "Virtual filesystem providing process and kernel information"
+        ],
+        "correctAnswer": 3,
+        "explanation": "/proc contains Virtual filesystem providing process and kernel information.",
+        "difficulty": "medium",
+        "category": "Linux Fundamentals"
+      },
+      {
+        "questionText": "What is the purpose of the \"/root\" directory in Linux?",
+        "options": [
+          "Essential system binaries",
+          "Variable files (logs, spool files, temporary files)",
+          "User home directories",
+          "Home directory for the root user"
+        ],
+        "correctAnswer": 3,
+        "explanation": "/root contains Home directory for the root user.",
+        "difficulty": "medium",
+        "category": "Linux Fundamentals"
+      }
+    ]
+  },
+  {
+    "title": "File System (Medium)",
+    "description": "Medium level questions about File System.",
+    "difficulty": "medium",
+    "estimatedTime": 5,
+    "category": "General",
+    "tags": [
+      "linux",
+      "medium"
+    ],
+    "questions": [
+      {
+        "questionText": "What is the purpose of the \"/run\" directory in Linux?",
+        "options": [
+          "Device files",
+          "Mount point for mounting a filesystem temporarily",
+          "Mount point for removable media",
+          "Data relevant to running processes"
+        ],
+        "correctAnswer": 3,
+        "explanation": "/run contains Data relevant to running processes.",
+        "difficulty": "medium",
+        "category": "Linux Fundamentals"
+      },
+      {
+        "questionText": "What is the purpose of the \"/sbin\" directory in Linux?",
+        "options": [
+          "Essential system binaries",
+          "Device files",
+          "Host-specific system configuration",
+          "User home directories"
+        ],
+        "correctAnswer": 0,
+        "explanation": "/sbin contains Essential system binaries.",
+        "difficulty": "medium",
+        "category": "Linux Fundamentals"
+      },
+      {
+        "questionText": "What is the purpose of the \"/srv\" directory in Linux?",
+        "options": [
+          "Mount point for removable media",
+          "Secondary hierarchy for read-only user data",
+          "Mount point for mounting a filesystem temporarily",
+          "Data for services provided by this system"
+        ],
+        "correctAnswer": 3,
+        "explanation": "/srv contains Data for services provided by this system.",
+        "difficulty": "medium",
+        "category": "Linux Fundamentals"
+      },
+      {
+        "questionText": "What is the purpose of the \"/sys\" directory in Linux?",
+        "options": [
+          "Virtual filesystem providing information about kernel devices",
+          "Static files of the boot loader",
+          "Virtual filesystem providing process and kernel information",
+          "Host-specific system configuration"
+        ],
+        "correctAnswer": 0,
+        "explanation": "/sys contains Virtual filesystem providing information about kernel devices.",
+        "difficulty": "medium",
+        "category": "Linux Fundamentals"
+      },
+      {
+        "questionText": "What is the purpose of the \"/tmp\" directory in Linux?",
+        "options": [
+          "Temporary files",
+          "Add-on application software packages",
+          "Mount point for removable media",
+          "Host-specific system configuration"
+        ],
+        "correctAnswer": 0,
+        "explanation": "/tmp contains Temporary files.",
+        "difficulty": "medium",
+        "category": "Linux Fundamentals"
+      },
+      {
+        "questionText": "What is the purpose of the \"/usr\" directory in Linux?",
+        "options": [
+          "Static files of the boot loader",
+          "Essential system binaries",
+          "Temporary files",
+          "Secondary hierarchy for read-only user data"
+        ],
+        "correctAnswer": 3,
+        "explanation": "/usr contains Secondary hierarchy for read-only user data.",
+        "difficulty": "medium",
+        "category": "Linux Fundamentals"
+      },
+      {
+        "questionText": "What is the purpose of the \"/var\" directory in Linux?",
+        "options": [
+          "Virtual filesystem providing information about kernel devices",
+          "User home directories",
+          "Variable files (logs, spool files, temporary files)",
+          "Essential shared libraries and kernel modules"
+        ],
+        "correctAnswer": 2,
+        "explanation": "/var contains Variable files (logs, spool files, temporary files).",
+        "difficulty": "medium",
+        "category": "Linux Fundamentals"
+      },
+      {
+        "questionText": "What is the purpose of the \"/home\" directory in Linux?",
+        "options": [
+          "Virtual filesystem providing process and kernel information",
+          "Temporary files",
+          "Variable files (logs, spool files, temporary files)",
+          "User home directories"
+        ],
+        "correctAnswer": 3,
+        "explanation": "/home contains User home directories.",
+        "difficulty": "medium",
+        "category": "Linux Fundamentals"
+      }
+    ]
+  }
+]

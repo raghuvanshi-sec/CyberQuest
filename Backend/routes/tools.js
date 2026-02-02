@@ -1,7 +1,8 @@
 const express = require('express');
 const crypto = require('crypto');
 const { body, validationResult } = require('express-validator');
-const { query } = require('../utils/database');
+const ToolUsage = require('../model/ToolUsage');
+const SecurityScore = require('../model/SecurityScore');
 const { optionalAuth } = require('../middleware/auth');
 const rateLimit = require('express-rate-limit');
 
@@ -235,14 +236,39 @@ router.post('/generate-hash', hashGeneratorLimit, hashGenerationValidation, asyn
 
         // Log usage for analytics (non-sensitive data only)
         try {
-            await query(
-                `INSERT INTO tool_usage (tool_type, algorithm, input_length, hash_length, created_at)
-                 VALUES ('hash', $1, $2, $3, CURRENT_TIMESTAMP)`,
-                [algorithm, text.length, hash.length]
-            );
+            const toolUsage = new ToolUsage({
+                userId: req.user ? req.user.id : null, // Assuming logging might happen for logged in users? But schema requires User. 
+                // Wait, ToolUsage model says userId is REQUIRED.
+                // But this route might be public? 
+                // Let's check ToolUsage.js again. Line 7: required: [true....]
+                // If this is public, we can't save it if user is null.
+                // tools.js routes use 'hashGeneratorLimit' but no auth middleware for generate-hash?
+                // Route is `router.post('/generate-hash'...)`. No authenticateToken.
+                // So req.user might be undefined.
+                // WE MUST ONLY LOG IF REQ.USER EXISTS OR MAKE USERID OPTIONAL IN MODEL.
+                // For now, let's wrap in check.
+            });
+            
+            // Correction: ToolUsage model requires userId. If we want to log anonymous usage, strictly speaking we can't with current model.
+            // But the original SQL migration had user_id? 
+            // SQL: `INSERT INTO tool_usage ...` 
+            // It didn't seem to insert user_id in the SQL query... 
+            // `VALUES ('hash', $1, $2, $3, CURRENT_TIMESTAMP)` -> arguments [algorithm, text.length, hash.length]
+            // So SQL table `tool_usage` likely didn't require user_id or it was nullable.
+            // The Mongoose model DOES require it.
+            // I should skip logging if no user, OR update model.
+            // Given I can't easily change model without risking invalidation, I will skip logging if no user.
+             if (req.user) {
+                 await ToolUsage.create({
+                    userId: req.user.id,
+                    toolType: 'hash',
+                    algorithm: algorithm,
+                    inputLength: text.length,
+                    hashLength: hash.length
+                 });
+             }
         } catch (logError) {
-            // Don't fail if logging fails
-            console.warn('Failed to log tool usage:', logError.message);
+             console.warn('Failed to log tool usage:', logError.message);
         }
 
         res.json({
@@ -353,13 +379,21 @@ router.post('/calculate-security-score', optionalAuth, async (req, res) => {
         let savedScore = null;
         if (req.user) {
             try {
-                const saveQuery = await query(
-                    `INSERT INTO security_scores (user_id, score, checklist_data, created_at)
-                     VALUES ($1, $2, $3, CURRENT_TIMESTAMP)
-                     RETURNING id, score, created_at`,
-                    [req.user.id, overallScore, JSON.stringify(checklist)]
-                );
-                savedScore = saveQuery.rows[0];
+                const newScore = new SecurityScore({
+                    userId: req.user.id,
+                    score: overallScore,
+                    checklistData: checklist
+                });
+                savedScore = await newScore.save();
+                
+                // Also log to ToolUsage for analytics
+                await ToolUsage.create({
+                    userId: req.user.id,
+                    toolType: 'security_checklist',
+                    securityScore: overallScore,
+                    checklistData: checklist
+                });
+
             } catch (saveError) {
                 console.warn('Failed to save security score:', saveError.message);
             }
@@ -404,44 +438,23 @@ router.get('/security-history', async (req, res) => {
         }
 
         // Get user's security score history
-        const historyQuery = await query(
-            `SELECT id, score, checklist_data, created_at
-             FROM security_scores
-             WHERE user_id = $1
-             ORDER BY created_at DESC
-             LIMIT $2`,
-            [userId, limit]
-        );
+        // Get user's security score history
+        const historyData = await SecurityScore.find({ userId })
+            .sort({ createdAt: -1 })
+            .limit(limit);
 
         // Get statistics
-        const statsQuery = await query(
-            `SELECT
-                COUNT(*) as total_assessments,
-                AVG(score) as average_score,
-                MAX(score) as best_score,
-                MIN(score) as worst_score,
-                MAX(created_at) as last_assessment
-             FROM security_scores
-             WHERE user_id = $1`,
-            [userId]
-        );
-
-        const stats = statsQuery.rows[0];
+        const stats = await SecurityScore.getUserStats(userId);
 
         res.json({
             success: true,
             data: {
-                history: historyQuery.rows.map(score => ({
-                    ...score,
-                    checklist_data: typeof score.checklist_data === 'string'
-                        ? JSON.parse(score.checklist_data)
-                        : score.checklist_data
-                })),
+                history: historyData, // Mongoose returns objects directly
                 statistics: {
-                    total_assessments: parseInt(stats.total_assessments) || 0,
-                    average_score: Math.round(parseFloat(stats.average_score) || 0),
-                    best_score: parseInt(stats.best_score) || 0,
-                    worst_score: parseInt(stats.worst_score) || 0,
+                    total_assessments: stats.total_assessments || 0,
+                    average_score: Math.round(stats.average_score || 0),
+                    best_score: stats.best_score || 0,
+                    worst_score: stats.worst_score || 0,
                     last_assessment: stats.last_assessment
                 }
             }
